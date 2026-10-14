@@ -251,7 +251,7 @@ const SettingsSection = () => {
           title="Link Bank Accounts"
           icon={Landmark}
           onPress={() =>
-            navigation.navigate("profile-screen-bank-accounts-screen")
+            navigation.navigate("get-user-all-link-bank")
           }
         />
         <SettingItem

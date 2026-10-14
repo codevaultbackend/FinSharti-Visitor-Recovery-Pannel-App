@@ -52,6 +52,7 @@ import LoanApplicationTrackingScreen from '../screens/GetLoan/LoanApplicationTra
 
 import LoanDisbursedDetails from '../screens/GetLoan/LoanApplicationTracking/DissbursadlaonDetail.jsx'
 import EMIDetailsScreen from '../screens/GetLoan/LoanApplicationTracking/EMIDetailsScreen.jsx'
+import GetBankAccountScreen from '../screens/BankAccount/BankAccountScreen.jsx'
 const Stack = createNativeStackNavigator();
 
 const AppStack = () => {
@@ -107,6 +108,12 @@ const AppStack = () => {
       <Stack.Screen
         name="bank-verification-screen"
         component={BankVerificationScreen
+
+        }
+      />
+      <Stack.Screen
+        name="get-user-all-link-bank"
+        component={GetBankAccountScreen
 
         }
       />
