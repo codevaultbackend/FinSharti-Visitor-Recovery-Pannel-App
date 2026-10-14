@@ -1,3 +1,4 @@
+ 
 import React from "react";
 
 import {
@@ -18,19 +19,17 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const NewFlowCommonHeader = ({
     title = "Basic Details",
+    subtitle,
 
     onBack,
-
     onNotificationPress,
 
     showNotification = true,
 
     containerStyle,
-
     titleStyle,
-
+    subtitleStyle,
     backButtonStyle,
-
     notificationButtonStyle,
 }) => {
     const insets = useSafeAreaInsets();
@@ -38,20 +37,13 @@ const NewFlowCommonHeader = ({
     return (
         <LinearGradient
             colors={[
-                '#FAF5EB' ,
+                "#FAF5EB",
                 "#FDF6EB",
-               '#FAF5EB' ,
-              
+                "#FAF5EB",
             ]}
             locations={[0, 0.5, 1]}
-            start={{
-                x: 0,
-                y: 0,
-            }}
-            end={{
-                x: 0,
-                y: 1,
-            }}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 1 }}
             style={[
                 {
                     height: 76 + insets.top,
@@ -60,27 +52,17 @@ const NewFlowCommonHeader = ({
                 containerStyle,
             ]}
         >
-
-            {/* HEADER CONTENT */}
             <View
                 style={{
                     height: 76,
                     marginTop: insets.top,
-
                     paddingHorizontal: 16,
-
                     flexDirection: "row",
-
                     alignItems: "center",
-
                     justifyContent: "space-between",
                 }}
             >
-
-                {/* ================================
-                    BACK BUTTON
-                ================================= */}
-
+                {/* BACK BUTTON */}
                 <TouchableOpacity
                     activeOpacity={0.8}
                     onPress={onBack}
@@ -88,15 +70,11 @@ const NewFlowCommonHeader = ({
                         {
                             width: 52,
                             height: 52,
-
                             borderRadius: 12,
-
-                            backgroundColor: "#F8F8F8",
-
+                            backgroundColor: "#FFFFFF",
                             alignItems: "center",
                             justifyContent: "center",
                         },
-
                         backButtonStyle,
                     ]}
                 >
@@ -107,44 +85,57 @@ const NewFlowCommonHeader = ({
                     />
                 </TouchableOpacity>
 
-
-                {/* ================================
-                    TITLE
-                ================================= */}
-
-                <Text
-                    numberOfLines={1}
-                    style={[
-                        {
-                            position: "absolute",
-
-                            left: 70,
-                            right: 70,
-
-                            textAlign: "center",
-
-                            fontSize: 21,
-                            lineHeight: 27,
-
-                            fontFamily:
-                                theme.fonts.headingSemiBold,
-
-                            color: "#111827",
-
-                            includeFontPadding: false,
-                        },
-
-                        titleStyle,
-                    ]}
+                {/* TITLE + SUBTITLE */}
+                <View
+                    style={{
+                        position: "absolute",
+                        left: 70,
+                        right: 70,
+                        alignItems: "center",
+                        justifyContent: "center",
+                    }}
                 >
-                    {title}
-                </Text>
+                    <Text
+                        numberOfLines={1}
+                        style={[
+                            {
+                                fontSize: 18,
+                              
+                                fontFamily:
+                                    theme.fonts.headingSemiBold,
+                                color: "#111827",
+                                textAlign: "center",
+                                includeFontPadding: false,
+                            },
+                            titleStyle,
+                        ]}
+                    >
+                        {title}
+                    </Text>
 
+                    {!!subtitle && (
+                        <Text
+                            numberOfLines={1}
+                            style={[
+                                {
+                                    marginTop: 2,
+                                    fontSize: 12,
+                                
+                                    fontFamily:
+                                        theme.fonts.regular,
+                                    color: "#64748B",
+                                    textAlign: "center",
+                                    includeFontPadding: false,
+                                },
+                                subtitleStyle,
+                            ]}
+                        >
+                            {subtitle}
+                        </Text>
+                    )}
+                </View>
 
-                {/* ================================
-                    NOTIFICATION
-                ================================= */}
-
+                {/* NOTIFICATION */}
                 {showNotification && (
                     <TouchableOpacity
                         activeOpacity={0.8}
@@ -153,39 +144,26 @@ const NewFlowCommonHeader = ({
                             {
                                 width: 44,
                                 height: 44,
-
                                 borderRadius: 12,
-
-                                backgroundColor:
-                                    "#ffffff",
-
+                                backgroundColor: "#FFFFFF",
                                 alignItems: "center",
                                 justifyContent: "center",
                             },
-
                             notificationButtonStyle,
                         ]}
                     >
                         <Bell
                             size={23}
-
-                            color={
-                                theme.colors.primary500
-                            }
-
-                            fill={
-                                theme.colors.primary500
-                            }
-
+                            color={theme.colors.primary500}
+                            fill={theme.colors.primary500}
                             strokeWidth={1.8}
                         />
                     </TouchableOpacity>
                 )}
-
             </View>
-
         </LinearGradient>
     );
 };
 
 export default NewFlowCommonHeader;
+ 

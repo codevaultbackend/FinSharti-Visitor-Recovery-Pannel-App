@@ -1,4 +1,5 @@
-import React from "react";
+
+import React, { useState } from "react";
 
 import {
   View,
@@ -8,25 +9,36 @@ import {
   StatusBar,
 } from "react-native";
 
-import {
-  SafeAreaView,
-} from "react-native-safe-area-context";
-
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 
-import { theme } from "../../../theme";
-
 import NewFlowCommonHeader from "../../../components/common/BackButton/NewFlowCommonHeader.jsx";
-import CommonButton from "../../../components/common/Button/CommonButton";
 
 import ProfileIdentityCard from "../components/ProfileIdentityCard.jsx";
 import BasicInformationCard from "./components/BasicInformationCard";
 import ContactDetailsCard from "./components/ContactDetailsCard";
 import AddressCard from "./components/AddressCard";
+import AddressEditBottomSheet from "./components/AddressEditBottomSheet";
 
 const PersonalInfoScreen = () => {
   const navigation = useNavigation();
 
+  // ==============================
+  // ADDRESS BOTTOM SHEET STATE
+  // ==============================
+  const [addressSheetVisible, setAddressSheetVisible] =
+    useState(false);
+
+  const [addressDetails, setAddressDetails] = useState({
+    address: "Pyramid Urban Homes - Phase 1",
+    city: "Gurugram",
+    state: "Haryana",
+    pinCode: "122011",
+  });
+
+  // ==============================
+  // LIST DATA
+  // ==============================
   const DATA = [
     { id: "profile" },
     { id: "basic" },
@@ -34,14 +46,13 @@ const PersonalInfoScreen = () => {
     { id: "address" },
   ];
 
+  // ==============================
+  // RENDER LIST ITEMS
+  // ==============================
   const renderItem = ({ item }) => {
     switch (item.id) {
       case "profile":
-        return (
-          <ProfileIdentityCard
-            variant="profile"
-          />
-        );
+        return <ProfileIdentityCard variant="profile" />;
 
       case "basic":
         return <BasicInformationCard />;
@@ -50,21 +61,41 @@ const PersonalInfoScreen = () => {
         return <ContactDetailsCard />;
 
       case "address":
-        return <AddressCard />;
+        return (
+          <AddressCard
+            address={`${addressDetails.address},\nSec - 70 A, ${addressDetails.city}, ${addressDetails.pinCode}`}
+            onEdit={() => setAddressSheetVisible(true)}
+          />
+        );
 
       default:
         return null;
     }
   };
 
+  // ==============================
+  // SAVE ADDRESS
+  // ==============================
+  const handleSaveAddress = (data) => {
+    setAddressDetails({
+      address: data.address,
+      city: data.city,
+      state: data.state,
+      pinCode: data.pinCode,
+    });
+
+    setAddressSheetVisible(false);
+  };
+
   return (
     <SafeAreaView
-      edges={["top", "left", "right", "bottom"]}
+      edges={["left", "right", "bottom"]}
       style={{
         flex: 1,
         backgroundColor: "#FCEDD6",
       }}
     >
+      {/* STATUS BAR */}
       <StatusBar
         translucent={false}
         backgroundColor="#FAF5EB"
@@ -73,20 +104,14 @@ const PersonalInfoScreen = () => {
 
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={
-          Platform.OS === "ios"
-            ? "padding"
-            : undefined
-        }
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         {/* HEADER */}
         <NewFlowCommonHeader
           title="Personal Information"
-          showNotification={false}
+          subtitle="Manage your profile details"
           onBack={() => navigation.goBack()}
-          containerStyle={{
-            backgroundColor: "#FAF5EB",
-          }}
+          showNotification={false}
         />
 
         {/* SCROLLABLE CONTENT */}
@@ -106,8 +131,16 @@ const PersonalInfoScreen = () => {
           }}
         />
 
-        {/* FIXED BOTTOM BUTTON */}
-     
+        {/* ADDRESS EDIT BOTTOM SHEET */}
+        <AddressEditBottomSheet
+          visible={addressSheetVisible}
+          onClose={() => setAddressSheetVisible(false)}
+          initialAddress={addressDetails.address}
+          initialCity={addressDetails.city}
+          initialState={addressDetails.state}
+          initialPinCode={addressDetails.pinCode}
+          onSave={handleSaveAddress}
+        />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

@@ -15,7 +15,7 @@ const colors = {
 
 primary900: "#C85A14",
 primary700: "#E56A1F",
-primary500: "#F47C2C", // Brand
+primary500: "#F47C2C", // Branda
 primary400: "#FF8B43",
 primary300: "#FFB27D",
 primary100: "#FFF4EC",

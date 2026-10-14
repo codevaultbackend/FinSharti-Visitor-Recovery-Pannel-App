@@ -188,16 +188,16 @@ const AddBankAccountBottomSheet = ({
     return (
         <NewCustomBottomSheet
             visible={visible}
-    onClose={onClose}
-    sheetheading="Link Bank Account"
-    showHeader
-    heightPercent={0.66}
-    sheetBg="#FFFFFF"
-    enableDrag
-    dragOnlyAtContentBottom={true}
-    showDragHandle={false}
-    closeOnBackdrop
-    closeOnDragDown
+            onClose={onClose}
+            sheetheading="Link Bank Account"
+            showHeader
+            heightPercent={0.66}
+            sheetBg="#FFFFFF"
+            enableDrag
+            dragOnlyAtContentBottom={true}
+            showDragHandle={false}
+            closeOnBackdrop
+            closeOnDragDown
             sheetStyle={{
                 borderTopLeftRadius: 32,
                 borderTopRightRadius: 32,
@@ -340,4 +340,3 @@ const AddBankAccountBottomSheet = ({
 };
 
 export default AddBankAccountBottomSheet;
- 
