@@ -16,7 +16,7 @@ import {
 } from "lucide-react-native";
 import { theme } from "../../../theme";
 
- 
+
 
 const BANK_COLORS = [
   { background: "#FFF3E9", color: "#F36B21" },
@@ -42,23 +42,9 @@ const BankAccountCard = ({
     ? accountNumber
     : `${"• ".repeat(6)}${lastFour}`;
 
-  const handleDelete = () => {
-    Alert.alert(
-      "Remove Bank Account",
-      `Do you want to remove ${account.bankName} from your linked accounts?`,
-      [
-        {
-          text: "Cancel",
-          style: "cancel",
-        },
-        {
-          text: "Remove",
-          style: "destructive",
-          onPress: () => onDelete?.(account.id),
-        },
-      ]
-    );
-  };
+const handleDelete = () => {
+  onDelete?.(account.id);
+};
 
   return (
     <View

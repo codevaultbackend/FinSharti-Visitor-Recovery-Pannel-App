@@ -1,3 +1,4 @@
+
 import React, { useMemo, useState } from "react";
 import {
   View,
@@ -16,11 +17,18 @@ import { useGetBankAccountsQuery } from "../../redux/features/customer/customerA
 import NewFlowCommonHeader from "../../components/common/BackButton/NewFlowCommonHeader";
 import BankAccountCard from "./components/BankAccountCard";
 import BankAccountSkeleton from "./components/BankAccountSkeleton";
-
+import DeleteBankAccountModal from "./components/DeleteBankAccountModal";
+import NoBankAccounts from "./components/NoBankAccounts";
 const BankAccountScreen = () => {
   const navigation = useNavigation();
 
-  const { data, isLoading, isFetching, refetch } =
+  const [deleteModalVisible, setDeleteModalVisible] =
+    useState(false);
+
+  const [selectedAccount, setSelectedAccount] =
+    useState(null);
+
+  const { data, isLoading, isFetching } =
     useGetBankAccountsQuery();
 
   const [accounts, setAccounts] = useState(null);
@@ -48,7 +56,36 @@ const BankAccountScreen = () => {
     });
   };
 
+
+
+  // Open confirmation modal
   const handleDeleteAccount = (accountId) => {
+    const accountToDelete = bankAccounts.find(
+      (account) => account.id === accountId
+    );
+
+    if (!accountToDelete) {
+      return;
+    }
+
+    setSelectedAccount(accountToDelete);
+    setDeleteModalVisible(true);
+  };
+
+  // Close confirmation modal
+  const handleCancelDelete = () => {
+    setDeleteModalVisible(false);
+    setSelectedAccount(null);
+  };
+
+  // Confirm deletion
+  const handleConfirmDelete = () => {
+    if (!selectedAccount) {
+      return;
+    }
+
+    const accountId = selectedAccount.id;
+
     setAccounts((previous) => {
       const current = previous ?? apiAccounts;
 
@@ -56,194 +93,162 @@ const BankAccountScreen = () => {
         (account) => account.id !== accountId
       );
     });
+
+    setDeleteModalVisible(false);
+    setSelectedAccount(null);
   };
 
   const handleAddBank = () => {
     navigation.navigate("AddBankAccountScreen");
   };
 
+
+
+
   return (
     <SafeAreaView
-      edges={[, "left", "right" ,'bottom']}
+      edges={["left", "right", "bottom"]}
       style={{
         flex: 1,
-         backgroundColor: "#FCEDD6",
+        backgroundColor: "#FCEDD6",
+        position: "relative",
       }}
     >
       <StatusBar
+        translucent={false}
+        backgroundColor="#FAF5EB"
         barStyle="dark-content"
-        backgroundColor="#FFF8EF"
       />
-
-      {/* COMMON HEADER */}
+      {/* HEADER */}
       <NewFlowCommonHeader
         title="Bank Account"
-           subtitle="Manage your linked Bank Accounts"
+        subtitle="Manage your linked Bank Accounts"
         onBack={() => navigation.goBack()}
         showNotification={false}
       />
 
-      {/* HEADER SUBTITLE */}
-     
+      {/* FIXED ADD BANK BUTTON */}
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingHorizontal: 16,
-          paddingTop: 16,
-          paddingBottom: 28,
+
+      {/* BANK ACCOUNTS + ABSOLUTE ADD BANK BUTTON */}
+      <View
+        style={{
+          flex: 1,
+          position: "relative",
+
         }}
       >
-        {isLoading ? (
-          <BankAccountSkeleton />
-        ) : (
-          <>
-            {bankAccounts.map((account, index) => (
-              <BankAccountCard
-                key={account.id}
-                account={account}
-                index={index}
-                onSetPrimary={handleSetPrimary}
-                onDelete={handleDeleteAccount}
-              />
-            ))}
 
-            {bankAccounts.length === 0 && (
-              <View
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  paddingHorizontal: 24,
-                  paddingVertical: 36,
-                  borderRadius: 20,
-                  alignItems: "center",
-                  marginTop: 12,
-                }}
-              >
-                <View
-                  style={{
-                    width: 62,
-                    height: 62,
-                    backgroundColor: "#FFF0E5",
-                    borderRadius: 18,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Landmark
-                    size={30}
-                    color="#F36B21"
-                  />
-                </View>
 
-                <Text
-                  style={{
-                    marginTop: 16,
-                    fontSize: 17,
-                    color: "#172033",
-                    fontFamily: theme.fonts.headingSemiBold,
-                  }}
-                >
-                  No bank accounts added
-                </Text>
+        {
+          bankAccounts?.length > 0 && <>
 
-                <Text
-                  style={{
-                    marginTop: 8,
-                    fontSize: 13,
-                    lineHeight: 20,
-                    textAlign: "center",
-                    color: "#64748B",
-                    fontFamily: theme.fonts.regular,
-                  }}
-                >
-                  Add a bank account to manage your loan
-                  transactions.
-                </Text>
-
-                <TouchableOpacity
-                  onPress={handleAddBank}
-                  activeOpacity={0.8}
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: 8,
-                    backgroundColor: "#F36B21",
-                    paddingHorizontal: 18,
-                    paddingVertical: 12,
-                    borderRadius: 10,
-                    marginTop: 20,
-                  }}
-                >
-                  <Plus
-                    size={18}
-                    color="#FFFFFF"
-                  />
-
-                  <Text
-                    style={{
-                      color: "#FFFFFF",
-                      fontSize: 14,
-                      fontFamily: theme.fonts.headingSemiBold,
-                    }}
-                  >
-                    Add Bank Account
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          </>
-        )}
-
-        {!isLoading && isFetching && (
-          <Text
-            style={{
-              marginTop: 10,
-              textAlign: "center",
-              color: "#64748B",
-              fontFamily: theme.fonts.regular,
-              fontSize: 12,
-            }}
-          >
-            Refreshing accounts...
-          </Text>
-        )}
-
-        {!isLoading && bankAccounts.length > 0 && (
-          <TouchableOpacity
-            onPress={handleAddBank}
-            activeOpacity={0.8}
-            style={{
-              height: 44,
-              alignSelf: "flex-end",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 7,
-              paddingHorizontal: 16,
-              backgroundColor: "#F36B21",
-              borderRadius: 10,
-              marginTop: 0,
-              marginBottom: 16,
-            }}
-          >
-            <Plus
-              size={19}
-              color="#FFFFFF"
-              strokeWidth={2.5}
-            />
-
-            <Text
+            {/* ABSOLUTE ADD BANK BUTTON */}
+            <TouchableOpacity
+              onPress={handleAddBank}
+              activeOpacity={0.8}
               style={{
-                color: "#FFFFFF",
-                fontSize: 14,
-                fontFamily: theme.fonts.headingSemiBold,
+                position: "absolute",
+                bottom: 50,
+                right: 22,
+                zIndex: 100,
+
+
+                height: 34,
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 5,
+                paddingHorizontal: 9,
+
+                backgroundColor: "#F36B21",
+                borderRadius: 8,
               }}
             >
-              Add Bank
+              {/* Plus icon inside outlined square */}
+              <View
+                style={{
+                  width: 17,
+                  height: 17,
+                  borderWidth: 1,
+                  borderColor: "#FFFFFF",
+                  borderRadius: 4,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Plus size={12} color="#FFFFFF" />
+              </View>
+
+              <Text
+                style={{
+                  color: "#FFFFFF",
+                  fontSize: 13,
+                  fontFamily: theme.fonts.headingSemiBold,
+                }}
+              >
+                Add Bank
+              </Text>
+            </TouchableOpacity>
+          </>
+        }
+
+
+
+
+
+        {/* SCROLLABLE BANK ACCOUNTS */}
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{
+            paddingHorizontal: 16,
+            paddingTop: 16,
+            paddingBottom: 28,
+            flexGrow: 1,
+          }}
+        >
+          {isLoading ? (
+            <BankAccountSkeleton />
+          ) : (
+            <>
+              {bankAccounts.map((account, index) => (
+                <BankAccountCard
+                  key={account.id}
+                  account={account}
+                  index={index}
+                  onSetPrimary={handleSetPrimary}
+                  onDelete={handleDeleteAccount}
+                />
+              ))}
+
+              {/* EMPTY STATE */}
+              {bankAccounts.length === 0 && (
+                <NoBankAccounts onAddBank={handleAddBank} />
+              )}
+            </>
+          )}
+
+          {!isLoading && isFetching && (
+            <Text
+              style={{
+                marginTop: 10,
+                textAlign: "center",
+                color: "#64748B",
+                fontFamily: theme.fonts.regular,
+                fontSize: 12,
+              }}
+            >
+              Refreshing accounts...
             </Text>
-          </TouchableOpacity>
-        )}
-      </ScrollView>
+          )}
+        </ScrollView>
+        <DeleteBankAccountModal
+          visible={deleteModalVisible}
+          account={selectedAccount}
+          onConfirm={handleConfirmDelete}
+          onCancel={handleCancelDelete}
+        />
+      </View>
     </SafeAreaView>
   );
 };
