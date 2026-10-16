@@ -31,7 +31,7 @@ import { useGetSettingsQuery } from "../../redux/features/customer/customerApi";
 
 import { useBottomTabHeight } from '../../navigation/BottomTabHeightContext.jsx'
 import NewFlowCommonHeader from "../../components/common/BackButton/NewFlowCommonHeader.jsx";
-const ProfileScreen = () => {
+const ProfileScreen = ({navigation}) => {
   const { height: bottomTabHeight } =
     useBottomTabHeight();
   const {
@@ -227,7 +227,10 @@ const ProfileScreen = () => {
             {/* REPORTS */}
             {/* =============================== */}
 
-            <HelpAndSupportCard/>
+            <HelpAndSupportCard onPress={()=>{
+            navigation.navigate("help-support-screen");
+
+            }}/>
 
             {/* =============================== */}
             {/* LOGOUT */}

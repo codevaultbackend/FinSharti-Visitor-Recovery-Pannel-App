@@ -53,6 +53,8 @@ import LoanApplicationTrackingScreen from '../screens/GetLoan/LoanApplicationTra
 import LoanDisbursedDetails from '../screens/GetLoan/LoanApplicationTracking/DissbursadlaonDetail.jsx'
 import EMIDetailsScreen from '../screens/GetLoan/LoanApplicationTracking/EMIDetailsScreen.jsx'
 import GetBankAccountScreen from '../screens/BankAccount/BankAccountScreen.jsx'
+import HelpSupportScreen from '../screens/HelpAndSuport/HelpAndSupport.jsx'
+
 const Stack = createNativeStackNavigator();
 
 const AppStack = () => {
@@ -125,9 +127,14 @@ const AppStack = () => {
       <Stack.Screen
         name="profile-screen-personal-info-screen"
         component={ProfilePersonalInfoScreen
-
         }
       />
+      <Stack.Screen
+        name="help-support-screen"
+        component={HelpSupportScreen}
+      />
+
+      
       <Stack.Screen
         name="profile-screen-kyc-details"
         component={KycDetailsScreen

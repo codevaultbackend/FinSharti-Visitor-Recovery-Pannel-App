@@ -212,14 +212,7 @@ const AddressEditBottomSheet = ({
                            borderTopRightRadius: 32,
                            overflow: "visible",
                        }}
-                    //    headerStyle={{
-                    //        height: HEADER_HEIGHT,
-                    //        minHeight: HEADER_HEIGHT,
-                    //        paddingTop: 18,
-                    //        paddingBottom: 5,
-                    //        justifyContent: "center",
-                    //        overflow: "visible",
-                    //    }}
+                 
                        headingContainerStyle={{
                            flex: 1,
                            alignItems: "center",

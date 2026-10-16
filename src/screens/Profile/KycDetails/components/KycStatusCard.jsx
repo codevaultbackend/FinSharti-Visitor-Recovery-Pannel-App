@@ -1,248 +1,209 @@
-import React, { memo } from "react";
-import {
-  View,
-  Text,
-} from "react-native";
 
-import { CircleCheckBig } from "lucide-react-native";
+import React, { memo } from "react";
+import { View, Text } from "react-native";
+
+import {
+  CalendarCheck2,
+  UserRoundX,
+  BadgeCheck,
+  CircleX,
+} from "lucide-react-native";
 
 import { theme } from "../../../../theme";
 import ShimmerPlaceholder from "../../../../components/common/Loader/ShimmerPlaceholder";
- 
 
 const KycStatusCard = ({
   loading = false,
   status = "PENDING",
-  lastUpdated = "Last updated: Oct 24, 2023",
+  lastUpdated = "",
+  profileStatus,
 }) => {
+  // Normalize API status
+  const normalizedStatus = String(status ?? "")
+    .trim()
+    .toUpperCase();
 
-  const isVerified = status === "VERIFIED";
+  const isVerified = normalizedStatus === "VERIFIED";
+
+  const colors = isVerified
+    ? {
+        background: "#FCEDD6",
+        border: "#FFFFFF",
+        circleOuter: "#FFB18F",
+        circleInner: "#EA580C",
+        heading: "#172033",
+      }
+    : {
+        background: "#FFF0F0",
+        border: "#DC2626",
+        circleOuter: "#FFB1A6",
+        circleInner: "#BE2026",
+        heading: "#172033",
+      };
+
+  const badgeText =
+    profileStatus ||
+    (isVerified ? "Active Profile" : "KYC Pending");
 
   return (
-
     <View
       style={{
         backgroundColor: loading
-          ? theme.colors.gray100
-          : isVerified
-          ? theme.colors.gray100
-          : "#FFF4F4",
-
-        borderRadius: theme.radius.xl,
-
+          ? "#F5F5F5"
+          : colors.background,
+        borderWidth: 1,
+        borderColor: loading
+          ? "#F5F5F5"
+          : colors.border,
+        borderRadius: 18,
         alignItems: "center",
+        paddingHorizontal: 16,
+        paddingVertical: 30,
+        marginTop: 16,
+        marginBottom: 16,
 
-        paddingVertical: theme.spacing.xl,
-
-        marginTop: theme.spacing.lg,
-
-        marginBottom: theme.spacing.xxxl,
+        // Soft, evenly distributed shadow
+        shadowColor: "#A87543",
+        shadowOffset: {
+          width: 0,
+          height: 0,
+        },
+        shadowOpacity: 0.14,
+        shadowRadius: 12,
+        elevation: 5,
       }}
     >
-
-      {/* ================= ICON ================= */}
-
-      {
-        loading ? (
-
-          <ShimmerPlaceholder
-            width={92}
-            height={92}
-            borderRadius={46}
-          />
-
-        ) : (
-
+      {/* STATUS ICON */}
+      {loading ? (
+        <ShimmerPlaceholder
+          width={92}
+          height={92}
+          borderRadius={46}
+        />
+      ) : (
+        <View
+          style={{
+            width: 92,
+            height: 92,
+            borderRadius: 46,
+            backgroundColor: colors.circleOuter,
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
           <View
             style={{
-              width: 92,
-              height: 92,
-
-              borderRadius: 46,
-
-              backgroundColor: isVerified
-                ? "#FFE7CF"
-                : "#FEE2E2",
-
+              width: 80,
+              height: 80,
+              borderRadius: 40,
+              backgroundColor: colors.circleInner,
               justifyContent: "center",
               alignItems: "center",
+              borderWidth: 2,
+              borderColor: "#FFFFFF",
             }}
           >
-
-            <View
-              style={{
-                width: 76,
-                height: 76,
-
-                borderRadius: 38,
-
-                backgroundColor: isVerified
-                  ? "#E2570E"
-                  : "#DC2626",
-
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-
-              <View
-                style={{
-                  width: 36,
-                  height: 36,
-
-                  borderRadius: 18,
-
-                  backgroundColor: theme.colors.white,
-
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-
-                <CircleCheckBig
-                  size={20}
-                  color={isVerified ? "#F97316" : "#DC2626"}
-                  strokeWidth={3}
-                />
-
-              </View>
-
-            </View>
-
+            {isVerified ? (
+              <CalendarCheck2
+                size={36}
+                color="#FFFFFF"
+                strokeWidth={1.8}
+              />
+            ) : (
+              <UserRoundX
+                size={36}
+                color="#FFFFFF"
+                strokeWidth={1.8}
+              />
+            )}
           </View>
+        </View>
+      )}
 
-        )
-      }
-            {/* ================= STATUS ================= */}
+      {/* KYC STATUS TEXT */}
+      {loading ? (
+        <ShimmerPlaceholder
+          width={190}
+          height={18}
+          borderRadius={6}
+          style={{ marginTop: 18 }}
+        />
+      ) : (
+        <Text
+          style={{
+            marginTop: 18,
+            color: colors.heading,
+            fontSize: 16,
+            textAlign: "center",
+            fontFamily: theme.fonts.bold,
+          }}
+        >
+          KYC Status : {isVerified ? "Verified" : "Not Verified"}
+        </Text>
+      )}
 
-      {
-        loading ? (
+      {/* PROFILE STATUS BADGE */}
+      {loading ? (
+        <ShimmerPlaceholder
+          width={144}
+          height={27}
+          borderRadius={20}
+          style={{ marginTop: 10 }}
+        />
+      ) : (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            marginTop: 10,
+            paddingHorizontal: 14,
+            paddingVertical: 5,
+            minWidth: 144,
+            borderRadius: 20,
 
-          <ShimmerPlaceholder
-            width={180}
-            height={22}
-            borderRadius={8}
-            style={{
-              marginTop: theme.spacing.md,
-            }}
-          />
-
-        ) : (
+            // Same badge design in both states
+            backgroundColor: isVerified
+              ? "#FFF1E5"
+              : "#FFF0F0",
+            borderWidth: 1,
+            borderColor: isVerified
+              ? "#FFE0BC"
+              : "#FECACA",
+          }}
+        >
+          {isVerified ? (
+            <BadgeCheck
+              size={14}
+              color="#FFFFFF"
+              fill="#FF5F2E"
+              strokeWidth={2}
+            />
+          ) : (
+            <CircleX
+              size={14}
+              color="#DC2626"
+              strokeWidth={2}
+            />
+          )}
 
           <Text
             style={{
-              marginTop: theme.spacing.md,
-
+              marginLeft: 5,
               color: isVerified
-                ? theme.colors.gray900
-                : "#B91C1C",
-
-              fontSize: theme.typography.h2,
-
-              fontFamily: theme.fonts.semiBold,
+                ? "#F05A24"
+                : "#DC2626",
+              fontSize: 12,
+              fontFamily: theme.fonts.medium,
             }}
           >
-            KYC Status : {isVerified ? "Verified" : "Not Verified"}
+            {badgeText}
           </Text>
-
-        )
-      }
-
-      {/* ================= LAST UPDATED ================= */}
-
-      {
-        loading ? (
-
-          <ShimmerPlaceholder
-            width={130}
-            height={12}
-            borderRadius={6}
-            style={{
-              marginTop: theme.spacing.sm,
-            }}
-          />
-
-        ) : (
-
-          <Text
-            style={{
-              marginTop: theme.spacing.sm,
-
-              color: theme.colors.textLight,
-
-              fontSize: theme.typography.b3,
-
-              fontFamily: theme.fonts.regular,
-            }}
-          >
-            {lastUpdated}
-          </Text>
-
-        )
-      }
-
-      {/* ================= BADGE ================= */}
-
-      {
-        loading ? (
-
-          <ShimmerPlaceholder
-            width={120}
-            height={34}
-            borderRadius={999}
-            style={{
-              marginTop: theme.spacing.lg,
-            }}
-          />
-
-        ) : (
-
-          <View
-            style={{
-              marginTop: theme.spacing.lg,
-
-              backgroundColor: isVerified
-                ? "#FFF1E5"
-                : "#FEE2E2",
-
-              borderWidth: 1,
-
-              borderColor: isVerified
-                ? "#FDBA74"
-                : "#FCA5A5",
-
-              borderRadius: 999,
-
-              paddingHorizontal: theme.spacing.lg,
-              paddingVertical: 7,
-            }}
-          >
-
-            <Text
-              style={{
-                color: isVerified
-                  ? "#EA580C"
-                  : "#DC2626",
-
-                fontSize: theme.typography.b3,
-
-                fontFamily: theme.fonts.semiBold,
-              }}
-            >
-              {isVerified
-                ? "Active Profile"
-                : "KYC Pending"}
-            </Text>
-
-          </View>
-
-        )
-      }
-
+        </View>
+      )}
     </View>
-
   );
-
 };
 
 export default memo(KycStatusCard);
+ 

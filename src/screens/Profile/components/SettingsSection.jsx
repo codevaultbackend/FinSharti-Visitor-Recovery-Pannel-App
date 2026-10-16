@@ -12,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useGetSettingsQuery, useGetupdateSettingsMutation } from "../../../redux/features/customer/customerApi";
 import useHandleMutation from "../../../hooks/useHandleMutation";
 import InlineRetry from "../../../components/common/RetryScreen/InlineRetry";
+import ChangePinBottomSheet from "./ChangePinBottomSheet";
 import {
   ContactRound,
   Landmark,
@@ -29,6 +30,7 @@ import { theme } from "../../../theme";
 
 const SettingsSection = () => {
   const navigation = useNavigation();
+  const [changePinVisible, setChangePinVisible] = useState(false);
   const [
 
     loadingKey,
@@ -239,6 +241,8 @@ const SettingsSection = () => {
         }}
       >
 
+
+
         <SettingItem
           title="Personal Info"
           icon={ContactRound}
@@ -246,7 +250,6 @@ const SettingsSection = () => {
             navigation.navigate("profile-screen-personal-info-screen")
           }
         />
-
         <SettingItem
           title="Link Bank Accounts"
           icon={Landmark}
@@ -352,6 +355,7 @@ const SettingsSection = () => {
           icon={KeyRound}
           type="button"
           isLast
+          onPress={() => setChangePinVisible(true)}
         />
 
       </View>
@@ -395,6 +399,21 @@ const SettingsSection = () => {
         />
 
       </View>
+
+
+     <ChangePinBottomSheet
+          visible={changePinVisible}
+          onClose={() => setChangePinVisible(false)}
+          onSubmitPin={async ({ currentPin, newPin, confirmPin }) => {
+            // TODO: Yahan apni Change PIN API call karna.
+            // API success hone par true return karo.
+            // API fail hone par false return karo.
+
+            console.log("Change PIN requested");
+
+            return false;
+          }}
+        />
 
     </>
 

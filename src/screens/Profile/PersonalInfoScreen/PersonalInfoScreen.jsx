@@ -94,7 +94,7 @@ const PersonalInfoScreen = () => {
         flex: 1,
         backgroundColor: "#FCEDD6",
       }}
-    >
+    > 
       {/* STATUS BAR */}
       <StatusBar
         translucent={false}

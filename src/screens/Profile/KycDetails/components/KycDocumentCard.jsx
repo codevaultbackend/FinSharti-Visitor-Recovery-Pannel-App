@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-
 import {
   View,
   Text,
@@ -10,10 +9,9 @@ import {
   BadgeCheck,
   CircleX,
 } from "lucide-react-native";
+
 import { theme } from "../../../../theme";
 import ShimmerPlaceholder from "../../../../components/common/Loader/ShimmerPlaceholder";
-
-
 
 const KycDocumentCard = ({
   title,
@@ -23,206 +21,140 @@ const KycDocumentCard = ({
   loading,
   onPress,
 }) => {
-
   const Icon = icon;
 
   return (
-
     <TouchableOpacity
-      activeOpacity={0.8}
+      activeOpacity={0.85}
       onPress={onPress}
+      disabled={loading}
       style={{
         flexDirection: "row",
         alignItems: "center",
-
-        backgroundColor: verified
-          ? theme.colors.gray100
-          : theme.colors.white,
-
-        borderRadius: theme.radius.lg,
-
-        padding: theme.spacing.lg,
-
-        marginBottom: theme.spacing.lg,
-
-        borderWidth: verified ? 0 : 1,
-        borderStyle: verified ? "solid" : "dashed",
-        borderColor: verified
-          ? "transparent"
-          : theme.colors.border,
+        backgroundColor: "#FFFFFF",
+        borderRadius: 17,
+        paddingHorizontal: 17,
+        paddingVertical: 16,
+        marginBottom: 10,
+        borderWidth: 1,
+        borderColor: "#FFF9F2",
       }}
     >
-
-      {/* ================= ICON ================= */}
-
+      {/* LEFT: DOCUMENT ICON */}
       <View
         style={{
           width: 40,
           height: 40,
-
-          borderRadius: theme.radius.md,
-
-          backgroundColor: theme.colors.navy900,
-
-          justifyContent: "center",
+          borderRadius: 9,
+          backgroundColor: "#F36B21",
           alignItems: "center",
+          justifyContent: "center",
         }}
       >
-
-
-
-
-
-
-
-        <Icon
-          size={theme.iconSize.md}
-          color={theme.colors.white}
-        />
-
-
+        {Icon && (
+          <Icon
+            size={22}
+            color="#FFFFFF"
+            strokeWidth={2}
+          />
+        )}
       </View>
 
-      {/* ================= TEXT ================= */}
-
+      {/* CENTER: DOCUMENT DETAILS */}
       <View
         style={{
           flex: 1,
-          marginLeft: theme.spacing.lg,
+          minWidth: 0,
+          marginLeft: 13,
+          marginRight: 8,
         }}
       >
-
         <Text
           numberOfLines={1}
           style={{
-            color: verified
-              ? theme.colors.gray900
-              : theme.colors.gray700,
-
-            fontSize: theme.typography.b2,
-
-            fontFamily: theme.fonts.medium,
+            color: "#172033",
+            fontSize: 16,
+            fontFamily: theme.fonts.semiBold,
           }}
         >
           {title}
         </Text>
 
-        {
-
-          loading ? (
-
-            <ShimmerPlaceholder
-              width={110}
-              height={12}
-              borderRadius={6}
-              style={{
-                marginTop: 6,
-              }}
-            />
-
-          ) : (
-
-            <Text
-              numberOfLines={1}
-              style={{
-                marginTop: 2,
-
-                color: theme.colors.textLight,
-
-                fontSize: theme.typography.b3,
-
-                fontFamily: theme.fonts.regular,
-              }}
-            >
-              {subtitle}
-            </Text>
-
-          )
-
-        }
-
+        {loading ? (
+          <ShimmerPlaceholder
+            width={110}
+            height={12}
+            borderRadius={6}
+            style={{ marginTop: 6 }}
+          />
+        ) : (
+          <Text
+            numberOfLines={1}
+            style={{
+              color: "#718096",
+              fontSize: 12,
+              fontFamily: theme.fonts.medium,
+            }}
+          >
+            {subtitle}
+          </Text>
+        )}
       </View>
 
-      {/* ================= RIGHT SIDE ================= */}
+      {/* RIGHT: VERIFICATION STATUS */}
+      {loading ? (
+        <ShimmerPlaceholder
+          width={87}
+          height={30}
+          borderRadius={8}
+        />
+      ) : (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 4,
+            backgroundColor: verified
+              ? "#E5F8EF"
+              : "#FEF2F2",
+            borderWidth: 1,
+            borderColor: verified
+              ? "#8CE2BB"
+              : "#FECACA",
+            borderRadius: 8,
+            paddingHorizontal: 8,
+            paddingVertical: 5,
+          }}
+        >
+          {verified ? (
+            <BadgeCheck
+              size={14}
+              color="#FFFFFF"
+              fill="#008F5A"
+              strokeWidth={2}
+            />
+          ) : (
+            <CircleX
+              size={14}
+              color="#DC2626"
+              strokeWidth={2}
+            />
+          )}
 
-     {
-  loading ? (
-
-    <ShimmerPlaceholder
-      width={80}
-      height={32}
-      borderRadius={20}
-    />
-
-  ) : (
-
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-
-        backgroundColor: verified
-          ? "#FFF4EA"
-          : "#FEF2F2",
-
-        borderWidth: 1,
-
-        borderColor: verified
-          ? "#FDBA74"
-          : "#FECACA",
-
-        borderRadius: 999,
-
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-      }}
-    >
-
-      {
-        verified ? (
-
-          <BadgeCheck
-            size={15}
-            color="#EA580C"
-            
-          />
-
-        ) : (
-
-          <CircleX
-            size={15}
-            color="#DC2626"
-        
-          />
-
-        )
-      }
-
-      <Text
-        style={{
-          marginLeft: 4,
-
-          color: verified
-            ? "#EA580C"
-            : "#DC2626",
-
-          fontSize: theme.typography.b3,
-
-          fontFamily: theme.fonts.semiBold,
-        }}
-      >
-        {verified ? "Verified" : "Not Verified"}
-      </Text>
-
-    </View>
-
-  )
-}
-
+          <Text
+            style={{
+              color: verified ? "#008F5A" : "#DC2626",
+              fontSize: 12,
+              fontFamily: theme.fonts.semiBold,
+            }}
+          >
+            {verified ? "Verified" : "Not Verified"}
+          </Text>
+        </View>
+      )}
     </TouchableOpacity>
-
   );
-
 };
 
 export default memo(KycDocumentCard);

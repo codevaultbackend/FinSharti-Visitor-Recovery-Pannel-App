@@ -30,13 +30,13 @@ const SectionHeader = ({
 
       <Text
         style={{
-          color: theme.colors.gray700,
+          color: theme.colors.black,
 
-          fontSize: theme.typography.b3,
+          fontSize: theme.typography.b2 ,
 
           fontFamily: theme.fonts.semiBold,
 
-          textTransform: "uppercase",
+         
 
           letterSpacing: 0.5,
         }}
@@ -56,7 +56,7 @@ const SectionHeader = ({
 
             fontFamily: theme.fonts.bold,
 
-            textTransform: "uppercase",
+            
           }}
         >
           {rightText}

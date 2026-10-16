@@ -25,7 +25,7 @@ import dayjs from "dayjs";
 
 
 import KycStatusCard from "./components/KycStatusCard.jsx";
-import SectionHeader from "./components/SectionHeader.jsx";
+import SectionHeader from "./components/KYCSectionHeader.jsx";
 import KycDocumentCard from "./components/KycDocumentCard.jsx";
 import AddDocumentCard from "./components/AddDocumentCard.jsx";
 import SecurityNotice from "./components/SecurityNotice.jsx";
@@ -35,6 +35,7 @@ import CommonButton from "../../../components/common/Button/CommonButton.jsx";
 import { useGetCustomerKYCdetailsQuery } from "../../../redux/features/customer/customerApi.js";
 import { useNavigation } from "@react-navigation/native";
 import RetryScreen from "../../../components/common/RetryScreen/RetryScreen.jsx";
+import NewFlowCommonHeader from "../../../components/common/BackButton/NewFlowCommonHeader.jsx";
 
 const KycDetailsScreen = () => {
   const {
@@ -48,7 +49,8 @@ const KycDetailsScreen = () => {
   const navigation = useNavigation();
   const kyc = data?.data;
 
-  const documents = useMemo(() => [
+ const documents = useMemo(
+  () => [
     {
       id: "1",
       title: "Aadhaar Card",
@@ -67,24 +69,15 @@ const KycDetailsScreen = () => {
     },
     {
       id: "3",
-      title: "Personal Details",
-      subtitle: kyc?.personalDetailsCompleted
-        ? "Completed"
-        : "Not Completed",
-      icon: UserRound,
-      verified: kyc?.personalDetailsCompleted,
-      screen: "personal-details-verification-screen",
-    },
-    {
-      id: "4",
       title: "Bank Link Account",
       subtitle: kyc?.bankDetails?.accountNumber || "Not Linked",
       icon: Landmark,
-      // verified: kyc?.bankVerified,
       verified: kyc?.bankStatus === "VERIFIED",
       screen: "bank-verification-screen",
     },
-  ], [kyc]);
+  ],
+  [kyc]
+);
 
 
 
@@ -133,16 +126,21 @@ const KycDetailsScreen = () => {
   return (
 
     <SafeAreaView
+      edges={[, 'bottom', 'left', 'right']}
       style={{
         flex: 1,
-        backgroundColor: theme.colors.white,
+        backgroundColor: "#FCEDD6",
       }}
     >
-
+      <NewFlowCommonHeader
+        title="KYC Details"
+        subtitle="Verify Your KYC Details"
+        onBack={() => navigation.goBack()}
+        showNotification={false}
+      />
       <View style={{ flex: 1, paddingHorizontal: theme.spacing.xxl }}>
-        <BackButton
-          title="KYC Details"
-        />
+        {/* HEADER */}
+
 
         <FlatList
           data={error ? [] : documents}
@@ -192,21 +190,21 @@ const KycDetailsScreen = () => {
                 />
 
                 <SectionHeader
-                  title="IDENTITY DOCUMENTS"
-                  rightText={`${completedCount}/${totalCount} COMPLETED`}
+                  title="Identity Documents"
+                  rightText={`${completedCount}/${totalCount} Completed`}
                 />
               </>
             )
           }
-          ListFooterComponent={
-            error ? null : (
-              <>
-                <SecurityNotice />
+          // ListFooterComponent={
+          //   error ? null : (
+          //     <>
+          //       <SecurityNotice />
 
 
-              </>
-            )
-          }
+          //     </>
+          //   )
+          // }
         />
       </View>
 
