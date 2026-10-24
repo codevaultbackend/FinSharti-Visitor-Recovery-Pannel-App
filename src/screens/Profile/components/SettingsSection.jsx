@@ -385,7 +385,17 @@ const SettingsSection = () => {
         <SettingItem
           title="FAQ"
           icon={CircleHelp}
+            onPress={() => navigation.navigate("help-support-faq-question")}
+
         />
+
+<SettingItem
+  title="Raise Support Ticket"
+  icon={Headset}
+  onPress={() =>
+    navigation.navigate("raise-support-ticket")
+  }
+/>
 
         <SettingItem
           title="Terms of Services"
@@ -401,19 +411,19 @@ const SettingsSection = () => {
       </View>
 
 
-     <ChangePinBottomSheet
-          visible={changePinVisible}
-          onClose={() => setChangePinVisible(false)}
-          onSubmitPin={async ({ currentPin, newPin, confirmPin }) => {
-            // TODO: Yahan apni Change PIN API call karna.
-            // API success hone par true return karo.
-            // API fail hone par false return karo.
+      <ChangePinBottomSheet
+        visible={changePinVisible}
+        onClose={() => setChangePinVisible(false)}
+        onSubmitPin={async ({ currentPin, newPin, confirmPin }) => {
+          // TODO: Yahan apni Change PIN API call karna.
+          // API success hone par true return karo.
+          // API fail hone par false return karo.
 
-            console.log("Change PIN requested");
+          console.log("Change PIN requested");
 
-            return false;
-          }}
-        />
+          return false;
+        }}
+      />
 
     </>
 

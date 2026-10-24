@@ -1664,7 +1664,7 @@ const Step2GoldLoanInfoDetail = ({
                 visible={goldTypeVisible}
                 onClose={() => setGoldTypeVisible(false)}
                 sheetheading="Select Gold Type"
-                heightPercent={0.68}
+                heightPercent={0.5}
                 showHeader={true}
                 showDragHandle={true}
                 enableDrag={true}
@@ -1672,14 +1672,15 @@ const Step2GoldLoanInfoDetail = ({
                 closeOnDragDown={true}
                 sheetBg="#FFFFFF"
                 contentStyle={{
-                    paddingHorizontal: 4,
+                    paddingHorizontal: 16,
                     paddingTop: 8,
                 }}
             >
                 <Text
                     style={{
                         marginBottom: theme.spacing.lg,
-                        fontSize: theme.typography.b3,
+                      
+                              fontSize: theme.typography.b3,
                         fontFamily: theme.fonts.regular,
                         color: theme.colors.gray500,
                     }}

@@ -321,27 +321,27 @@ const Step2AgricultureLoanApplyMainScreen = ({
     };
 
    const scrollToFirstError = (errors, errorOrder) => {
-  const firstErrorField = errorOrder.find(
-    fieldName => errors[fieldName],
-  );
+        const firstErrorField = errorOrder.find(
+            fieldName => errors[fieldName],
+        );
 
-  if (!firstErrorField) {
-    return;
-  }
+        if (!firstErrorField) {
+            return;
+        }
 
-  requestAnimationFrame(() => {
-    const y = fieldPositions.current[firstErrorField];
+        requestAnimationFrame(() => {
+            const y = fieldPositions.current[firstErrorField];
 
-    if (typeof y !== "number") {
-      return;
-    }
+            if (typeof y !== "number") {
+                return;
+            }
 
-    scrollViewRef.current?.scrollTo({
-      y: Math.max(y - 30, 0),
-      animated: true,
-    });
-  });
-};
+            scrollViewRef.current?.scrollTo({
+                y: Math.max(y - 30, 0),
+                animated: true,
+            });
+        });
+    };
 
     // =====================================================
 
@@ -969,103 +969,76 @@ const Step2AgricultureLoanApplyMainScreen = ({
 
     // =====================================================
 
- const validateAgricultureDetails = (fieldName = null) => {
-    console.log("\n========== AGRICULTURE VALIDATION START ==========");
-    console.log("Field being validated:", fieldName || "ALL FIELDS");
-    console.log("Current form data:", form);
 
-    const fields = fieldName
-        ? [fieldName]
-        : ["landArea", "currentCropType", "annualIncome"];
+    const validateAgricultureDetails = (fieldName = null) => {
+        const fields = fieldName
+            ? [fieldName]
+            : ["landDetails", "currentCropType", "annualIncome"];
 
-    const newErrors = {};
+        const newErrors = {};
 
-    fields.forEach(field => {
-        const textValue = String(form?.[field] ?? "").trim();
+        fields.forEach((field) => {
+            const textValue = String(form?.[field] ?? "").trim();
 
-        console.log(`\nChecking field: ${field}`);
-        console.log("Raw value:", form?.[field]);
-        console.log("Trimmed value:", textValue);
-
-        if (field === "landArea") {
-            if (!textValue) {
-                newErrors.landArea =
-                    "Please enter agricultural land area";
-            } else if (
-                !/^\d+(\.\d+)?$/.test(textValue) ||
-                Number(textValue) <= 0
-            ) {
-                newErrors.landArea =
-                    "Please enter a valid land area";
+            // LAND DETAILS: letters and numbers allowed
+            if (field === "landDetails") {
+                if (!textValue) {
+                    newErrors.landDetails =
+                        "Please enter agricultural land details";
+                }
             }
-        }
 
-        if (field === "currentCropType" && !textValue) {
-            newErrors.currentCropType =
-                "Please enter crop specialization";
-        }
-
-        if (field === "annualIncome") {
-            if (!textValue) {
-                newErrors.annualIncome =
-                    "Please enter annual agriculture income";
-            } else if (
-                !/^\d+$/.test(textValue) ||
-                Number(textValue) <= 0
-            ) {
-                newErrors.annualIncome =
-                    "Please enter valid annual income";
+            // CROP DETAILS
+            if (field === "currentCropType") {
+                if (!textValue) {
+                    newErrors.currentCropType =
+                        "Please enter crop specialization";
+                }
             }
+
+            // ANNUAL INCOME: positive whole number only
+            if (field === "annualIncome") {
+                if (!textValue) {
+                    newErrors.annualIncome =
+                        "Please enter annual agriculture income";
+                } else if (
+                    !/^\d+$/.test(textValue) ||
+                    Number(textValue) <= 0
+                ) {
+                    newErrors.annualIncome =
+                        "Please enter valid annual income";
+                }
+            }
+        });
+
+        // Validate individual field on blur
+        if (fieldName) {
+            updateFieldError(fieldName, newErrors);
+            return !newErrors[fieldName];
         }
 
-        if (newErrors[field]) {
-            console.log("❌ VALIDATION FAILED:", field);
-            console.log("Error message:", newErrors[field]);
-        } else {
-            console.log("✅ VALIDATION PASSED:", field);
+        // Validate all fields on Continue
+        setErrors((previous) => ({
+            ...previous,
+            landDetails: undefined,
+            currentCropType: undefined,
+            annualIncome: undefined,
+            ...newErrors,
+        }));
+
+        if (Object.keys(newErrors).length > 0) {
+            scrollToFirstError(newErrors, [
+                "landDetails",
+                "currentCropType",
+                "annualIncome",
+            ]);
+
+            return false;
         }
-    });
 
-    console.log("\nAll validation errors:", newErrors);
+        return true;
+    };
 
-    if (fieldName) {
-        updateFieldError(fieldName, newErrors);
-
-        const isValid = !newErrors[fieldName];
-
-        console.log("Single-field validation result:", isValid);
-        console.log("========== VALIDATION END ==========\n");
-
-        return isValid;
-    }
-
-    setErrors(newErrors);
-
-    if (Object.keys(newErrors).length > 0) {
-        console.log(
-            "❌ Invalid fields:",
-            Object.keys(newErrors)
-        );
-
-        console.log(
-            "Scrolling to first invalid field..."
-        );
-
-        scrollToFirstError(newErrors, [
-            "landArea",
-            "currentCropType",
-            "annualIncome",
-        ]);
-
-        console.log("========== VALIDATION END: FAILED ==========\n");
-        return false;
-    }
-
-    console.log("✅ All fields valid. Continue is allowed.");
-    console.log("========== VALIDATION END: SUCCESS ==========\n");
-
-    return true;
-};
 
     // =====================================================
 

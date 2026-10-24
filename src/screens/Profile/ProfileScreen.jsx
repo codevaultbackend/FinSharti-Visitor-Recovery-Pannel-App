@@ -65,33 +65,7 @@ const ProfileScreen = ({navigation}) => {
 
   const handleBack = () => {
 
-    if (currentStep > 1) {
-
-      setErrors({});
-
-      setCurrentStep(
-
-        previous =>
-
-          previous - 1
-
-      );
-
-      requestAnimationFrame(() => {
-
-        scrollViewRef.current?.scrollTo({
-
-          y: 0,
-
-          animated: false,
-
-        });
-
-      });
-
-      return;
-
-    }
+    
 
     navigation.goBack();
 

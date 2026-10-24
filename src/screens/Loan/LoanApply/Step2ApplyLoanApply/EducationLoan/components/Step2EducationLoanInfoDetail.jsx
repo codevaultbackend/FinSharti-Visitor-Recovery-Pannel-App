@@ -2491,7 +2491,7 @@ const Step2EducationLoanInfoDetail = ({
 
                 contentStyle={{
                     paddingHorizontal:
-                        4,
+                        16,
 
                     paddingTop:
                         8,

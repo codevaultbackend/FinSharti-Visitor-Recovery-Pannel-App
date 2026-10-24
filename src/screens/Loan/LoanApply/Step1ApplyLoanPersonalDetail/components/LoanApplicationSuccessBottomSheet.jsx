@@ -175,28 +175,24 @@
                     paddingBottom: 0,
                 }}
 
-                closeButtonStyle={{
-                    top: -56,
-                    left: "50%",
-                    marginLeft: -20,
-                    width: 40,
-                    height: 40,
-                    borderRadius: 20,
-                    backgroundColor: "#FFFFFF",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    zIndex: 100,
-                    elevation: 10,
-                    shadowColor: "#000000",
-                    shadowOffset: {
-                        width: 0,
-                        height: 2,
-                    },
-                    shadowOpacity: 0.12,
-                    shadowRadius: 8,
-                }}
+                  closeButtonStyle={{
+                position: "absolute",
+                top: -60,
+                left: "50%",
+                marginLeft: -22,
+                width: 44,
+                height: 44,
+                borderRadius: 22,
+                backgroundColor: "#000000",
+                borderWidth: 1,
+                borderColor: "#FFFFFF",
+                alignItems: "center",
+                justifyContent: "center",
+                zIndex: 999,
+                elevation: 10,
+            }}
 
-                closeIconColor="#111111"
+                closeIconColor="#fffefe"
 
                 closeIconSize={22}
 

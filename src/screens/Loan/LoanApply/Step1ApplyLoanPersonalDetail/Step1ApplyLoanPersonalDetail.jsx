@@ -5,11 +5,12 @@ import React, {
 } from "react";
 
 import {
-    View,
-    ScrollView,
-    Text,
-    RefreshControl,
-    ActivityIndicator,
+  View,
+  Text,
+  ScrollView,
+  RefreshControl,
+  ActivityIndicator,
+  BackHandler, // Add this
 } from "react-native";
 
 import {
@@ -1058,7 +1059,63 @@ const Step1ApplyLoanPersonalDetail = ({
     // =====================================================
 
 
+// =====================================================
+// ANDROID HARDWARE BACK BUTTON
+// =====================================================
 
+useEffect(() => {
+  const handleAndroidBackPress = () => {
+    // 1. Success sheet open hai toh pehle close karo
+    if (successSheetVisible) {
+      setSuccessSheetVisible(false);
+      return true;
+    }
+
+    // 2. Help sheet open hai toh pehle close karo
+    if (helpSheetVisible) {
+      setHelpSheetVisible(false);
+      return true;
+    }
+
+    // 3. Step 2 se Step 1 par wapas jao
+    if (currentStep === 2) {
+      setErrors({});
+      setCurrentStep(1);
+
+      requestAnimationFrame(() => {
+        scrollViewRef.current?.scrollTo({
+          y: 0,
+          animated: false,
+        });
+      });
+
+      return true;
+    }
+
+    // 4. Step 1 se previous screen par jao
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return true;
+    }
+
+    // 5. Navigation history nahi hai toh Android ka default behavior
+    return false;
+  };
+
+  const backHandler = BackHandler.addEventListener(
+    "hardwareBackPress",
+    handleAndroidBackPress
+  );
+
+  return () => {
+    backHandler.remove();
+  };
+}, [
+  currentStep,
+  helpSheetVisible,
+  successSheetVisible,
+  navigation,
+]);
 
 
 
@@ -1143,6 +1200,7 @@ const Step1ApplyLoanPersonalDetail = ({
                 "left",
                 "right",
                 "bottom",
+                
             ]}
             style={{
                 flex: 1,

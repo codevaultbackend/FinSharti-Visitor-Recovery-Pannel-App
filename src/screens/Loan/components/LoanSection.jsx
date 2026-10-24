@@ -93,96 +93,29 @@ const LoanSection = () => {
 
 
 
+
     const handleLoanPress = (item) => {
-        console.log("LOAN API ITEM:", item);
 
-        // ==========================================
-        // 1. MULTIPLE LOANS
-        // ==========================================
-
-        const loanCount =
-            item?.loanCount ??
-            item?.types?.reduce(
-                (total, type) =>
-                    total + (type?.loanCount || 0),
-                0
-            );
-
-        if (loanCount > 1) {
-
-            navigation.navigate(
-                "loan-category-screen",
-                {
-                    category: item?.category,
-                    categoryName: item?.name,
-                }
-            );
-
-            return;
-        }
-
-        // ==========================================
         // 2. SINGLE LOAN
-        // ==========================================
-
         const loan = item?.loan;
 
-        if (!loan) {
-            Alert.alert(
-                "Loan Unavailable",
-                "Loan details are not available."
-            );
-            return;
-        }
+        navigation.navigate("step1-apply-loan-personal-detail", {
+            loan,
+            loanId: loan?._id,
+          
+        });
 
-        // ==========================================
-        // DYNAMIC DOCUMENTS
-        // ==========================================
 
-        const documents = Array.isArray(loan?.documents)
-            ? loan.documents
-            : [];
 
-        console.log("LOAN DOCUMENTS:", documents);
 
-        // ==========================================
-        // 3. PROCESSING TYPE
-        // ==========================================
 
-        if (loan.processingType === "INSTANT") {
+        // 4. INSTANT LOAN
 
-            navigation.navigate(
-                "apply-instant-loan",
-                {
-                    product: loan,
-                    productId: loan?._id,
-                    documents: documents,
-                }
-            );
 
-            return;
-        }
+        // 5. MANUAL LOAN - STEP 1
 
-         
-        // ==========================================
-        // 4. MANUAL LOAN
-        // ==========================================
- else{
-    // step1-apply-loan-personal-detail"
-      navigation.navigate(
-               "step1-apply-loan-personal-detail",
-        {
-               loan: loan,
-                 loanId: loan?._id,
-                    //    documents: documents,
-                      }
-              );
- }
-
-        const category = loan?.category;
-
-        
     };
+
 
     return (
 
@@ -190,7 +123,7 @@ const LoanSection = () => {
             style={{
                 marginTop:
                     theme.spacing.sm,
-             
+
 
 
             }}
@@ -211,7 +144,7 @@ const LoanSection = () => {
 
                     marginBottom: theme.spacing.xl,
 
-                   
+
                 }}
             >
 
@@ -224,7 +157,7 @@ const LoanSection = () => {
 
                         height: 1,
 
-                            backgroundColor: "#fe804a3d",
+                        backgroundColor: "#fe804a3d",
 
                     }}
                 />
@@ -267,7 +200,7 @@ const LoanSection = () => {
 
             {/* Heading */}
 
-           
+
 
             {/* Error */}
 
@@ -285,7 +218,7 @@ const LoanSection = () => {
 
                     containerStyle={{
                         width: 'auto',
-                      paddingHorizontal:
+                        paddingHorizontal:
                             theme.spacing.lg,
                         borderWidth: 0.1,
 
@@ -326,7 +259,7 @@ const LoanSection = () => {
 
                         paddingHorizontal:
                             theme.spacing.lg,
-                          
+
 
                     }}
 
@@ -345,7 +278,7 @@ const LoanSection = () => {
 
                         paddingBottom:
                             theme.spacing.massive,
-                            
+
 
                     }}
 

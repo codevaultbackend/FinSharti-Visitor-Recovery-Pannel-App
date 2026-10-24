@@ -1188,7 +1188,7 @@ const Step2VechleLoanInfoDetail = ({
 
                 sheetheading="Select Vehicle Type"
 
-                heightPercent={0.60}
+                heightPercent={0.5}
 
                 showHeader={true}
                 showDragHandle={true}
@@ -1200,7 +1200,8 @@ const Step2VechleLoanInfoDetail = ({
                 sheetBg="#FFFFFF"
 
                 contentStyle={{
-                    paddingHorizontal: 4,
+                  
+                    paddingHorizontal: 16,
                     paddingTop: 8,
                 }}
             >
@@ -1383,7 +1384,7 @@ const Step2VechleLoanInfoDetail = ({
                 sheetBg="#FFFFFF"
 
                 contentStyle={{
-                    paddingHorizontal: 4,
+                    paddingHorizontal: 16,
                     paddingTop: 8,
                 }}
             >

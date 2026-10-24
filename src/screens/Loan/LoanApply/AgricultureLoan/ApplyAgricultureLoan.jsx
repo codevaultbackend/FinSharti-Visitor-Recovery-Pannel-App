@@ -370,27 +370,27 @@ const validateStep3 = (
   // LAND AREA
   // ========================================
 
-  const landAreaValue =
+  const landDetailsValue =
     String(
-      formData?.landArea || ""
+      formData?.landDetails || ""
     ).trim();
 
-  const landArea =
+  const landDetails =
     Number(
-      formData?.landArea
+      formData?.landDetails
     );
 
-  if (!landAreaValue) {
+  if (!landDetailsValue) {
 
-    errors.landArea =
+    errors.landDetails =
       "Enter land area";
 
   } else if (
-    Number.isNaN(landArea) ||
-    landArea <= 0
+    Number.isNaN(landDetails) ||
+    landDetails <= 0
   ) {
 
-    errors.landArea =
+    errors.landDetails =
       "Enter valid land area";
   }
 
@@ -998,9 +998,9 @@ const ApplyAgricultureLoan = ({
         currentCropType:
           formData?.currentCropType,
 
-        landArea:
+        landDetails:
           toNumber(
-            formData?.landArea
+            formData?.landDetails
           ),
 
         irrigationSource:

@@ -47,13 +47,15 @@ import Step2VechleLoanApplyMainScreen from '../screens/Loan/LoanApply/Step2Apply
 import Step2EducationLoanApplyMainScreen from '../screens/Loan/LoanApply/Step2ApplyLoanApply/EducationLoan/Step2EducationLoanApplyMainScreen.jsx'
 import Step2AgricultureLoanApplyMainScreen from '../screens/Loan/LoanApply/Step2ApplyLoanApply/Agriculture/Step2AgricultureLoanApplyMainScreen.jsx'
 import LoanApplicationTrackingScreen from '../screens/GetLoan/LoanApplicationTracking/LoanApplicationTrackingScreen.jsx'
- 
+
 
 
 import LoanDisbursedDetails from '../screens/GetLoan/LoanApplicationTracking/DissbursadlaonDetail.jsx'
 import EMIDetailsScreen from '../screens/GetLoan/LoanApplicationTracking/EMIDetailsScreen.jsx'
 import GetBankAccountScreen from '../screens/BankAccount/BankAccountScreen.jsx'
 import HelpSupportScreen from '../screens/HelpAndSuport/HelpAndSupport.jsx'
+import HelpSupportFaqQuestion from '../screens/HelpCenter/HelpSupportFaqQuestion.jsx'
+import RaiseSupportTicketScreen from '../screens/RaiseSupportTicket/RaiseSupportTicketScreen.jsx'
 
 const Stack = createNativeStackNavigator();
 
@@ -133,8 +135,20 @@ const AppStack = () => {
         name="help-support-screen"
         component={HelpSupportScreen}
       />
-
+      <Stack.Screen
+        name="raise-support-ticket"
+        component={
+          RaiseSupportTicketScreen
+        }
+      />
       
+
+      <Stack.Screen
+        name="help-support-faq-question"
+        component={HelpSupportFaqQuestion}
+      />
+
+
       <Stack.Screen
         name="profile-screen-kyc-details"
         component={KycDetailsScreen
@@ -186,7 +200,7 @@ const AppStack = () => {
         name="step-2-apply-education -loan"
         component={Step2EducationLoanApplyMainScreen}
       />
-      
+
       <Stack.Screen
         name="apply-gold-loan"
         component={ApplyGoldLoan}
@@ -220,7 +234,7 @@ const AppStack = () => {
         name="loan-disbursed-get-single-loan-detail"
         component={LoanDisbursedDetails}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="loan-emi-details-get-single-loan-detail"
         component={EMIDetailsScreen}
       />
@@ -307,6 +321,8 @@ const AppStack = () => {
           Step1ApplyLoanPersonalDetail
         }
       />
+      
+
 
     </Stack.Navigator>
   );

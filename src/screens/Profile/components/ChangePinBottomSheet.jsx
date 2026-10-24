@@ -15,6 +15,7 @@ import { Eye, EyeOff, ShieldCheck } from "lucide-react-native";
 import NewCustomBottomSheet from "../../../components/common/Modal/NewCustomBottomSheet";
 import CommonButton from "../../../components/common/Button/CommonButton";
 import { theme } from "../../../theme";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const PIN_LENGTH = 6;
 
@@ -62,7 +63,6 @@ const PinInputSection = memo(
         
           paddingVertical: 13,
           marginBottom: 16,
-          borderWidth: 1,
           borderColor:     "#FFFFFF",
         }}
       >
@@ -149,6 +149,7 @@ const PinInputSection = memo(
                   height: 53,
                   borderRadius: 13,
                   borderWidth: 1,
+               
                   borderColor: error
                     ? COLORS.error
                     : isActive
@@ -242,6 +243,8 @@ const ChangePinBottomSheet = ({
   const currentPinRef = useRef(null);
   const newPinRef = useRef(null);
   const confirmPinRef = useRef(null);
+    const insets =
+      useSafeAreaInsets();
 
   const resetForm = () => {
     setCurrentPin("");
@@ -380,14 +383,7 @@ const ChangePinBottomSheet = ({
         borderTopRightRadius: 32,
         overflow: "visible",
       }}
-      //    headerStyle={{
-      //        height: HEADER_HEIGHT,
-      //        minHeight: HEADER_HEIGHT,
-      //        paddingTop: 18,
-      //        paddingBottom: 5,
-      //        justifyContent: "center",
-      //        overflow: "visible",
-      //    }}
+    
       headingContainerStyle={{
         flex: 1,
         alignItems: "center",
@@ -435,7 +431,7 @@ const ChangePinBottomSheet = ({
           paddingHorizontal: 10,
           paddingTop: 16,
           paddingBottom: 12,
-          borderWidth:1,
+       
         }}
       >
 
@@ -560,6 +556,7 @@ const ChangePinBottomSheet = ({
             loading={loading}
             disabled={loading}
             containerStyle={{
+              
               width: "100%",
               height: 54,
               minHeight: 54,

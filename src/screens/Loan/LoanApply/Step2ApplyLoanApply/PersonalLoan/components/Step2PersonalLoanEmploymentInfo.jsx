@@ -172,7 +172,9 @@ const Step2PersonalLoanEmploymentInfo = ({
     return (
         <>
             <View
+            
                 style={{
+                  
                     marginHorizontal: 16,
                     marginTop: 16,
                     paddingHorizontal: 20,
@@ -430,7 +432,7 @@ const Step2PersonalLoanEmploymentInfo = ({
                 visible={sheetVisible}
                 onClose={closeSheet}
                 sheetheading={sheetConfig.title}
-                heightPercent={0.68}
+                heightPercent={0.4}
                 showHeader={true}
                 showDragHandle={true}
                 enableDrag={true}
@@ -438,7 +440,7 @@ const Step2PersonalLoanEmploymentInfo = ({
                 closeOnDragDown={true}
                 sheetBg="#FFFFFF"
                 contentStyle={{
-                    paddingHorizontal: 4,
+                    paddingHorizontal: 16,
                     paddingTop: 8,
                 }}
             >
@@ -458,6 +460,7 @@ const Step2PersonalLoanEmploymentInfo = ({
                                 closeSheet();
                             }}
                             style={{
+                              
                                 minHeight: 58,
                                 borderRadius: 14,
                                 borderWidth: 1,

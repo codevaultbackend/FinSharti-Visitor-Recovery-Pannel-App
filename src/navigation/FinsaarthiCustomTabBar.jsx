@@ -45,10 +45,11 @@ const getIconName = routeName => {
 };
 
 export default function FinsaarthiCustomTabBar({
-  state,
+   state,
   navigation,
   loanApplications = [],
   onLoanApplicationPress,
+  isHomeScreen = false,
 }) {
   const insets = useSafeAreaInsets();
 
@@ -114,11 +115,13 @@ export default function FinsaarthiCustomTabBar({
         
       }}
     >
-      {/* Floating application carousel stays above the tab bar */}
-      <FloatingLoanApplicationCarousel
-        items={loanApplications}
-        onContinue={onLoanApplicationPress}
-      />
+{/* Floating carousel: Home screen only */}
+{isHomeScreen && (
+  <FloatingLoanApplicationCarousel
+    items={loanApplications}
+    onContinue={onLoanApplicationPress}
+  />
+)}
 
       {/* White bottom area behind the floating black tab */}
       <View

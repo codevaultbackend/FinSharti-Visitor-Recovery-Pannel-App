@@ -1,4 +1,4 @@
- 
+
 import React from "react";
 import { View, Text } from "react-native";
 
@@ -86,9 +86,10 @@ const AgricultureInputField = ({
     registerFieldPosition,
     scrollViewRef,
 }) => {
-const isLandArea =
-    fieldName === "landArea" ||
-    fieldName === "currentCropType";            
+
+    const isMultilineField =
+        fieldName === "landDetails" ||
+        fieldName === "currentCropType";
 
     return (
         <View style={{ marginTop: 18 }}>
@@ -101,9 +102,9 @@ const isLandArea =
                 editable={true}
                 keyboardType={keyboardType}
                 autoCapitalize={
-                    isLandArea ? "sentences" : "none"
+                    isMultilineField ? "sentences" : "none"
                 }
-                multiline={isLandArea}
+                multiline={isMultilineField}
                 leftIcon={
                     <MaterialIcons
                         name={icon}
@@ -111,52 +112,44 @@ const isLandArea =
                         color="#A7B6C8"
                     />
                 }
-
-                // Keep the existing icon styling.
                 leftIconContainerStyle={{
                     marginLeft: 0,
                     marginRight: 8,
-                    alignSelf: isLandArea
+                    alignSelf: isMultilineField
                         ? "flex-start"
                         : "center",
-                    marginTop: isLandArea ? 10 : 0,
+                    marginTop: isMultilineField ? 10 : 0,
                 }}
-
-                // Error is rendered below the input
-                // to preserve the existing UI.
                 error={null}
-
-                // Scroll-position registration fix.
                 fieldName={fieldName}
                 registerFieldPosition={registerFieldPosition}
                 scrollContentRef={scrollViewRef}
-
                 containerStyle={{
                     marginBottom: 0,
                 }}
                 inputContainerStyle={{
-                    minHeight: isLandArea ? 100 : 48,
-                    height: isLandArea ? 100 : 48,
+                    minHeight: isMultilineField ? 100 : 48,
+                    height: isMultilineField ? 100 : 48,
                     borderRadius: 12,
                     backgroundColor: "#FBFCFE",
                     borderColor: error ? "#EF4444" : "#DFE7F0",
                     borderWidth: 1,
                     paddingHorizontal: 13,
-                    alignItems: isLandArea
+                    alignItems: isMultilineField
                         ? "flex-start"
                         : "center",
                 }}
                 inputStyle={{
-                    minHeight: isLandArea ? 94 : 46,
-                    height: isLandArea ? 94 : 46,
-                    textAlignVertical: isLandArea
+                    minHeight: isMultilineField ? 94 : 46,
+                    height: isMultilineField ? 94 : 46,
+                    textAlignVertical: isMultilineField
                         ? "top"
                         : "center",
                     fontSize: 12,
                     lineHeight: 17,
                     fontFamily: theme.fonts.regular,
                     color: "#4B5563",
-                    paddingVertical: isLandArea ? 10 : 0,
+                    paddingVertical: isMultilineField ? 10 : 0,
                 }}
             />
 
@@ -176,6 +169,7 @@ const isLandArea =
             )}
         </View>
     );
+
 };
 
 // =====================================================
@@ -185,8 +179,8 @@ const isLandArea =
 const Step2AgricultureLoanInfoDetail = ({
     form = {},
     errors = {},
-    onChange = () => {},
-    onBlur = () => {},
+    onChange = () => { },
+    onBlur = () => { },
     registerFieldPosition,
     scrollViewRef,
 }) => {
@@ -305,19 +299,13 @@ const Step2AgricultureLoanInfoDetail = ({
                     />
 
                     <AgricultureInputField
-                        placeholder="Enter Agricultural land"
-                        value={form?.landArea}
-                        onChangeText={(value) =>
-                            onChange(
-                                "landArea",
-                                value.replace(/[^0-9.]/g, "")
-                            )
-                        }
-                        onBlur={() => onBlur("landArea")}
-                        error={errors?.landArea}
-                       
-                        icon="layers"
-                        fieldName="landArea"
+                        placeholder="Enter agricultural land details"
+                        value={form?.landDetails}
+                        onChangeText={(value) => onChange("landDetails", value)}
+                        onBlur={() => onBlur("landDetails")}
+                        error={errors?.landDetails}
+                        icon="landscape"
+                        fieldName="landDetails"
                         registerFieldPosition={registerFieldPosition}
                         scrollViewRef={scrollViewRef}
                     />
@@ -384,4 +372,3 @@ const Step2AgricultureLoanInfoDetail = ({
 };
 
 export default Step2AgricultureLoanInfoDetail;
- 

@@ -1,1390 +1,1390 @@
-// =======================================================
-// Finsaarthi Design System
-// theme/index.js
-// Part - 1
-// =======================================================
-
-/* =======================================================
- * COLORS
- * ======================================================= */
-
-const colors = {
-  /* ---------------------------------- */
-  /* PRIMARY */
-  /* ---------------------------------- */
-
-primary900: "#C85A14",
-primary700: "#E56A1F",
-primary500: "#F47C2C", // Branda
-primary400: "#FF8B43",
-primary300: "#FFB27D",
-primary100: "#FFF4EC",
-primary50: "#FFF9F5",
-  /* ---------------------------------- */
-  /* SECONDARY (NAVY) */
-  /* ---------------------------------- */
-
-  navy900: "#172B3A",
-  navy700: "#25384D",
-  navy500: "#3A5268",
-  navy300: "#6D8295",
-
-  /* ---------------------------------- */
-  /* NEUTRAL */
-  /* ---------------------------------- */
-
-  black: "#111827",
+  // =======================================================
+  // Finsaarthi Design System
+  // theme/index.js
+  // Part - 1
+  // =======================================================
+
+  /* =======================================================
+  * COLORS
+  * ======================================================= */
+
+  const colors = {
+    /* ---------------------------------- */
+    /* PRIMARY */
+    /* ---------------------------------- */
+
+  primary900: "#C85A14",
+  primary700: "#E56A1F",
+  primary500: "#F47C2C", // Branda
+  primary400: "#FF8B43",
+  primary300: "#FFB27D",
+  primary100: "#FFF4EC",
+  primary50: "#FFF9F5",
+    /* ---------------------------------- */
+    /* SECONDARY (NAVY) */
+    /* ---------------------------------- */
+
+    navy900: "#172B3A",
+    navy700: "#25384D",
+    navy500: "#3A5268",
+    navy300: "#6D8295",
+
+    /* ---------------------------------- */
+    /* NEUTRAL */
+    /* ---------------------------------- */
+
+    black: "#111827",
 
-  gray900: "#1F2937",
-  gray700: "#4B5563",
-  gray500: "#6B7280",
-  gray300: "#D1D5DB",
-  gray200: "#E5E7EB",
-  gray100: "#F3F4F6",
+    gray900: "#1F2937",
+    gray700: "#4B5563",
+    gray500: "#6B7280",
+    gray300: "#D1D5DB",
+    gray200: "#E5E7EB",
+    gray100: "#F3F4F6",
 
-  white: "#FFFFFF",
+    white: "#FFFFFF",
 
-  /* ---------------------------------- */
-  /* SEMANTIC */
-  /* ---------------------------------- */
+    /* ---------------------------------- */
+    /* SEMANTIC */
+    /* ---------------------------------- */
 
-  success: "#22C55E",
-  warning: "#F59E0B",
-  error: "#EF4444",
-  info: "#3B82F6",
+    success: "#22C55E",
+    warning: "#F59E0B",
+    error: "#EF4444",
+    info: "#3B82F6",
 
-  /* ---------------------------------- */
-  /* COMMON */
-  /* ---------------------------------- */
+    /* ---------------------------------- */
+    /* COMMON */
+    /* ---------------------------------- */
 
-  card: "#FFF9F5",
-   background: "#F6F8F7",
+    card: "#FFF9F5",
+    background: "#F6F8F7",
 
-  text: "#111827",
-  textSecondary: "#4B5563",
-  textLight: "#6B7280",
+    text: "#111827",
+    textSecondary: "#4B5563",
+    textLight: "#6B7280",
 
-  placeholder: "#6B7280",
+    placeholder: "#6B7280",
 
-  border: "#D1D5DB",
-  divider: "#E5E7EB",
+    border: "#D1D5DB",
+    divider: "#E5E7EB",
 
-  overlay: "rgba(17,24,39,0.45)",
+    overlay: "rgba(17,24,39,0.45)",
 
-  transparent: "transparent",
-};
+    transparent: "transparent",
+  };
 
-/* =======================================================
- * LINEAR GRADIENTS
- * ======================================================= */
+  /* =======================================================
+  * LINEAR GRADIENTS
+  * ======================================================= */
 
-const gradients = {
-  primary: [
-    "#FF8B43",
-    "#F47C2C",
-  ],
+  const gradients = {
+    primary: [
+      "#FF8B43",
+      "#F47C2C",
+    ],
 
-  secondary: [
-    "#25384D",
-    "#172B3A",
-  ],
+    secondary: [
+      "#25384D",
+      "#172B3A",
+    ],
 
-  success: [
-    "#4ADE80",
-    "#22C55E",
-  ],
+    success: [
+      "#4ADE80",
+      "#22C55E",
+    ],
 
-  warning: [
-    "#FBBF24",
-    "#F59E0B",
-  ],
+    warning: [
+      "#FBBF24",
+      "#F59E0B",
+    ],
 
-  error: [
-    "#F87171",
-    "#EF4444",
-  ],
+    error: [
+      "#F87171",
+      "#EF4444",
+    ],
 
-  info: [
-    "#60A5FA",
-    "#3B82F6",
-  ],
-};
+    info: [
+      "#60A5FA",
+      "#3B82F6",
+    ],
+  };
 
-/* =======================================================
- * TYPOGRAPHY
- * ======================================================= */
+  /* =======================================================
+  * TYPOGRAPHY
+  * ======================================================= */
 
-const typography = {
+  const typography = {
 
-  /* ---------------------------- */
-  /* DISPLAY */
-  /* ---------------------------- */
+    /* ---------------------------- */
+    /* DISPLAY */
+    /* ---------------------------- */
 
-  displayXL: 48,
+    displayXL: 48,
 
-  displayLG: 40,
+    displayLG: 40,
 
-  displayMD: 30,
+    displayMD: 30,
 
-  /* ---------------------------- */
-  /* HEADINGS */
-  /* ---------------------------- */
+    /* ---------------------------- */
+    /* HEADINGS */
+    /* ---------------------------- */
 
-  h1: 28,
+    h1: 28,
 
-  h2: 24,
+    h2: 24,
 
-  h3: 20,
+    h3: 20,
 
-  h4: 18,
+    h4: 18,
 
-  /* ---------------------------- */
-  /* BODY */
-  /* ---------------------------- */
+    /* ---------------------------- */
+    /* BODY */
+    /* ---------------------------- */
 
-  b1: 16,
+    b1: 16,
 
-  b2: 14,
+    b2: 14,
 
-  b3: 12,
+    b3: 12,
 
-  caption: 10,
+    caption: 10,
 
-  button: 16,
+    button: 16,
 
-  nav: 12,
-};
+    nav: 12,
+  };
 
-/* =======================================================
- * FONT FAMILY
- * ======================================================= */
+  /* =======================================================
+  * FONT FAMILY
+  * ======================================================= */
 
-const fonts = {
-  /* ===================================== */
-  /* SORA (HEADINGS) */
-  /* ===================================== */
+  const fonts = {
+    /* ===================================== */
+    /* SORA (HEADINGS) */
+    /* ===================================== */
 
-  headingThin: "Sora-Thin",
-  headingExtraLight: "Sora-ExtraLight",
-  headingLight: "Sora-Light",
-  headingRegular: "Sora-Regular",
-  headingMedium: "Sora-Medium",
-  headingSemiBold: "Sora-SemiBold",
-  headingBold: "Sora-Bold",
-  headingExtraBold: "Sora-ExtraBold",
+    headingThin: "Sora-Thin",
+    headingExtraLight: "Sora-ExtraLight",
+    headingLight: "Sora-Light",
+    headingRegular: "Sora-Regular",
+    headingMedium: "Sora-Medium",
+    headingSemiBold: "Sora-SemiBold",
+    headingBold: "Sora-Bold",
+    headingExtraBold: "Sora-ExtraBold",
 
-  /* ===================================== */
-  /* MANROPE (BODY / UI) */
-  /* ===================================== */
+    /* ===================================== */
+    /* MANROPE (BODY / UI) */
+    /* ===================================== */
 
-  thin: "Manrope-Thin",
-  extraLight: "Manrope-ExtraLight",
-  light: "Manrope-Light",
-  regular: "Manrope-Regular",
-  medium: "Manrope-Medium",
-  semiBold: "Manrope-SemiBold",
-  bold: "Manrope-Bold",
-  extraBold: "Manrope-ExtraBold",
-};
+    thin: "Manrope-Thin",
+    extraLight: "Manrope-ExtraLight",
+    light: "Manrope-Light",
+    regular: "Manrope-Regular",
+    medium: "Manrope-Medium",
+    semiBold: "Manrope-SemiBold",
+    bold: "Manrope-Bold",
+    extraBold: "Manrope-ExtraBold",
+  };
 
-/* =======================================================
- * LINE HEIGHT
- * ======================================================= */
+  /* =======================================================
+  * LINE HEIGHT
+  * ======================================================= */
 
-const lineHeight = {
+  const lineHeight = {
 
-  displayXL: 58,
+    displayXL: 58,
 
-  displayLG: 48,
+    displayLG: 48,
 
-  displayMD: 38,
+    displayMD: 38,
 
-  h1: 34,
+    h1: 34,
 
-  h2: 30,
+    h2: 30,
 
-  h3: 26,
+    h3: 26,
 
-  h4: 24,
+    h4: 24,
 
-  b1: 20,
+    b1: 20,
 
-  b2: 18,
+    b2: 18,
 
-  b3: 16,
+    b3: 16,
 
-  caption: 14,
-};
+    caption: 14,
+  };
 
-/* =======================================================
- * LETTER SPACING
- * ======================================================= */
+  /* =======================================================
+  * LETTER SPACING
+  * ======================================================= */
 
-const letterSpacing = {
+  const letterSpacing = {
 
-  none: 0,
+    none: 0,
 
-  xs: 0.1,
+    xs: 0.1,
 
-  sm: 0.25,
+    sm: 0.25,
 
-  md: 0.5,
+    md: 0.5,
 
-  lg: 1,
-};
+    lg: 1,
+  };
 
-/* =======================================================
- * SPACING SYSTEM
- * ======================================================= */
+  /* =======================================================
+  * SPACING SYSTEM
+  * ======================================================= */
 
-const spacing = {
+  const spacing = {
 
-  xs: 4,
+    xs: 4,
 
-  sm: 8,
+    sm: 8,
 
-  md: 12,
+    md: 12,
 
-  lg: 16,
+    lg: 16,
 
-  xl: 20,
+    xl: 20,
 
-  xxl: 24,
+    xxl: 24,
 
-  xxxl: 32,
+    xxxl: 32,
 
-  huge: 40,
+    huge: 40,
 
-  massive: 48,
+    massive: 48,
 
-  screen: 64,
-};
+    screen: 64,
+  };
 
-/* =======================================================
- * BORDER RADIUS
- * ======================================================= */
+  /* =======================================================
+  * BORDER RADIUS
+  * ======================================================= */
 
-const radius = {
+  const radius = {
 
-  sm: 8,
+    sm: 8,
 
-  md: 12,
+    md: 12,
 
-  lg: 16,
+    lg: 16,
 
-  xl: 20,
+    xl: 20,
 
-  pill: 999,
+    pill: 999,
 
-  circle: 9999,
-};
-/* =======================================================
- * SHADOWS
- * ======================================================= */
+    circle: 9999,
+  };
+  /* =======================================================
+  * SHADOWS
+  * ======================================================= */
 
-const shadows = {
+  const shadows = {
 
-  sm: {
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-
-  md: {
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 6,
-    },
-    shadowOpacity: 0.10,
-    shadowRadius: 18,
-    elevation: 4,
-  },
-
-  lg: {
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 12,
-    },
-    shadowOpacity: 0.12,
-    shadowRadius: 30,
-    elevation: 8,
-  },
-
-//   card: {
-//     shadowColor: "#000",
-//     shadowOffset: {
-//       width: 0,
-//       height: 2,
-//     },
-//     shadowOpacity: 0.08,
-//     shadowRadius: 8,
-//     elevation: 2,
-//   },
-  card: {
+    sm: {
       shadowColor: "#000",
       shadowOffset: {
         width: 0,
-        height: 1,
+        height: 2,
       },
-      shadowOpacity: 0.03,
-      shadowRadius: 3,
-      elevation: .8,
+      shadowOpacity: 0.08,
+      shadowRadius: 8,
+      elevation: 2,
+    },
+
+    md: {
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 0,
+        height: 6,
       },
-};
+      shadowOpacity: 0.10,
+      shadowRadius: 18,
+      elevation: 4,
+    },
+
+    lg: {
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 0,
+        height: 12,
+      },
+      shadowOpacity: 0.12,
+      shadowRadius: 30,
+      elevation: 8,
+    },
+
+  //   card: {
+  //     shadowColor: "#000",
+  //     shadowOffset: {
+  //       width: 0,
+  //       height: 2,
+  //     },
+  //     shadowOpacity: 0.08,
+  //     shadowRadius: 8,
+  //     elevation: 2,
+  //   },
+    card: {
+        shadowColor: "#000",
+        shadowOffset: {
+          width: 0,
+          height: 1,
+        },
+        shadowOpacity: 0.03,
+        shadowRadius: 3,
+        elevation: .8,
+        },
+  };
 
 
-/* =======================================================
- * ELEVATION
- * ======================================================= */
+  /* =======================================================
+  * ELEVATION
+  * ======================================================= */
 
-const elevation = {
-  level1: 1,
-  level2: 2,
-  level3: 3,
-  level4: 4,
-};
+  const elevation = {
+    level1: 1,
+    level2: 2,
+    level3: 3,
+    level4: 4,
+  };
 
-/* =======================================================
- * OPACITY
- * ======================================================= */
+  /* =======================================================
+  * OPACITY
+  * ======================================================= */
 
-const opacity = {
-  10: 0.1,
-  20: 0.2,
-  40: 0.4,
-  60: 0.6,
-  80: 0.8,
-  100: 1,
-};
+  const opacity = {
+    10: 0.1,
+    20: 0.2,
+    40: 0.4,
+    60: 0.6,
+    80: 0.8,
+    100: 1,
+  };
 
-/* =======================================================
- * ICON SIZES
- * ======================================================= */
+  /* =======================================================
+  * ICON SIZES
+  * ======================================================= */
 
-const iconSize = {
+  const iconSize = {
 
-  xs: 16,
+    xs: 16,
 
-  sm: 20,
+    sm: 20,
 
-  md: 24,
+    md: 24,
 
-  lg: 28,
+    lg: 28,
 
-  xl: 32,
+    xl: 32,
 
-  xxl: 40,
-};
+    xxl: 40,
+  };
 
-/* =======================================================
- * BUTTON
- * ======================================================= */
+  /* =======================================================
+  * BUTTON
+  * ======================================================= */
 
-const button = {
+  const button = {
 
-  height: 56,
+    height: 56,
 
-  borderRadius: 16,
+    borderRadius: 16,
 
-  paddingHorizontal: 20,
+    paddingHorizontal: 20,
 
-  fontSize: 16,
+    fontSize: 16,
 
-  iconSize: 22,
+    iconSize: 22,
 
-  loaderSize: "small",
+    loaderSize: "small",
 
-  primary: {
-    backgroundColor: colors.primary500,
-    textColor: colors.white,
-    borderColor: colors.primary500,
-  },
+    primary: {
+      backgroundColor: colors.primary500,
+      textColor: colors.white,
+      borderColor: colors.primary500,
+    },
 
-  secondary: {
-    backgroundColor: colors.white,
-    textColor: colors.primary500,
-    borderColor: colors.primary500,
-  },
+    secondary: {
+      backgroundColor: colors.white,
+      textColor: colors.primary500,
+      borderColor: colors.primary500,
+    },
 
-  text: {
-    backgroundColor: "transparent",
-    textColor: colors.primary500,
-    borderColor: "transparent",
-  },
-
-disabled: {
-  backgroundColor: colors.primary300,
-  textColor: colors.white,
-  borderColor: colors.primary300,
-  opacity: 0.7,
-}
-};
-
-/* =======================================================
- * INPUT
- * ======================================================= */
-
-const input = {
-
-  height: 56,
-
-  borderRadius: 16,
-
-  borderWidth: 1,
-
-  paddingHorizontal: 16,
-
-  fontSize: 16,
-
-  iconSize: 22,
-
-  default: {
-    borderColor: colors.gray300,
-    backgroundColor: colors.white,
-  },
-
-  focused: {
-    borderColor: colors.primary500,
-    backgroundColor: colors.white,
-  },
-
-  filled: {
-    borderColor: colors.gray300,
-    backgroundColor: colors.white,
-  },
+    text: {
+      backgroundColor: "transparent",
+      textColor: colors.primary500,
+      borderColor: "transparent",
+    },
 
   disabled: {
-    borderColor: colors.gray200,
-    backgroundColor: colors.gray100,
-  },
-
-  error: {
-    borderColor: colors.error,
-    backgroundColor: colors.white,
-  },
-
-  inputBorder: {
-    borderWidth: 0.3,
-    borderColor: "#48484a58",
-  },
-
-};
-
-/* =======================================================
- * SEARCH
- * ======================================================= */
-
-const search = {
-
-  height: 56,
-
-  borderRadius: 16,
-
-  iconSize: 22,
-
-  backgroundColor: colors.white,
-
-  borderColor: colors.gray300,
-
-  placeholderColor: colors.gray500,
-};
-
-/* =======================================================
- * OTP
- * ======================================================= */
-
-const otp = {
-
-  size: 56,
-
-  radius: 16,
-
-  borderWidth: 1,
-
-  fontSize: 20,
-
-  borderColor: colors.gray300,
-
-  focusedBorder: colors.primary500,
-
-  errorBorder: colors.error,
-};
-
-/* =======================================================
- * CHECKBOX
- * ======================================================= */
-
-const checkbox = {
-
-  size: 24,
-
-  radius: 8,
-
-  borderWidth: 2,
-
-  checkedColor: colors.primary500,
-
-  uncheckedColor: colors.gray300,
-
-  disabledColor: colors.gray200,
-};
-
-/* =======================================================
- * RADIO BUTTON
- * ======================================================= */
-
-const radio = {
-
-  size: 24,
-
-  innerSize: 12,
-
-  borderWidth: 2,
-
-  activeColor: colors.primary500,
-
-  inactiveColor: colors.gray300,
-};
-
-/* =======================================================
- * SWITCH / TOGGLE
- * ======================================================= */
-
-const toggle = {
-
-  width: 52,
-
-  height: 32,
-
-  thumb: 28,
-
-  activeTrack: colors.primary500,
-
-  inactiveTrack: colors.gray300,
-
-  thumbColor: colors.white,
-};
-
-/* =======================================================
- * PROGRESS BAR
- * ======================================================= */
-
-const progress = {
-
-  height: 8,
-
-  radius: 999,
-
-  backgroundColor: colors.gray200,
-
-  progressColor: colors.primary500,
-};
-
-/* =======================================================
- * SLIDER
- * ======================================================= */
-
-const slider = {
-
-  height: 6,
-
-  thumb: 22,
-
-  activeTrack: colors.primary500,
-
-  inactiveTrack: colors.gray300,
-};
-/* =======================================================
- * CARD
- * ======================================================= */
-
-const card = {
-
-  default: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.card,
-  },
-
-  loan: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.card,
-  },
-
-  dashboard: {
-    backgroundColor: colors.white,
-    borderRadius: radius.xl,
-    padding: spacing.xxl,
-    ...shadows.md,
-  },
-
-  emi: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.card,
-  },
-
-  profile: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.card,
-  },
-
-  reward: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.card,
-  },
-
-  offer: {
-    backgroundColor: colors.primary50,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.card,
-  },
-
-  graph: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    ...shadows.card,
-  },
-
-  upload: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    borderWidth: 1,
-    borderColor: colors.gray300,
-  },
-
-  document: {
-    backgroundColor: colors.white,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    borderWidth: 1,
-    borderColor: colors.gray200,
-  },
-};
-
-/* =======================================================
- * CHIP
- * ======================================================= */
-
-const chip = {
-
-  height: 36,
-
-  borderRadius: radius.pill,
-
-  paddingHorizontal: spacing.lg,
-
-  active: {
-    backgroundColor: colors.primary500,
+    backgroundColor: colors.primary300,
     textColor: colors.white,
-  },
+    borderColor: colors.primary300,
+    opacity: 0.7,
+  }
+  };
 
-  inactive: {
-    backgroundColor: colors.gray100,
-    textColor: colors.gray700,
-  },
-};
+  /* =======================================================
+  * INPUT
+  * ======================================================= */
 
-/* =======================================================
- * BADGE
- * ======================================================= */
+  const input = {
 
-const badge = {
+    height: 56,
 
-  sm: 20,
+    borderRadius: 16,
 
-  md: 24,
+    borderWidth: 1,
 
-  lg: 28,
+    paddingHorizontal: 16,
 
-  success: colors.success,
+    fontSize: 16,
 
-  warning: colors.warning,
+    iconSize: 22,
 
-  error: colors.error,
+    default: {
+      borderColor: colors.gray300,
+      backgroundColor: colors.white,
+    },
 
-  info: colors.info,
-};
+    focused: {
+      borderColor: colors.primary500,
+      backgroundColor: colors.white,
+    },
 
-/* =======================================================
- * AVATAR
- * ======================================================= */
+    filled: {
+      borderColor: colors.gray300,
+      backgroundColor: colors.white,
+    },
 
-const avatar = {
+    disabled: {
+      borderColor: colors.gray200,
+      backgroundColor: colors.gray100,
+    },
 
-  xs: 28,
+    error: {
+      borderColor: colors.error,
+      backgroundColor: colors.white,
+    },
 
-  sm: 36,
+    inputBorder: {
+      borderWidth: 0.3,
+      borderColor: "#48484a58",
+    },
 
-  md: 48,
+  };
 
-  lg: 64,
+  /* =======================================================
+  * SEARCH
+  * ======================================================= */
 
-  xl: 80,
-};
+  const search = {
 
-/* =======================================================
- * IMAGE
- * ======================================================= */
+    height: 56,
 
-const image = {
+    borderRadius: 16,
 
-  thumbnail: 48,
+    iconSize: 22,
 
-  small: 80,
+    backgroundColor: colors.white,
 
-  medium: 120,
+    borderColor: colors.gray300,
 
-  large: 180,
+    placeholderColor: colors.gray500,
+  };
 
-  bannerHeight: 220,
-};
+  /* =======================================================
+  * OTP
+  * ======================================================= */
 
-/* =======================================================
- * NOTIFICATION TILE
- * ======================================================= */
+  const otp = {
 
-const notification = {
+    size: 56,
 
-  height: 72,
+    radius: 16,
 
-  radius: radius.lg,
+    borderWidth: 1,
 
-  padding: spacing.lg,
-};
+    fontSize: 20,
 
-/* =======================================================
- * TRANSACTION TILE
- * ======================================================= */
+    borderColor: colors.gray300,
 
-const transaction = {
+    focusedBorder: colors.primary500,
 
-  height: 72,
+    errorBorder: colors.error,
+  };
 
-  radius: radius.lg,
+  /* =======================================================
+  * CHECKBOX
+  * ======================================================= */
 
-  padding: spacing.lg,
-};
+  const checkbox = {
 
-/* =======================================================
- * TOP APP BAR
- * ======================================================= */
+    size: 24,
 
-const header = {
+    radius: 8,
 
-  height: 64,
+    borderWidth: 2,
 
-  titleSize: typography.h3,
+    checkedColor: colors.primary500,
 
-  iconSize: iconSize.md,
+    uncheckedColor: colors.gray300,
 
-  paddingHorizontal: spacing.xl,
-};
+    disabledColor: colors.gray200,
+  };
 
-/* =======================================================
- * BOTTOM NAVIGATION
- * ======================================================= */
+  /* =======================================================
+  * RADIO BUTTON
+  * ======================================================= */
 
-const navigation = {
+  const radio = {
 
-  height: 80,
+    size: 24,
 
-  iconSize: iconSize.md,
+    innerSize: 12,
 
-  labelSize: typography.nav,
+    borderWidth: 2,
 
-  activeColor: colors.primary500,
+    activeColor: colors.primary500,
 
-  inactiveColor: colors.gray500,
-};
+    inactiveColor: colors.gray300,
+  };
 
-/* =======================================================
- * BOTTOM SHEET
- * ======================================================= */
+  /* =======================================================
+  * SWITCH / TOGGLE
+  * ======================================================= */
 
-const bottomSheet = {
+  const toggle = {
 
-  borderRadius: 24,
+    width: 52,
 
-  padding: spacing.xxl,
+    height: 32,
 
-  backdropColor: colors.overlay,
-};
+    thumb: 28,
 
-/* =======================================================
- * MODAL
- * ======================================================= */
+    activeTrack: colors.primary500,
 
-const modal = {
+    inactiveTrack: colors.gray300,
 
-  borderRadius: radius.xl,
+    thumbColor: colors.white,
+  };
 
-  padding: spacing.xxl,
+  /* =======================================================
+  * PROGRESS BAR
+  * ======================================================= */
 
-  backdropColor: colors.overlay,
-};
+  const progress = {
 
-/* =======================================================
- * TOAST
- * ======================================================= */
+    height: 8,
 
-const toast = {
+    radius: 999,
 
-  borderRadius: radius.md,
+    backgroundColor: colors.gray200,
 
-  padding: spacing.lg,
+    progressColor: colors.primary500,
+  };
 
-  success: colors.success,
+  /* =======================================================
+  * SLIDER
+  * ======================================================= */
 
-  warning: colors.warning,
+  const slider = {
 
-  error: colors.error,
+    height: 6,
 
-  info: colors.info,
-};
+    thumb: 22,
 
-/* =======================================================
- * SNACKBAR
- * ======================================================= */
+    activeTrack: colors.primary500,
 
-const snackbar = {
+    inactiveTrack: colors.gray300,
+  };
+  /* =======================================================
+  * CARD
+  * ======================================================= */
 
-  height: 56,
+  const card = {
 
-  borderRadius: radius.md,
+    default: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.card,
+    },
 
-  paddingHorizontal: spacing.xl,
+    loan: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.card,
+    },
 
-  backgroundColor: colors.navy900,
-};
+    dashboard: {
+      backgroundColor: colors.white,
+      borderRadius: radius.xl,
+      padding: spacing.xxl,
+      ...shadows.md,
+    },
 
-/* =======================================================
- * BANNER
- * ======================================================= */
+    emi: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.card,
+    },
 
-const banner = {
+    profile: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.card,
+    },
 
-  height: 140,
+    reward: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.card,
+    },
 
-  borderRadius: radius.lg,
+    offer: {
+      backgroundColor: colors.primary50,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.card,
+    },
 
-  padding: spacing.xl,
-};
+    graph: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      ...shadows.card,
+    },
 
-/* =======================================================
- * ACCORDION
- * ======================================================= */
+    upload: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.xl,
+      borderWidth: 1,
+      borderColor: colors.gray300,
+    },
 
-const accordion = {
+    document: {
+      backgroundColor: colors.white,
+      borderRadius: radius.lg,
+      padding: spacing.lg,
+      borderWidth: 1,
+      borderColor: colors.gray200,
+    },
+  };
 
-  radius: radius.lg,
+  /* =======================================================
+  * CHIP
+  * ======================================================= */
 
-  padding: spacing.xl,
-};
+  const chip = {
 
-/* =======================================================
- * DROPDOWN
- * ======================================================= */
+    height: 36,
 
-const dropdown = {
+    borderRadius: radius.pill,
 
-  height: 56,
+    paddingHorizontal: spacing.lg,
 
-  borderRadius: radius.lg,
+    active: {
+      backgroundColor: colors.primary500,
+      textColor: colors.white,
+    },
 
-  borderColor: colors.gray300,
-};
+    inactive: {
+      backgroundColor: colors.gray100,
+      textColor: colors.gray700,
+    },
+  };
 
-/* =======================================================
- * DATE PICKER
- * ======================================================= */
+  /* =======================================================
+  * BADGE
+  * ======================================================= */
 
-const datePicker = {
+  const badge = {
 
-  height: 56,
+    sm: 20,
 
-  borderRadius: radius.lg,
-};
+    md: 24,
 
-/* =======================================================
- * PAGINATION
- * ======================================================= */
+    lg: 28,
 
-const pagination = {
+    success: colors.success,
 
-  size: 40,
+    warning: colors.warning,
 
-  radius: radius.circle,
-};
+    error: colors.error,
 
-/* =======================================================
- * TABS
- * ======================================================= */
+    info: colors.info,
+  };
 
-const tabs = {
+  /* =======================================================
+  * AVATAR
+  * ======================================================= */
 
-  height: 48,
+  const avatar = {
 
-  indicatorHeight: 3,
+    xs: 28,
 
-  activeColor: colors.primary500,
+    sm: 36,
 
-  inactiveColor: colors.gray500,
-};
+    md: 48,
 
-/* =======================================================
- * STEPPER
- * ======================================================= */
+    lg: 64,
 
-const stepper = {
+    xl: 80,
+  };
 
-  circle: 32,
+  /* =======================================================
+  * IMAGE
+  * ======================================================= */
 
-  line: 2,
+  const image = {
 
-  activeColor: colors.primary500,
+    thumbnail: 48,
 
-  inactiveColor: colors.gray300,
-};
+    small: 80,
 
-/* =======================================================
- * TIMELINE
- * ======================================================= */
+    medium: 120,
 
-const timeline = {
+    large: 180,
 
-  dot: 14,
+    bannerHeight: 220,
+  };
 
-  line: 2,
+  /* =======================================================
+  * NOTIFICATION TILE
+  * ======================================================= */
 
-  activeColor: colors.primary500,
+  const notification = {
 
-  inactiveColor: colors.gray300,
-};
+    height: 72,
 
-/* =======================================================
- * SCREEN
- * ======================================================= */
+    radius: radius.lg,
 
-const screen = {
+    padding: spacing.lg,
+  };
 
-  background: colors.background,
+  /* =======================================================
+  * TRANSACTION TILE
+  * ======================================================= */
 
-  cardBackground: colors.card,
+  const transaction = {
 
-  horizontalPadding: spacing.xl,
+    height: 72,
 
-  verticalPadding: spacing.xl,
+    radius: radius.lg,
 
-  safeAreaBackground: colors.background,
-};
+    padding: spacing.lg,
+  };
 
-/* =======================================================
- * ANIMATION
- * ======================================================= */
+  /* =======================================================
+  * TOP APP BAR
+  * ======================================================= */
 
-const animation = {
+  const header = {
 
-  fast: 150,
+    height: 64,
 
-  normal: 250,
+    titleSize: typography.h3,
 
-  slow: 400,
-};
+    iconSize: iconSize.md,
 
+    paddingHorizontal: spacing.xl,
+  };
 
-/* =======================================================
- * BORDER WIDTH
- * ======================================================= */
+  /* =======================================================
+  * BOTTOM NAVIGATION
+  * ======================================================= */
 
-const borderWidth = {
-  hairline: 0.5,
-  thin: 1,
-  medium: 2,
-  thick: 3,
-};
+  const navigation = {
 
-/* =======================================================
- * Z INDEX
- * ======================================================= */
+    height: 80,
 
-const zIndex = {
-  base: 1,
-  dropdown: 100,
-  sticky: 200,
-  floatingButton: 300,
-  bottomSheet: 400,
-  modal: 500,
-  snackbar: 600,
-  toast: 700,
-  tooltip: 800,
-  loader: 900,
-};
+    iconSize: iconSize.md,
 
-/* =======================================================
- * SAFE AREA
- * ======================================================= */
+    labelSize: typography.nav,
 
-const safeArea = {
-  backgroundColor: colors.background,
-};
+    activeColor: colors.primary500,
 
-/* =======================================================
- * STATUS BAR
- * ======================================================= */
+    inactiveColor: colors.gray500,
+  };
 
-const statusBar = {
-  light: "light-content",
-  dark: "dark-content",
-  backgroundColor: colors.background,
-};
+  /* =======================================================
+  * BOTTOM SHEET
+  * ======================================================= */
 
-/* =======================================================
- * HIT SLOP
- * ======================================================= */
+  const bottomSheet = {
 
-const hitSlop = {
-  xs: 4,
-  sm: 8,
-  md: 12,
-  lg: 16,
-};
+    borderRadius: 24,
 
-/* =======================================================
- * LAYOUT
- * ======================================================= */
+    padding: spacing.xxl,
 
-const layout = {
-  mobileWidth: 390,
-  columns: 4,
-  margin: 20,
-  gutter: 16,
-  maxContentWidth: 350,
-};
+    backdropColor: colors.overlay,
+  };
 
-/* =======================================================
- * LOADER
- * ======================================================= */
+  /* =======================================================
+  * MODAL
+  * ======================================================= */
 
-const loader = {
-  small: 20,
-  medium: 28,
-  large: 40,
-  color: colors.primary500,
-};
+  const modal = {
 
-/* =======================================================
- * SKELETON
- * ======================================================= */
+    borderRadius: radius.xl,
 
-const skeleton = {
-  background: colors.gray200,
-  highlight: colors.gray100,
-  borderRadius: radius.md,
-};
+    padding: spacing.xxl,
 
-/* =======================================================
- * FAB (Floating Action Button)
- * ======================================================= */
+    backdropColor: colors.overlay,
+  };
 
-const fab = {
-  size: 60,
-  borderRadius: radius.circle,
-  backgroundColor: colors.primary500,
-  iconSize: 28,
-  ...shadows.lg,
-};
+  /* =======================================================
+  * TOAST
+  * ======================================================= */
 
-/* =======================================================
- * LIST ITEM
- * ======================================================= */
+  const toast = {
 
-const listItem = {
-  minHeight: 72,
-  paddingHorizontal: spacing.xl,
-  paddingVertical: spacing.lg,
-  borderBottomWidth: 1,
-  borderBottomColor: colors.gray200,
-};
+    borderRadius: radius.md,
 
-/* =======================================================
- * EMPTY STATE
- * ======================================================= */
+    padding: spacing.lg,
 
-const emptyState = {
-  imageSize: 180,
-  titleSize: typography.h3,
-  descriptionSize: typography.b2,
-  buttonWidth: 180,
-};
+    success: colors.success,
 
-/* =======================================================
- * SUCCESS STATE
- * ======================================================= */
+    warning: colors.warning,
 
-const successState = {
-  icon: 72,
-  color: colors.success,
-};
+    error: colors.error,
 
-/* =======================================================
- * ERROR STATE
- * ======================================================= */
+    info: colors.info,
+  };
 
-const errorState = {
-  icon: 72,
-  color: colors.error,
-};
+  /* =======================================================
+  * SNACKBAR
+  * ======================================================= */
 
-/* =======================================================
- * CHART
- * ======================================================= */
+  const snackbar = {
 
-const chart = {
-  primary: colors.primary500,
-  secondary: colors.navy500,
-  success: colors.success,
-  warning: colors.warning,
-  danger: colors.error,
-  grid: colors.gray200,
-};
+    height: 56,
 
-/* =======================================================
- * CALENDAR
- * ======================================================= */
+    borderRadius: radius.md,
 
-const calendar = {
-  selected: colors.primary500,
-  today: colors.navy900,
-  disabled: colors.gray300,
-};
+    paddingHorizontal: spacing.xl,
 
-/* =======================================================
- * TABLE
- * ======================================================= */
+    backgroundColor: colors.navy900,
+  };
 
-const table = {
-  rowHeight: 52,
-  headerHeight: 56,
-  borderColor: colors.gray200,
-};
+  /* =======================================================
+  * BANNER
+  * ======================================================= */
 
-/* =======================================================
- * LOAN STATUS COLORS
- * ======================================================= */
+  const banner = {
 
-const loanStatus = {
-  pending: colors.warning,
-  approved: colors.success,
-  rejected: colors.error,
-  disbursed: colors.info,
-  closed: colors.navy900,
-};
+    height: 140,
 
-/* =======================================================
- * EMI STATUS
- * ======================================================= */
+    borderRadius: radius.lg,
 
-const emiStatus = {
-  paid: colors.success,
-  upcoming: colors.warning,
-  overdue: colors.error,
-};
+    padding: spacing.xl,
+  };
 
-/* =======================================================
- * DOCUMENT STATUS
- * ======================================================= */
+  /* =======================================================
+  * ACCORDION
+  * ======================================================= */
 
-const documentStatus = {
-  uploaded: colors.success,
-  pending: colors.warning,
-  rejected: colors.error,
-};
+  const accordion = {
 
-/* =======================================================
- * KYC STATUS
- * ======================================================= */
+    radius: radius.lg,
 
-const kycStatus = {
-  verified: colors.success,
-  pending: colors.warning,
-  rejected: colors.error,
-};
+    padding: spacing.xl,
+  };
 
-/* =======================================================
- * EXPORT UPDATE
- * ======================================================= */
+  /* =======================================================
+  * DROPDOWN
+  * ======================================================= */
 
-export const theme = {
-  // Existing Theme
-  colors,
-  gradients,
+  const dropdown = {
 
-  typography,
-  fonts,
-  lineHeight,
-  letterSpacing,
+    height: 56,
 
-  spacing,
-  radius,
+    borderRadius: radius.lg,
 
-  shadows,
-  elevation,
-  opacity,
+    borderColor: colors.gray300,
+  };
 
-  iconSize,
+  /* =======================================================
+  * DATE PICKER
+  * ======================================================= */
 
-  button,
-  input,
-  search,
-  otp,
+  const datePicker = {
 
-  checkbox,
-  radio,
-  toggle,
+    height: 56,
 
-  progress,
-  slider,
+    borderRadius: radius.lg,
+  };
 
-  card,
-  chip,
-  badge,
+  /* =======================================================
+  * PAGINATION
+  * ======================================================= */
 
-  avatar,
-  image,
+  const pagination = {
 
-  notification,
-  transaction,
+    size: 40,
 
-  header,
-  navigation,
+    radius: radius.circle,
+  };
 
-  bottomSheet,
-  modal,
+  /* =======================================================
+  * TABS
+  * ======================================================= */
 
-  toast,
-  snackbar,
+  const tabs = {
 
-  banner,
-  accordion,
-  dropdown,
-  datePicker,
+    height: 48,
 
-  pagination,
-  tabs,
+    indicatorHeight: 3,
 
-  stepper,
-  timeline,
+    activeColor: colors.primary500,
 
-  screen,
-  animation,
+    inactiveColor: colors.gray500,
+  };
 
-  // Enterprise Tokens
-  borderWidth,
-  zIndex,
-  safeArea,
-  statusBar,
-  hitSlop,
-  layout,
-  loader,
-  skeleton,
-  fab,
-  listItem,
-  emptyState,
-  successState,
-  errorState,
-  chart,
-  calendar,
-  table,
-  loanStatus,
-  emiStatus,
-  documentStatus,
-  kycStatus,
-};
+  /* =======================================================
+  * STEPPER
+  * ======================================================= */
 
+  const stepper = {
 
-/* =======================================================
- * EXPORT THEME
- * ======================================================= */
+    circle: 32,
 
-// export const theme = {
-//   colors,
-//   gradients,
+    line: 2,
 
-//   typography,
-//   fonts,
-//   lineHeight,
-//   letterSpacing,
+    activeColor: colors.primary500,
 
-//   spacing,
-//   radius,
+    inactiveColor: colors.gray300,
+  };
 
-//   shadows,
-//   elevation,
-//   opacity,
+  /* =======================================================
+  * TIMELINE
+  * ======================================================= */
 
-//   iconSize,
+  const timeline = {
 
-//   button,
-//   input,
-//   search,
-//   otp,
+    dot: 14,
 
-//   checkbox,
-//   radio,
-//   toggle,
+    line: 2,
 
-//   progress,
-//   slider,
+    activeColor: colors.primary500,
 
-//   card,
-//   chip,
-//   badge,
+    inactiveColor: colors.gray300,
+  };
 
-//   avatar,
-//   image,
+  /* =======================================================
+  * SCREEN
+  * ======================================================= */
 
-//   notification,
-//   transaction,
+  const screen = {
 
-//   header,
-//   navigation,
+    background: colors.background,
 
-//   bottomSheet,
-//   modal,
+    cardBackground: colors.card,
 
-//   toast,
-//   snackbar,
+    horizontalPadding: spacing.xl,
 
-//   banner,
-//   accordion,
-//   dropdown,
-//   datePicker,
+    verticalPadding: spacing.xl,
 
-//   pagination,
-//   tabs,
+    safeAreaBackground: colors.background,
+  };
 
-//   stepper,
-//   timeline,
+  /* =======================================================
+  * ANIMATION
+  * ======================================================= */
 
-//   screen,
-//   animation,
-// };
+  const animation = {
+
+    fast: 150,
+
+    normal: 250,
+
+    slow: 400,
+  };
+
+
+  /* =======================================================
+  * BORDER WIDTH
+  * ======================================================= */
+
+  const borderWidth = {
+    hairline: 0.5,
+    thin: 1,
+    medium: 2,
+    thick: 3,
+  };
+
+  /* =======================================================
+  * Z INDEX
+  * ======================================================= */
+
+  const zIndex = {
+    base: 1,
+    dropdown: 100,
+    sticky: 200,
+    floatingButton: 300,
+    bottomSheet: 400,
+    modal: 500,
+    snackbar: 600,
+    toast: 700,
+    tooltip: 800,
+    loader: 900,
+  };
+
+  /* =======================================================
+  * SAFE AREA
+  * ======================================================= */
+
+  const safeArea = {
+    backgroundColor: colors.background,
+  };
+
+  /* =======================================================
+  * STATUS BAR
+  * ======================================================= */
+
+  const statusBar = {
+    light: "light-content",
+    dark: "dark-content",
+    backgroundColor: colors.background,
+  };
+
+  /* =======================================================
+  * HIT SLOP
+  * ======================================================= */
+
+  const hitSlop = {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+  };
+
+  /* =======================================================
+  * LAYOUT
+  * ======================================================= */
+
+  const layout = {
+    mobileWidth: 390,
+    columns: 4,
+    margin: 20,
+    gutter: 16,
+    maxContentWidth: 350,
+  };
+
+  /* =======================================================
+  * LOADER
+  * ======================================================= */
+
+  const loader = {
+    small: 20,
+    medium: 28,
+    large: 40,
+    color: colors.primary500,
+  };
+
+  /* =======================================================
+  * SKELETON
+  * ======================================================= */
+
+  const skeleton = {
+    background: colors.gray200,
+    highlight: colors.gray100,
+    borderRadius: radius.md,
+  };
+
+  /* =======================================================
+  * FAB (Floating Action Button)
+  * ======================================================= */
+
+  const fab = {
+    size: 60,
+    borderRadius: radius.circle,
+    backgroundColor: colors.primary500,
+    iconSize: 28,
+    ...shadows.lg,
+  };
+
+  /* =======================================================
+  * LIST ITEM
+  * ======================================================= */
+
+  const listItem = {
+    minHeight: 72,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.gray200,
+  };
+
+  /* =======================================================
+  * EMPTY STATE
+  * ======================================================= */
+
+  const emptyState = {
+    imageSize: 180,
+    titleSize: typography.h3,
+    descriptionSize: typography.b2,
+    buttonWidth: 180,
+  };
+
+  /* =======================================================
+  * SUCCESS STATE
+  * ======================================================= */
+
+  const successState = {
+    icon: 72,
+    color: colors.success,
+  };
+
+  /* =======================================================
+  * ERROR STATE
+  * ======================================================= */
+
+  const errorState = {
+    icon: 72,
+    color: colors.error,
+  };
+
+  /* =======================================================
+  * CHART
+  * ======================================================= */
+
+  const chart = {
+    primary: colors.primary500,
+    secondary: colors.navy500,
+    success: colors.success,
+    warning: colors.warning,
+    danger: colors.error,
+    grid: colors.gray200,
+  };
+
+  /* =======================================================
+  * CALENDAR
+  * ======================================================= */
+
+  const calendar = {
+    selected: colors.primary500,
+    today: colors.navy900,
+    disabled: colors.gray300,
+  };
+
+  /* =======================================================
+  * TABLE
+  * ======================================================= */
+
+  const table = {
+    rowHeight: 52,
+    headerHeight: 56,
+    borderColor: colors.gray200,
+  };
+
+  /* =======================================================
+  * LOAN STATUS COLORS
+  * ======================================================= */
+
+  const loanStatus = {
+    pending: colors.warning,
+    approved: colors.success,
+    rejected: colors.error,
+    disbursed: colors.info,
+    closed: colors.navy900,
+  };
+
+  /* =======================================================
+  * EMI STATUS
+  * ======================================================= */
+
+  const emiStatus = {
+    paid: colors.success,
+    upcoming: colors.warning,
+    overdue: colors.error,
+  };
+
+  /* =======================================================
+  * DOCUMENT STATUS
+  * ======================================================= */
+
+  const documentStatus = {
+    uploaded: colors.success,
+    pending: colors.warning,
+    rejected: colors.error,
+  };
+
+  /* =======================================================
+  * KYC STATUS
+  * ======================================================= */
+
+  const kycStatus = {
+    verified: colors.success,
+    pending: colors.warning,
+    rejected: colors.error,
+  };
+
+  /* =======================================================
+  * EXPORT UPDATE
+  * ======================================================= */
+
+  export const theme = {
+    // Existing Theme
+    colors,
+    gradients,
+
+    typography,
+    fonts,
+    lineHeight,
+    letterSpacing,
+
+    spacing,
+    radius,
+
+    shadows,
+    elevation,
+    opacity,
+
+    iconSize,
+
+    button,
+    input,
+    search,
+    otp,
+
+    checkbox,
+    radio,
+    toggle,
+
+    progress,
+    slider,
+
+    card,
+    chip,
+    badge,
+
+    avatar,
+    image,
+
+    notification,
+    transaction,
+
+    header,
+    navigation,
+
+    bottomSheet,
+    modal,
+
+    toast,
+    snackbar,
+
+    banner,
+    accordion,
+    dropdown,
+    datePicker,
+
+    pagination,
+    tabs,
+
+    stepper,
+    timeline,
+
+    screen,
+    animation,
+
+    // Enterprise Tokens
+    borderWidth,
+    zIndex,
+    safeArea,
+    statusBar,
+    hitSlop,
+    layout,
+    loader,
+    skeleton,
+    fab,
+    listItem,
+    emptyState,
+    successState,
+    errorState,
+    chart,
+    calendar,
+    table,
+    loanStatus,
+    emiStatus,
+    documentStatus,
+    kycStatus,
+  };
+
+
+  /* =======================================================
+  * EXPORT THEME
+  * ======================================================= */
+
+  // export const theme = {
+  //   colors,
+  //   gradients,
+
+  //   typography,
+  //   fonts,
+  //   lineHeight,
+  //   letterSpacing,
+
+  //   spacing,
+  //   radius,
+
+  //   shadows,
+  //   elevation,
+  //   opacity,
+
+  //   iconSize,
+
+  //   button,
+  //   input,
+  //   search,
+  //   otp,
+
+  //   checkbox,
+  //   radio,
+  //   toggle,
+
+  //   progress,
+  //   slider,
+
+  //   card,
+  //   chip,
+  //   badge,
+
+  //   avatar,
+  //   image,
+
+  //   notification,
+  //   transaction,
+
+  //   header,
+  //   navigation,
+
+  //   bottomSheet,
+  //   modal,
+
+  //   toast,
+  //   snackbar,
+
+  //   banner,
+  //   accordion,
+  //   dropdown,
+  //   datePicker,
+
+  //   pagination,
+  //   tabs,
+
+  //   stepper,
+  //   timeline,
+
+  //   screen,
+  //   animation,
+  // };

@@ -153,285 +153,37 @@ const HomeScreenLoanSection = ({
   // LOAN PRESS
   // ==========================================
 
-  const handleLoanPress =
-    useCallback(
-      (item) => {
 
-        console.log(
-          "HOME LOAN API ITEM:",
-          item
-        );
 
-        // ==========================================
-        // 1. MULTIPLE LOANS
-        // ==========================================
+  const handleLoanPress = useCallback(
+    (item) => {
+      console.log("HOME LOAN API ITEM:", item);
 
-        const loanCount =
-          item?.loanCount ??
-          item?.types?.reduce(
-            (total, type) =>
-              total +
-              (type?.loanCount || 0),
-            0
-          );
 
-        if (loanCount > 1) {
 
-          navigation.navigate(
-            "loan-category-screen",
-            {
-              category:
-                item?.category,
+      // 2. SINGLE LOAN
+      const loan = item?.loan;
 
-              categoryName:
-                item?.name,
-            }
-          );
 
-          return;
+
+      navigation.navigate(
+        "step1-apply-loan-personal-detail",
+        {
+          loan,
+          loanId: loan?._id,
+       
         }
+      );
 
-        // ==========================================
-        // 2. SINGLE LOAN
-        // ==========================================
 
-        const loan =
-          item?.loan;
 
-        if (!loan) {
 
-          Alert.alert(
-            "Loan Unavailable",
-            "Loan details are not available."
-          );
 
-          return;
-        }
+    },
+    [navigation]
+  );
 
-        // ==========================================
-        // 3. DYNAMIC DOCUMENTS
-        // ==========================================
 
-        const documents =
-          Array.isArray(
-            loan?.documents
-          )
-            ? loan.documents
-            : [];
-
-        console.log(
-          "HOME LOAN DOCUMENTS:",
-          documents
-        );
-
-        // ==========================================
-        // 4. PROCESSING TYPE
-        // ==========================================
-
-        if (
-          loan.processingType ===
-          "INSTANT"
-        ) {
-
-          navigation.navigate(
-            "apply-instant-loan",
-            {
-              product:
-                loan,
-
-              productId:
-                loan?._id,
-
-              documents:
-                documents,
-            }
-          );
-
-          return;
-        }
-
-        // ==========================================
-        // 5. MANUAL LOAN
-        // ==========================================
-
-        const category =
-          loan?.category;
-
-        switch (category) {
-
-          case "GOLD":
-
-            navigation.navigate(
-              "apply-gold-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "PROPERTY":
-
-            navigation.navigate(
-              "apply-property-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "VEHICLE":
-
-            navigation.navigate(
-              "apply-vechicle-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "AGRICULTURE":
-
-            navigation.navigate(
-              "apply-agriculture-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "RENOVATION":
-
-            navigation.navigate(
-              "apply-renovation-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "COMMERCIAL":
-
-            navigation.navigate(
-              "apply-commercial-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "PERSONAL":
-
-            navigation.navigate(
-              "apply-personal-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "EDUCATION":
-
-            navigation.navigate(
-              "apply-education-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          case "HOME":
-
-            navigation.navigate(
-              "apply-home-loan",
-              {
-                product:
-                  loan,
-
-                productId:
-                  loan?._id,
-
-                documents:
-                  documents,
-              }
-            );
-
-            break;
-
-          default:
-
-            Alert.alert(
-              "Loan Unavailable",
-              "This loan is currently not available."
-            );
-        }
-
-      },
-      [navigation]
-    );
 
   // ==========================================
   // RENDER ITEM
@@ -474,7 +226,9 @@ const HomeScreenLoanSection = ({
 
               marginRight:
                 theme.spacing.md,
-               
+
+              paddingBottom: 2,
+
             }}
           >
             <LoanCard
@@ -517,8 +271,8 @@ const HomeScreenLoanSection = ({
   const listData =
     loading
       ? Array.from({
-          length: 4,
-        })
+        length: 4,
+      })
       : loans;
 
   // ==========================================
@@ -530,7 +284,7 @@ const HomeScreenLoanSection = ({
       style={{
         marginBottom:
           theme.spacing.lg,
-        
+
       }}
     >
 
@@ -539,51 +293,51 @@ const HomeScreenLoanSection = ({
       ================================= */}
 
       {error && !loading
-      ? (
+        ? (
 
-        <InlineRetry
-          title="Unable to load loans"
-          description="Please try again."
-          loading={
-            isFetching
-          }
-          onRetry={
-            refetch
-          }
-          containerStyle={{
-            marginHorizontal:
-              theme.spacing.xs,
-          }}
-        />
+          <InlineRetry
+            title="Unable to load loans"
+            description="Please try again."
+            loading={
+              isFetching
+            }
+            onRetry={
+              refetch
+            }
+            containerStyle={{
+              marginHorizontal:
+                theme.spacing.xs,
+            }}
+          />
 
-      ) : (
+        ) : (
 
-        <FlatList
-          ref={listRef}
+          <FlatList
+            ref={listRef}
 
-          horizontal
+            horizontal
 
-          data={
-            listData
-          }
+            data={
+              listData
+            }
 
-          keyExtractor={
-            keyExtractor
-          }
+            keyExtractor={
+              keyExtractor
+            }
 
-          renderItem={
-            renderItem
-          }
+            renderItem={
+              renderItem
+            }
 
-          showsHorizontalScrollIndicator={
-            false
-          }
+            showsHorizontalScrollIndicator={
+              false
+            }
 
-          contentContainerStyle={{
-          }}
-        />
+            contentContainerStyle={{
+            }}
+          />
 
-      )}
+        )}
 
     </View>
   );
