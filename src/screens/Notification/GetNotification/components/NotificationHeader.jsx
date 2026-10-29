@@ -8,6 +8,7 @@ import {
 import LinearGradient from "react-native-linear-gradient";
 import { ArrowLeft } from "lucide-react-native";
 import { theme } from "../../../../theme";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const NotificationHeader = ({
   unreadCount = 0,
@@ -15,15 +16,19 @@ const NotificationHeader = ({
   isMarkingAll = false,
   onBackPress,
 }) => {
+
+ const insets = useSafeAreaInsets();
   return (
     <LinearGradient
       colors={["#FFFFFF", "#FCEDD6"]}
       start={{ x: 0.5, y: 0 }}
       end={{ x: 0.5, y: 1 }}
       style={{
-        height: 140,
+        height: 90+insets.top,
         paddingHorizontal: 24,
-        paddingTop: 18,
+   
+       justifyContent:"center"
+     
       }}
     >
       <View
@@ -32,6 +37,7 @@ const NotificationHeader = ({
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
+         
         }}
       >
         {/* BACK */}
@@ -39,6 +45,8 @@ const NotificationHeader = ({
           onPress={onBackPress}
           activeOpacity={0.7}
           style={{
+            zIndex:1,
+            
             width: 40,
             height: 40,
             justifyContent: "center",
@@ -64,7 +72,7 @@ const NotificationHeader = ({
             fontSize: 20,
             lineHeight: 25,
 
-            fontFamily: theme.fonts.headingSemiBold,
+            fontFamily: theme.fonts.semiBold,
             color: "#111111",
           }}
         >

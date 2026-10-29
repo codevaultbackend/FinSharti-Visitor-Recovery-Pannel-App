@@ -391,6 +391,7 @@ const ChangePinBottomSheet = ({
         paddingHorizontal: 24,
       }}
       headingStyle={{
+     
         fontSize: 16,
         lineHeight: 22,
         fontFamily: theme.fonts.semiBold,
@@ -428,7 +429,8 @@ const ChangePinBottomSheet = ({
       {/* FORM */}
       <View
         style={{
-          paddingHorizontal: 10,
+        
+          paddingHorizontal:24,
           paddingTop: 16,
           paddingBottom: 12,
        

@@ -8,6 +8,7 @@ import {
   CircleDollarSign,
   CreditCard,
 } from "lucide-react-native";
+import { theme } from "../../../theme";
 
 const ICONS = {
   bell: Bell,
@@ -60,7 +61,7 @@ const HelpCategoryCard = ({
         style={{
           fontSize: 12,
           color: "#666666",
-          fontFamily: "Manrope-Medium",
+          fontFamily: theme.fonts.medium,
           marginBottom: 2,
         }}
       >
@@ -70,10 +71,10 @@ const HelpCategoryCard = ({
       <Text
         numberOfLines={1}
         style={{
-          fontSize: 14,
+          fontSize: 16,
           lineHeight: 19,
           color: "#111111",
-          fontFamily: "Manrope-SemiBold",
+          fontFamily: theme.fonts.semiBold,
         }}
       >
         {item.title}

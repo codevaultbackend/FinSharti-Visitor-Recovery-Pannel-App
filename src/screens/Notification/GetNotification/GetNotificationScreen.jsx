@@ -26,7 +26,7 @@ import NotificationTabFilter from "./components/NotificationTabFilter.jsx";
 import NotificationCard from "./components/NotificationCard.jsx";
 import NotificationSkeleton from "./components/NotificationSkeleton.jsx";
 import NotificationEmptyState from "./components/NotificationEmptyState.jsx";
- 
+
 
 import {
   useGetAllNotificationsQuery,
@@ -53,7 +53,7 @@ const GetNotifiCationScreen = () => {
   // NOTIFICATION LIST STATE
   // ============================================
 
-  const [notifications, setNotifications] = useState([]);
+  const [notifications, setNotifications] = useState(null);
 
   const [page, setPage] = useState(1);
 
@@ -163,7 +163,7 @@ const GetNotifiCationScreen = () => {
 
     setNotifications((previous) => {
       const existingIds = new Set(
-        previous.map(
+        (previous ?? []).map(
           (item) =>
             item?._id ||
             item?.id
@@ -179,7 +179,7 @@ const GetNotifiCationScreen = () => {
       );
 
       return [
-        ...previous,
+        ...(previous ?? []),
         ...newItems,
       ];
     });
@@ -219,13 +219,16 @@ const GetNotifiCationScreen = () => {
    * not `isRead`.
    */
 
+  // null means the first API request has not returned yet.
+  // FlatList always receives an array after the loading guard.
+  const notificationList = notifications ?? [];
+
   const visibleNotifications =
     activeTab === "unread"
-      ? notifications.filter(
-          (item) =>
-            item?.read === false
-        )
-      : notifications;
+      ? notificationList.filter(
+        (item) => item?.read === false
+      )
+      : notificationList;
 
   // ============================================
   // RETRY
@@ -234,7 +237,7 @@ const GetNotifiCationScreen = () => {
   const handleRetry = useCallback(() => {
     setPage(1);
 
-    setNotifications([]);
+    setNotifications(null);
 
     setTotalPages(1);
 
@@ -423,7 +426,7 @@ const GetNotifiCationScreen = () => {
 
         setNotifications(
           (previous) =>
-            previous.map(
+            (previous ?? []).map(
               (item) => {
                 const itemId =
                   item?._id ||
@@ -471,7 +474,7 @@ const GetNotifiCationScreen = () => {
 
           setNotifications(
             (previous) =>
-              previous.map(
+              (previous ?? []).map(
                 (item) => {
                   const itemId =
                     item?._id ||
@@ -527,7 +530,7 @@ const GetNotifiCationScreen = () => {
 
           setNotifications(
             (previous) =>
-              previous.map(
+              (previous ?? []).map(
                 (item) => ({
                   ...item,
                   read: true,
@@ -603,8 +606,8 @@ const GetNotifiCationScreen = () => {
       (item, index) => {
         return String(
           item?._id ||
-            item?.id ||
-            `notification-${index}`
+          item?.id ||
+          `notification-${index}`
         );
       },
       []
@@ -651,45 +654,11 @@ const GetNotifiCationScreen = () => {
   // ============================================
 
   const renderEmpty =
-    useCallback(() => {
-      /*
-       * Don't show empty while
-       * initial page is loading.
-       */
-
-      if (
-        isLoading &&
-        page === 1
-      ) {
-        return null;
-      }
-
-      /*
-       * Don't show empty on error.
-       */
-
-      if (
-        isError &&
-        notifications.length === 0
-      ) {
-        return null;
-      }
-
-      return (
-        <NotificationEmptyState
-          isUnread={
-            activeTab ===
-            "unread"
-          }
-        />
-      );
-    }, [
-      isLoading,
-      page,
-      isError,
-      notifications.length,
-      activeTab,
-    ]);
+    useCallback(() => (
+      <NotificationEmptyState
+        isUnread={activeTab === "unread"}
+      />
+    ), [activeTab]);
 
   // ============================================
   // SCREEN
@@ -697,15 +666,18 @@ const GetNotifiCationScreen = () => {
 
   return (
     <SafeAreaView
+      edges={['bottom', 'left', 'right']}
       style={{
+
         flex: 1,
         backgroundColor:
           "#FFFFFF",
       }}
     >
       <StatusBar
-        backgroundColor="#FFF8F2"
+        backgroundColor="transparent"
         barStyle="dark-content"
+        translucent={true}
       />
 
       {/* ==========================================
@@ -752,8 +724,8 @@ const GetNotifiCationScreen = () => {
           Page 2+ will NOT show skeleton.
       ========================================== */}
 
-      {(isLoading || isFetching)  &&
-      page === 1 ? (
+      {(isFetching && page === 1) ||
+      (notifications === null && !isError) ? (
         <View
           style={{
             flex: 1,
@@ -762,9 +734,7 @@ const GetNotifiCationScreen = () => {
         >
           <NotificationSkeleton />
         </View>
-      ) : isError &&
-        notifications.length ===
-          0 ? (
+      ) : isError ? (
         /* ========================================
            ERROR STATE
         ======================================== */
@@ -832,7 +802,7 @@ const GetNotifiCationScreen = () => {
 
             flexGrow:
               visibleNotifications.length ===
-              0
+                0
                 ? 1
                 : 0,
           }}

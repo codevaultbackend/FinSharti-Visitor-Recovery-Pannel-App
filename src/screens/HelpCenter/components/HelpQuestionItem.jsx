@@ -15,6 +15,7 @@ import {
   Plus,
   Minus,
 } from "lucide-react-native";
+import { theme } from "../../../theme";
 
 // Enable smooth layout animations on Android
 if (
@@ -69,12 +70,14 @@ const HelpQuestionItem = ({
       {/* Question Header */}
 
       <Pressable
+     
         onPress={handlePress}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
         accessibilityLabel={item.question}
         style={{
-          minHeight: 68,
+          
+      
           paddingHorizontal: 17,
           paddingVertical: 16,
           flexDirection: "row",
@@ -85,10 +88,10 @@ const HelpQuestionItem = ({
         <Text
           style={{
             flex: 1,
-            fontSize: 15,
+            fontSize: 16,
             lineHeight: 21,
             color: "#111111",
-            fontFamily: "Manrope-SemiBold",
+            fontFamily: theme.fonts.bold,
             paddingRight: 12,
           }}
         >
@@ -132,13 +135,14 @@ const HelpQuestionItem = ({
         >
           <Text
             style={{
-              fontSize: 15,
+
+              fontSize: 16,
               lineHeight: 23,
               color: "#777777",
-              fontFamily: "Manrope-Regular",
+              fontFamily: theme.fonts.medium,
             }}
           >
-            {item.answer}
+            {item.answer} 
           </Text>
         </View>
       )}

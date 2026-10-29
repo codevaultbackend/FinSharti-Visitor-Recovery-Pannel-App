@@ -142,7 +142,7 @@ const filterTextStyles = {
             theme.fonts.regular,
 
         color:
-             '#334155',
+            '#334155',
     },
 
 };
@@ -385,7 +385,7 @@ const LoanHistoryFilterSheet = ({
             visible={
                 visible
             }
-
+            dragOnlyAtContentBottom={true}
             onClose={
                 onClose
             }
@@ -394,7 +394,7 @@ const LoanHistoryFilterSheet = ({
 
             showHeader
 
-             heightPercent={
+            heightPercent={
                 0.95
             }
 
@@ -451,7 +451,7 @@ const LoanHistoryFilterSheet = ({
 
 
             headingStyle={{
-                
+
                 fontSize: 18,
 
                 lineHeight: 24,
@@ -460,7 +460,7 @@ const LoanHistoryFilterSheet = ({
                     theme.fonts.bold,
 
                 color:
-                     '#0F172A',
+                    '#0F172A',
 
                 textAlign: "center",
             }}
@@ -840,22 +840,22 @@ const LoanHistoryFilterSheet = ({
                                 {item.value ===
                                     "CUSTOM" && (
 
-                                    <MaterialIcons
-                                        name="event"
+                                        <MaterialIcons
+                                            name="event"
 
-                                        size={21}
+                                            size={21}
 
-                                        color={
-                                            "#8EA2BD"
-                                        }
+                                            color={
+                                                "#8EA2BD"
+                                            }
 
-                                        style={{
-                                            marginLeft:
-                                                "auto",
-                                        }}
-                                    />
+                                            style={{
+                                                marginLeft:
+                                                    "auto",
+                                            }}
+                                        />
 
-                                )}
+                                    )}
 
                             </TouchableOpacity>
 
@@ -1052,7 +1052,7 @@ const LoanHistoryFilterSheet = ({
                         borderRadius: 12,
 
                         backgroundColor:
-                             '#E56927' ,
+                            '#E56927',
 
                         alignItems: "center",
 

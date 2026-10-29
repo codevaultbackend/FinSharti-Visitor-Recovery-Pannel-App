@@ -25,8 +25,13 @@ import HomeScreenHeaderCard from '../Home/components/HomeScreenHeaderCard.jsx'
 import CreditScoreCard from "./components/CreditScoreCard.jsx";
 import LoanEligibilityBanner from "../../components/common/LoanRegading/LoanEligibilityBanner.jsx";
 import ReferEarnCoinCard from "./components/LoanSectionComponents/ReferEarnCoinCard.jsx";
+import {
+  useNavigation,
+} from "@react-navigation/native";
 const LoanScreen = () => {
 
+  const navigation =
+    useNavigation();
 
     const { height: bottomTabHeight } = useBottomTabHeight()
 
@@ -147,7 +152,7 @@ const LoanScreen = () => {
                             >
                                 <LoanEligibilityBanner
                                     onPress={() => {
-                                        // navigation later
+                                    navigation.navigate("loan-eligibility-screen");
                                     }}
                                 />
                             </View>

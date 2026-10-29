@@ -25,7 +25,10 @@ import {
 
 import LinearGradientCommonHeader from "../../components/common/BackButton/LinearGradientCommonHeader";
 import LinearGradient from "react-native-linear-gradient";
-
+import NewFlowCommonHeader from "../../components/common/BackButton/NewFlowCommonHeader";
+import {
+  useNavigation,
+} from "@react-navigation/native";
 
 // =====================================================
 // CUSTOM SLIDER
@@ -38,6 +41,7 @@ const CustomSlider = ({
     step,
     onValueChange,
 }) => {
+  
 
     const [width, setWidth] =
         useState(0);
@@ -600,8 +604,9 @@ const CustomSlider = ({
 // =====================================================
 
 const EMICalculator = ({
-    onBack,
+   
 }) => {
+       const navigation = useNavigation()
     const insets = useSafeAreaInsets();
     // =================================================
     // DEFAULT VALUES
@@ -790,7 +795,9 @@ const EMICalculator = ({
 
                 <LinearGradientCommonHeader
                     title="EMI Calculator"
-                    onBackPress={onBack}
+                    onBackPress={()=>{
+                       navigation.goBack()
+                    }}
 
                     containerStyle={{
                        
@@ -812,7 +819,7 @@ const EMICalculator = ({
                         lineHeight: 27,
 
                         fontFamily:
-                            theme.fonts.headingSemiBold,
+                            theme.fonts.semiBold,
 
                         color:
                             theme.colors.black,
@@ -834,6 +841,7 @@ const EMICalculator = ({
                 />
 
 
+ 
                 {/* =================================================
                     CONTENT
                 ================================================= */}

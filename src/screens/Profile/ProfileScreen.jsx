@@ -162,7 +162,7 @@ const ProfileScreen = ({navigation}) => {
               paddingTop: theme.spacing.lg,
 
 
-              paddingBottom: bottomTabHeight + theme.spacing.massive,
+              paddingBottom: bottomTabHeight + theme.spacing.screen+20,
             }}
           >
 

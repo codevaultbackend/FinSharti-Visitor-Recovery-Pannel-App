@@ -56,6 +56,7 @@ import GetBankAccountScreen from '../screens/BankAccount/BankAccountScreen.jsx'
 import HelpSupportScreen from '../screens/HelpAndSuport/HelpAndSupport.jsx'
 import HelpSupportFaqQuestion from '../screens/HelpCenter/HelpSupportFaqQuestion.jsx'
 import RaiseSupportTicketScreen from '../screens/RaiseSupportTicket/RaiseSupportTicketScreen.jsx'
+import LoanEligibilityScreen from '../screens/LoanEligibility/LoanEligibilityScreen.jsx'
 
 const Stack = createNativeStackNavigator();
 
@@ -139,6 +140,13 @@ const AppStack = () => {
         name="raise-support-ticket"
         component={
           RaiseSupportTicketScreen
+        }
+      />
+      
+      <Stack.Screen
+        name="loan-eligibility-screen"
+        component={
+          LoanEligibilityScreen
         }
       />
       

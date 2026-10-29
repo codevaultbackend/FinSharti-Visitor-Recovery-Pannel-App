@@ -356,6 +356,47 @@ export const customerApi = baseApi.injectEndpoints({
       },
       providesTags: ["BankAccounts"],
     }),
+
+
+    // =========================================
+    // PROFILE IMAGE UPLOAD (TEMPORARY MOCK API)
+    // Replace queryFn with the real backend endpoint later.
+    // =========================================
+    uploadProfileImage: builder.mutation({
+      async queryFn(image) {
+        try {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+
+          if (!image?.uri) {
+            return {
+              error: {
+                status: "CUSTOM_ERROR",
+                error: "Please select a profile image.",
+              },
+            };
+          }
+
+          return {
+            data: {
+              success: true,
+              message: "Profile image updated successfully",
+              data: {
+                uri: image.uri,
+                name: image.name || "profile-image.jpg",
+                type: image.type || "image/jpeg",
+              },
+            },
+          };
+        } catch (error) {
+          return {
+            error: {
+              status: "CUSTOM_ERROR",
+              error: error?.message || "Image upload failed",
+            },
+          };
+        }
+      },
+    }),
   }),
 });
 
@@ -393,5 +434,6 @@ export const {
   useCreateEMIPaymentMutation,
   useSubmitEMIUTRMutation,
   useGetMyRepaymentsQuery,
-  useGetBankAccountsQuery
+  useGetBankAccountsQuery ,
+  useUploadProfileImageMutation
 } = customerApi;

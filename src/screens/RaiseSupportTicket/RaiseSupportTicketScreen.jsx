@@ -140,15 +140,13 @@ const RaiseSupportTicketScreen = ({
             }}
             contentContainerStyle={{
               paddingTop: 12,
-              paddingHorizontal: 20 ,
+              paddingHorizontal: 20,
               paddingBottom: 24,
               flexGrow: 1,
             }}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode={
-              Platform.OS === "ios"
-                ? "interactive"
-                : "on-drag"
+              'none'
             }
             showsVerticalScrollIndicator={false}
           >

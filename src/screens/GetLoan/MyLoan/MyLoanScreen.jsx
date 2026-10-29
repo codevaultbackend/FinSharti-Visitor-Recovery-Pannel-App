@@ -11,6 +11,8 @@ import React, {
 
 import {
     FlatList,
+    KeyboardAvoidingView,
+    Platform,
     RefreshControl,
     ScrollView,
     StatusBar,
@@ -883,9 +885,14 @@ const handleLoanPress = useCallback(
                 }
             />
 
-            {/* =================================================
-                SEARCH + FILTER
-            ================================================= */}
+            <KeyboardAvoidingView
+                style={{ flex: 1 }}
+                behavior={Platform.OS === "ios" ? "padding" : "height"}
+                // keyboardVerticalOffset={0}
+            >
+                {/* =================================================
+                    SEARCH + FILTER
+                ================================================= */}
 
             <View
                 style={{
@@ -959,6 +966,8 @@ const handleLoanPress = useCallback(
                         placeholderTextColor={
                             "#8FA1B7"
                         }
+                        returnKeyType="search"
+                        blurOnSubmit={false}
 
                         style={{
 
@@ -1204,9 +1213,8 @@ const handleLoanPress = useCallback(
                             false
                         }
 
-                        keyboardShouldPersistTaps={
-                            "handled"
-                        }
+                        keyboardShouldPersistTaps="handled"
+                        keyboardDismissMode="none"
 
                         contentContainerStyle={{
 
@@ -1230,6 +1238,7 @@ const handleLoanPress = useCallback(
                 )}
 
             </View>
+            </KeyboardAvoidingView>
 
             {/* =================================================
                 FILTER SHEET

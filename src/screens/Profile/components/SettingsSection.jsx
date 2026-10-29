@@ -385,17 +385,17 @@ const SettingsSection = () => {
         <SettingItem
           title="FAQ"
           icon={CircleHelp}
-            onPress={() => navigation.navigate("help-support-faq-question")}
+          onPress={() => navigation.navigate("help-support-faq-question")}
 
         />
 
-<SettingItem
-  title="Raise Support Ticket"
-  icon={Headset}
-  onPress={() =>
-    navigation.navigate("raise-support-ticket")
-  }
-/>
+        <SettingItem
+          title="Raise Support Ticket"
+          icon={Headset}
+          onPress={() =>
+            navigation.navigate("raise-support-ticket")
+          }
+        />
 
         <SettingItem
           title="Terms of Services"

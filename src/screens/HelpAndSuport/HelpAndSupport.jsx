@@ -73,10 +73,12 @@ const HelpSupportScreen = ({
             return;
         }
 
-        Alert.alert(
-            "Raise Ticket",
-            "Please connect your ticket screen here."
-        );
+
+         navigation.navigate('raise-support-ticket')
+        // Alert.alert(
+        //     "Raise Ticket",
+        //     "Please connect your ticket screen here."
+        // );
     };
 
     const ContactRow = ({

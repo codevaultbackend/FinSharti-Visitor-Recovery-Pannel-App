@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   View,
@@ -20,18 +21,15 @@ const NotificationTabFilter = ({
       style={{
         marginTop: -28,
         marginHorizontal: 34,
-
         height: 52,
-
         backgroundColor: "#FFFFFF",
-
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-
+        borderRadius: 26,
+        borderWidth: 1,
+        borderColor: "#F0F0F0",
         paddingHorizontal: 5,
-        paddingTop: 5,
-
+        paddingVertical: 4,
         zIndex: 20,
+        marginBottom: 5,
       }}
     >
       <View
@@ -41,19 +39,16 @@ const NotificationTabFilter = ({
           alignItems: "center",
         }}
       >
-        {/* ALL */}
+        {/* ALL TAB */}
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={() => onSelectTab("all")}
           style={{
             flex: 1,
-            height: 38,
-
+            height: "100%",
             borderRadius: 22,
-
             alignItems: "center",
             justifyContent: "center",
-
             backgroundColor: isAll
               ? "#995C0C"
               : "transparent",
@@ -61,33 +56,26 @@ const NotificationTabFilter = ({
         >
           <Text
             style={{
-              fontSize: 13,
-              lineHeight: 17,
-
+              fontSize: 12,
+              lineHeight: 16,
               fontFamily: theme.fonts.medium,
-
-              color: isAll
-                ? "#FFFFFF"
-                : "#8991A2",
+              color: isAll ? "#FFFFFF" : "#8991A2",
             }}
           >
             All
           </Text>
         </TouchableOpacity>
 
-        {/* UNREAD */}
+        {/* UNREAD TAB */}
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={() => onSelectTab("unread")}
           style={{
             flex: 1,
-            height: 38,
-
+            height: "100%",
             borderRadius: 22,
-
             alignItems: "center",
             justifyContent: "center",
-
             backgroundColor: isUnread
               ? "#995C0C"
               : "transparent",
@@ -97,19 +85,16 @@ const NotificationTabFilter = ({
             style={{
               flexDirection: "row",
               alignItems: "center",
-              gap: 7,
+              justifyContent: "center",
+              gap: 6,
             }}
           >
             <Text
               style={{
-                fontSize: 13,
-                lineHeight: 17,
-
+                fontSize: 12,
+                lineHeight: 16,
                 fontFamily: theme.fonts.medium,
-
-                color: isUnread
-                  ? "#FFFFFF"
-                  : "#8991A2",
+                color: isUnread ? "#FFFFFF" : "#8991A2",
               }}
             >
               Unread
@@ -118,25 +103,22 @@ const NotificationTabFilter = ({
             {unreadCount > 0 && (
               <View
                 style={{
-                  width: 19,
-                  height: 19,
-
-                  borderRadius: 10,
-
+                  minWidth: 18,
+                  height: 18,
+                  paddingHorizontal: 4,
+                  borderRadius: 9,
                   alignItems: "center",
                   justifyContent: "center",
-
                   backgroundColor: "#FCECD7",
                 }}
               >
                 <Text
                   style={{
-                    fontSize: 11,
-                    lineHeight: 14,
-
+                    fontSize: 10,
+                    lineHeight: 13,
                     fontFamily: theme.fonts.bold,
-
                     color: "#995C0C",
+                    textAlign: "center",
                   }}
                 >
                   {unreadCount}

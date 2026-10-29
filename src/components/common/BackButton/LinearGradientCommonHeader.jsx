@@ -66,7 +66,7 @@ const LinearGradientCommonHeader = ({
             theme.spacing.xxl,
 
           paddingTop:
-            insets.top +5
+            insets.top+5
         },
 
         containerStyle,

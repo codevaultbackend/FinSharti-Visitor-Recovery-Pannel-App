@@ -10,6 +10,7 @@ import {
   ScrollView,
   StatusBar,
   Keyboard,
+  KeyboardAvoidingView,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -122,10 +123,10 @@ const HelpCenterScreen = ({ navigation }) => {
       navigation.goBack();
     }
   };
- 
+
   return (
     <SafeAreaView
-      edges={[ "left", "right"]}
+      edges={["left", "right"]}
       style={{
         flex: 1,
         backgroundColor: "#FFF0D9",
@@ -137,7 +138,8 @@ const HelpCenterScreen = ({ navigation }) => {
         translucent={true}
       />
 
-      <View
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{
           flex: 1,
           backgroundColor: "#FFF0D9",
@@ -203,7 +205,7 @@ const HelpCenterScreen = ({ navigation }) => {
                 paddingHorizontal: 13,
                 color: "#111827",
                 fontSize: 14,
-                fontFamily: theme.fonts.regular,
+                fontFamily: theme.fonts.medium,
               }}
             />
 
@@ -253,9 +255,9 @@ const HelpCenterScreen = ({ navigation }) => {
           >
             <Text
               style={{
-                fontSize: 17,
+                fontSize: 18,
                 color: "#111111",
-                fontFamily: theme.fonts.headingSemiBold,
+                fontFamily: theme.fonts.bold,
               }}
             >
               {searchText.trim() || selectedCategory
@@ -271,9 +273,9 @@ const HelpCenterScreen = ({ navigation }) => {
               >
                 <Text
                   style={{
-                    fontSize: 13,
+                    fontSize: 14,
                     color: "#5F6570",
-                    fontFamily: theme.fonts.semiBold,
+                    fontFamily: theme.fonts.bold,
                   }}
                 >
                   {showAllQuestions ? "View less" : "View all"}
@@ -378,7 +380,7 @@ const HelpCenterScreen = ({ navigation }) => {
             )}
           </View>
         </ScrollView>
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

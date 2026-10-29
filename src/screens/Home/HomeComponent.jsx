@@ -282,7 +282,7 @@ const HomeComponent = () => {
             </View>
             <LoanEligibilityBanner
               onPress={() => {
-                // navigation later
+                navigation.navigate("loan-eligibility-screen");
               }}
             />
 
