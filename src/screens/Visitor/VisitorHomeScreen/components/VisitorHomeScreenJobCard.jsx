@@ -1,6 +1,4 @@
-import React, {
-  memo,
-} from "react";
+import React, { memo, useMemo } from "react";
 
 import {
   View,
@@ -10,1198 +8,485 @@ import {
 
 import {
   MapPin,
-  CalendarDays,
-  Phone,
-  WalletCards,
+  House,
+  CalendarClock,
+  ContactRound,
   ArrowRight,
-  IndianRupee,
-  CircleAlert,
 } from "lucide-react-native";
 
-import {
-  theme,
-} from "../../../../theme";
+import { theme } from "../../../../theme";
 
+// =====================================================
+// CARD DESIGN CONFIG
+// =====================================================
+
+const CARD_COLORS = {
+  background: "#FFFFFF",
+  text: "#111827",
+  secondaryText: "#344258",
+  label: "#8A9DB8",
+  divider: "#EDF1F5",
+
+  avatarBackground: "#F5F7F9",
+  avatarText: "#111827",
+  online: "#10B981",
+
+  iconBackground: "#F6F8FA",
+  iconBorder: "#EAF0F5",
+  iconColor: "#52647D",
+
+  buttonBackground: "#FFFCF9",
+  buttonBorder: "#FFD0AF",
+  buttonText: "#FF571A",
+};
+
+// =====================================================
+// ONLY THREE STATUSES
+// =====================================================
+
+const STATUS_CONFIG = {
+  ASSIGNED: {
+    label: "ASSIGNED",
+    background: "#F0F3FF",
+    border: "#D9E0FF",
+    text: "#5145FF",
+  },
+
+  IN_PROGRESS: {
+    label: "IN-PROGRESS",
+    background: "#FFF3D0",
+    border: "#FF9B00",
+    text: "#A85A00",
+  },
+
+  SUBMITTED: {
+    label: "SUBMITTED",
+    background: "#F0F3FF",
+    border: "#D9E0FF",
+    text: "#5145FF",
+  },
+};
+
+// =====================================================
+// REUSABLE DETAIL ITEM
+// =====================================================
+
+const DetailItem = memo(({
+  icon: Icon,
+  label,
+  value,
+}) => {
+  return (
+    <View
+      style={{
+        width: "50%",
+        flexDirection: "row",
+        alignItems: "center",
+        paddingRight: 5,
+        minWidth: 0,
+      }}
+    >
+      <View
+        style={{
+          width: 38,
+          height: 38,
+          borderRadius: 10,
+          backgroundColor: CARD_COLORS.iconBackground,
+          borderWidth: 1,
+          borderColor: CARD_COLORS.iconBorder,
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+        }}
+      >
+        <Icon
+          size={17}
+          color={CARD_COLORS.iconColor}
+          strokeWidth={1.7}
+        />
+      </View>
+
+      <View
+        style={{
+          flex: 1,
+          minWidth: 0,
+          marginLeft: 10,
+        }}
+      >
+        <Text
+          numberOfLines={1}
+          style={{
+            fontSize: 10,
+            lineHeight: 14,
+            color: CARD_COLORS.label,
+            fontFamily: theme.fonts.medium,
+            letterSpacing: 0.5,
+          }}
+        >
+          {label}
+        </Text>
+
+        <Text
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          style={{
+            marginTop: 2,
+            fontSize: 13,
+            lineHeight: 19,
+            color: CARD_COLORS.secondaryText,
+            fontFamily: theme.fonts.medium,
+          }}
+        >
+          {value || "-"}
+        </Text>
+      </View>
+    </View>
+  );
+});
+
+// =====================================================
+// COMMON JOB CARD
+// =====================================================
 
 const VisitorHomeScreenJobCard = ({
   item,
   onPress,
+  dateLabel,
+  onViewMore,
 }) => {
-
-  // =====================================================
-  // API OBJECTS
-  // =====================================================
-
-  const customer =
-    item?.customer || {};
-
-  const product =
-    item?.product || {};
-
-
-  // =====================================================
-  // CUSTOMER NAME
-  // =====================================================
+  const customer = item?.customer || {};
+  const product = item?.product || {};
 
   const customerName =
     customer?.name ||
     customer?.fullName ||
+    item?.customerName ||
     "Customer";
 
+  const initials = useMemo(() => {
+    const parts = customerName.trim().split(/\s+/).filter(Boolean);
 
-  // =====================================================
-  // CUSTOMER INITIALS
-  // First + Last word
-  // Rahul Sharma -> RS
-  // Aman Verma -> AV
-  // Neha Gupta -> NG
-  // =====================================================
+    if (parts.length > 1) {
+      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+    }
 
-  const nameParts =
-    customerName
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
+    return (parts[0]?.slice(0, 2) || "CU").toUpperCase();
+  }, [customerName]);
 
+  // -----------------------------------------------------
+  // STATUS NORMALIZATION
+  // -----------------------------------------------------
 
-  const customerInitials =
-    nameParts.length >= 2
-      ? `${nameParts[0]?.[0] || ""}${nameParts[nameParts.length - 1]?.[0] || ""}`
-      : nameParts[0]?.slice(0, 2) || "CU";
+  const rawStatus = String(
+    item?.status ||
+    item?.verificationStatus ||
+    "ASSIGNED"
+  )
+    .trim()
+    .toUpperCase()
+    .replace(/^VISITOR_/, "")
+    .replace(/[\s-]+/g, "_");
 
+  // Any other status is displayed as ASSIGNED.
+  // The UI intentionally supports only three statuses.
+  const normalizedStatus = STATUS_CONFIG[rawStatus]
+    ? rawStatus
+    : "ASSIGNED";
 
-  const initials =
-    customerInitials
-      .toUpperCase();
+  const status = STATUS_CONFIG[normalizedStatus];
 
+  // -----------------------------------------------------
+  // DATE
+  // -----------------------------------------------------
 
-  // =====================================================
-  // AVATAR COLOR
-  // Different customer = different Figma-like color
-  // =====================================================
+  const isSubmitted = normalizedStatus === "SUBMITTED";
 
-  const avatarColors = [
-    {
-      background: "#DCE7FF",
-      text: "#1558C4",
-    },
-    {
-      background: "#E5DC00",
-      text: "#5D5700",
-    },
-    {
-      background: "#FFD9D9",
-      text: "#A33333",
-    },
-    {
-      background: "#DDF5E7",
-      text: "#16703A",
-    },
-    {
-      background: "#FFE5C7",
-      text: "#A45B00",
-    },
-    {
-      background: "#E7DFFF",
-      text: "#6844B5",
-    },
-    {
-      background: "#D9F0F4",
-      text: "#147181",
-    },
-  ];
+  const formatDate = (value) => {
+    if (!value) return "-";
 
+    const date = new Date(value);
 
-  // Deterministic color from customer name
-  const avatarIndex =
-    customerName
-      .split("")
-      .reduce(
-        (
-          total,
-          character
-        ) =>
-          total +
-          character.charCodeAt(0),
-        0
-      ) %
-    avatarColors.length;
+    if (Number.isNaN(date.getTime())) {
+      return String(value);
+    }
 
+    return date.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  };
 
-  const avatarColor =
-    avatarColors[
-    avatarIndex
-    ];
+  const displayDate =
+    isSubmitted
+      ? item?.submittedAt ||
+        item?.submissionDate ||
+        item?.updatedAt ||
+        item?.dueDate
+      : item?.dueDate ||
+        item?.assignedAt ||
+        item?.assignedDate ||
+        item?.date;
 
+  const displayDateLabel =
+    dateLabel ||
+    (isSubmitted ? "SUBMISSION DATE" : "DUE DATE");
 
-  // =====================================================
-  // PRODUCT
-  // =====================================================
+  // -----------------------------------------------------
+  // DETAILS
+  // -----------------------------------------------------
+
+  const locationValue =
+    item?.location?.city ||
+    item?.city ||
+    (typeof item?.location === "string" ? item.location : null) ||
+    customer?.address?.city ||
+    customer?.city ||
+    (typeof customer?.address === "string" ? customer.address : null) ||
+    item?.address?.city ||
+    (typeof item?.address === "string" ? item.address : null) ||
+    "-";
 
   const productName =
     product?.name ||
     product?.displayName ||
-    "Loan";
-
-
-  // =====================================================
-  // STATUS
-  // =====================================================
-
-  // =====================================================
-  // JOB STATUS
-  // =====================================================
-
-  const rawJobStatus =
-    item?.status || "ASSIGNED";
-
-  const jobStatus =
-    String(rawJobStatus)
-      .trim()
-      .toUpperCase();
-
-
-  // =====================================================
-  // VERIFICATION STATUS
-  // =====================================================
-
-  const rawVerificationStatus =
-    item?.verificationStatus || "ASSIGNED";
-
-  const verificationStatus =
-    String(rawVerificationStatus)
-      .trim()
-      .toUpperCase();
-
-
-  // =====================================================
-  // VERIFICATION COMPLETED / LOCKED
-  // =====================================================
-
-  const isVerificationCompleted =
-    verificationStatus === "SUBMITTED" ||
-    verificationStatus === "APPROVED";
-
-  // =====================================================
-  // STATUS CONFIG
-  // =====================================================
-
-  const getJobStatusConfig = () => {
-    switch (jobStatus) {
-      case "ASSIGNED":
-      case "VISITOR_ASSIGNED":
-        return {
-          text: "ASSIGNED",
-          backgroundColor: "#DCE7FF",
-          color: "#1654C7",
-        };
-
-      case "IN_PROGRESS":
-      case "VISITOR_IN_PROGRESS":
-        return {
-          text: "IN PROGRESS",
-          backgroundColor: "#E6D900",
-          color: "#5C5600",
-        };
-
-      case "UNDER_REVIEW":
-        return {
-          text: "UNDER REVIEW",
-          backgroundColor: "#FFF0C2",
-          color: "#8A5A00",
-        };
-
-      case "SUBMITTED":
-      case "VISITOR_SUBMITTED":
-        return {
-          text: "SUBMITTED",
-          backgroundColor: "#D7F3DF",
-          color: "#16703A",
-        };
-
-      case "COMPLETED":
-      case "VISITOR_COMPLETED":
-        return {
-          text: "COMPLETED",
-          backgroundColor: "#D7F3DF",
-          color: "#16703A",
-        };
-
-      case "REJECTED":
-      case "VISITOR_REJECTED":
-        return {
-          text: "REJECTED",
-          backgroundColor: "#FFE1E1",
-          color: "#B42318",
-        };
-
-      case "CANCELLED":
-      case "VISITOR_CANCELLED":
-        return {
-          text: "CANCELLED",
-          backgroundColor: "#FFE1E1",
-          color: "#B42318",
-        };
-
-      case "FAILED":
-      case "VISITOR_FAILED":
-        return {
-          text: "FAILED",
-          backgroundColor: "#FFE1E1",
-          color: "#B42318",
-        };
-
-      default:
-        return {
-          text: jobStatus.replaceAll("_", " "),
-          backgroundColor: theme.colors.gray200 || "#E5E7EB",
-          color: theme.colors.gray700 || "#4B5563",
-        };
-    }
-  };
-
-  const jobStatusConfig = getJobStatusConfig();
-
-
-  const statusConfig =
-    getJobStatusConfig();
-
-
-  const getVerificationStatusConfig = () => {
-    switch (verificationStatus) {
-      case "ASSIGNED":
-        return {
-          text: "VERIFICATION: ASSIGNED",
-          backgroundColor: "#DCE7FF",
-          color: "#1654C7",
-        };
-
-      case "IN_PROGRESS":
-        return {
-          text: "VERIFICATION: IN PROGRESS",
-          backgroundColor: "#FFF0C2",
-          color: "#8A5A00",
-        };
-
-      case "SUBMITTED":
-        return {
-          text: "VERIFICATION: SUBMITTED",
-          backgroundColor: "#D7F3DF",
-          color: "#16703A",
-        };
-
-      case "APPROVED":
-        return {
-          text: "VERIFICATION: APPROVED",
-          backgroundColor: "#D7F3DF",
-          color: "#16703A",
-        };
-
-      case "REJECTED":
-        return {
-          text: "VERIFICATION: REJECTED",
-          backgroundColor: "#FFE1E1",
-          color: "#B42318",
-        };
-
-      default:
-        return {
-          text: `VERIFICATION: ${verificationStatus.replaceAll("_", " ")}`,
-          backgroundColor: theme.colors.gray200 || "#E5E7EB",
-          color: theme.colors.gray700 || "#4B5563",
-        };
-    }
-  };
-
-  const verificationStatusConfig =
-    getVerificationStatusConfig();
-  // =====================================================
-  // PRIORITY
-  // =====================================================
-
-  const priority =
-    String(
-      item?.priority || ""
-    )
-      .trim()
-      .toUpperCase();
-
-
-  const getPriorityConfig = () => {
-
-    switch (priority) {
-
-      case "HIGH":
-
-        return {
-          backgroundColor: "#FFE1E1",
-          color: "#B42318",
-          text: "HIGH",
-        };
-
-
-      case "MEDIUM":
-
-        return {
-          backgroundColor: "#FFF0C2",
-          color: "#8A5A00",
-          text: "MEDIUM",
-        };
-
-
-      case "LOW":
-
-        return {
-          backgroundColor: "#E8F1FF",
-          color: "#2457A6",
-          text: "LOW",
-        };
-
-
-      default:
-
-        return null;
-
-    }
-
-  };
-
-
-  const priorityConfig =
-    getPriorityConfig();
-
-
-  // =====================================================
-  // DATE FORMATTER
-  // =====================================================
-
-  const formatDate = (
-    dateValue
-  ) => {
-
-    if (!dateValue) {
-      return "Today";
-    }
-
-
-    const date =
-      new Date(dateValue);
-
-
-    if (
-      Number.isNaN(
-        date.getTime()
-      )
-    ) {
-      return "Today";
-    }
-
-
-    return date.toLocaleDateString(
-      "en-IN",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }
-    );
-
-  };
-
-
-  const assignedDate =
-    formatDate(
-      item?.assignedAt ||
-      item?.assignedDate ||
-      item?.date
-    );
-
-
-  // =====================================================
-  // AMOUNT
-  // =====================================================
-
-  const formatAmount = (
-    amount
-  ) => {
-
-    if (
-      amount === null ||
-      amount === undefined ||
-      amount === ""
-    ) {
-      return null;
-    }
-
-
-    const numericAmount =
-      Number(amount);
-
-
-    if (
-      Number.isNaN(
-        numericAmount
-      )
-    ) {
-      return String(amount);
-    }
-
-
-    return numericAmount.toLocaleString(
-      "en-IN"
-    );
-
-  };
-
-
-  const amount =
-    formatAmount(
-      item?.amount
-    );
-
-
-  // =====================================================
-  // APPLICATION ID
-  // =====================================================
+    item?.productName ||
+    "Personal Loan";
+
+  const contact =
+    customer?.mobile ||
+    customer?.phone ||
+    customer?.contact ||
+    item?.contact ||
+    item?.mobile ||
+    "-";
 
   const applicationId =
     item?.applicationId ||
     item?.loanId ||
     item?.verificationId ||
+    item?.jobId ||
+    item?._id ||
+    item?.id ||
     "-";
 
+  const handlePress = () => {
+    if (onViewMore) {
+      onViewMore(item);
+      return;
+    }
 
-  // =====================================================
-  // LOCATION
-  // =====================================================
-
-  const location =
-    item?.location ||
-    item?.address ||
-    customer?.location ||
-    customer?.address ||
-    null;
-
-
-  // =====================================================
-  // PHONE
-  // =====================================================
-
-  const phone =
-    customer?.mobile ||
-    null;
-
-
-  // =====================================================
-  // THEME + FIGMA COLORS
-  // =====================================================
-
-  const textColor =
-    theme.colors.text ||
-    "#202020";
-
-
-  const secondaryTextColor =
-    theme.colors.textSecondary ||
-    "#77777D";
-
-
-  const whiteColor =
-    theme.colors.white ||
-    "#FFFFFF";
-
-
-  const borderColor =
-    theme.colors.gray200 ||
-    "#EEEEEE";
-
-
-  const primaryColor =
-    theme.colors.primary500 ||
-    "#FF641F";
-
-
-  // =====================================================
-  // RENDER
-  // =====================================================
+    onPress?.(item);
+  };
 
   return (
-
     <View
       style={{
-        marginHorizontal:
-          theme.spacing.xxl ||
-          24,
-
-        marginBottom:
-          theme.spacing.lg ||
-          16,
-
-        backgroundColor:
-          whiteColor,
-
-        borderRadius:
-          theme.radius.lg ||
-          16,
-
-        padding:
-          theme.spacing.lg ||
-          16,
-
-        borderWidth: 0.4,
-
-        borderColor:
-          borderColor,
-
+        marginHorizontal: 16,
+        marginBottom: 16,
+        padding: 16,
+        backgroundColor: CARD_COLORS.background,
+        borderRadius: 18,
+        borderWidth: 0.5,
+        borderColor: "#F0F2F4",
         ...theme.shadows?.card,
       }}
     >
-
-      {/* =================================================
-          CUSTOMER HEADER
-      ================================================= */}
-
+      {/* CUSTOMER HEADER */}
       <View
         style={{
+          minHeight: 76,
           flexDirection: "row",
-
           alignItems: "center",
         }}
       >
-
-        {/* =================================================
-            CUSTOMER AVATAR
-        ================================================= */}
-
+        {/* AVATAR + ONLINE INDICATOR */}
         <View
           style={{
-            width: 44,
-
-            height: 44,
-
-            borderRadius: 22,
-
-            backgroundColor:
-              avatarColor.background,
-
-            justifyContent: "center",
-
+            width: 58,
+            height: 58,
             alignItems: "center",
-
+            justifyContent: "center",
             flexShrink: 0,
           }}
         >
-
-          <Text
+          <View
             style={{
-              fontSize:
-                theme.typography.b1,
-
-
-              color:
-                avatarColor.text,
-
-              fontFamily:
-                theme.fonts.bold,
-
-              lineHeight: 18,
+              width: 58,
+              height: 58,
+              borderRadius: 29,
+              backgroundColor: CARD_COLORS.avatarBackground,
+              borderWidth: 1,
+              borderColor: "#EEF1F3",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            {initials}
-          </Text>
+            <Text
+              style={{
+                fontSize: 20,
+                lineHeight: 26,
+                color: CARD_COLORS.avatarText,
+                fontFamily: theme.fonts.medium,
+              }}
+            >
+              {initials}
+            </Text>
+          </View>
 
+          <View
+            style={{
+              position: "absolute",
+              right: 0,
+              bottom: 1,
+              width: 14,
+              height: 14,
+              borderRadius: 7,
+              backgroundColor: CARD_COLORS.online,
+              borderWidth: 2,
+              borderColor: "#FFFFFF",
+            }}
+          />
         </View>
 
-
-        {/* =================================================
-            CUSTOMER INFO
-        ================================================= */}
-
+        {/* CUSTOMER NAME + ID */}
         <View
           style={{
             flex: 1,
-
             minWidth: 0,
-
-            marginLeft:
-              theme.spacing.md ||
-              12,
-
-            marginRight:
-              theme.spacing.sm ||
-              10,
+            marginLeft: 12,
+            marginRight: 8,
           }}
         >
-
           <Text
             numberOfLines={1}
-            ellipsizeMode="tail"
             style={{
-              fontSize: theme.typography.h3,
-
-              color:
-                textColor,
-
-              fontFamily:
-                theme.fonts.medium,
+              fontSize: 16,
+              lineHeight: 22,
+              color: CARD_COLORS.text,
+              fontFamily: theme.fonts.bold,
             }}
           >
             {customerName}
           </Text>
 
-
           <Text
             numberOfLines={1}
-            ellipsizeMode="tail"
             style={{
-
-
-
-              fontSize:
-                theme.typography.b3,
-
-
-              color:
-                '#76777D',
-
-              fontFamily:
-                theme.fonts.bold,
+              marginTop: 2,
+              fontSize: 12,
+              lineHeight: 18,
+              color: CARD_COLORS.label,
+              fontFamily: theme.fonts.medium,
             }}
           >
             ID: {applicationId}
           </Text>
-
         </View>
 
-
-        {/* =================================================
-            STATUS BADGE
-        ================================================= */}
-
-        {/* =================================================
-    JOB + VERIFICATION STATUS
-================================================= */}
-
+        {/* STATUS BADGE */}
         <View
           style={{
-            alignItems: "flex-end",
+            maxWidth: 110,
+            paddingHorizontal: 11,
+            paddingVertical: 5,
+            borderRadius: 20,
+            backgroundColor: status.background,
+            borderWidth: 1,
+            borderColor: status.border,
+            alignItems: "center",
             justifyContent: "center",
-            gap: 6,
             flexShrink: 0,
           }}
         >
-          {/* JOB STATUS */}
-
-          <View
+          <Text
+            numberOfLines={1}
             style={{
-              paddingHorizontal: theme.spacing.sm || 10,
-              paddingVertical: theme.spacing.xs || 6,
-              borderRadius: theme.radius.full || 14,
-              backgroundColor:
-                jobStatusConfig.backgroundColor,
-              maxWidth: 120,
+              fontSize: 9,
+              lineHeight: 12,
+              letterSpacing: 0.4,
+              color: status.text,
+              fontFamily: theme.fonts.bold,
             }}
           >
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                fontSize: 9,
-                color: jobStatusConfig.color,
-                fontFamily: theme.fonts.bold,
-                textAlign: "center",
-                letterSpacing: 0.2,
-              }}
-            >
-              {jobStatusConfig.text}
-            </Text>
-          </View>
-
-
-          {/* VERIFICATION STATUS */}
-
-          <View
-            style={{
-              paddingHorizontal: theme.spacing.sm || 10,
-              paddingVertical: theme.spacing.xs || 6,
-              borderRadius: theme.radius.full || 14,
-              backgroundColor:
-                verificationStatusConfig.backgroundColor,
-              maxWidth: 145,
-            }}
-          >
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                fontSize: 8,
-                color:
-                  verificationStatusConfig.color,
-                fontFamily: theme.fonts.bold,
-                textAlign: "center",
-                letterSpacing: 0.1,
-              }}
-            >
-              {verificationStatusConfig.text}
-            </Text>
-          </View>
+            {status.label}
+          </Text>
         </View>
-
       </View>
 
-
-      {/* =================================================
-          PRIORITY
-      ================================================= */}
-
-      {priorityConfig && (
-
-        <View
-          style={{
-            flexDirection: "row",
-
-            alignItems: "center",
-
-            marginTop:
-              theme.spacing.md ||
-              12,
-          }}
-        >
-
-          <View
-            style={{
-              flexDirection: "row",
-
-              alignItems: "center",
-
-              backgroundColor:
-                priorityConfig.backgroundColor,
-
-              paddingHorizontal:
-                theme.spacing.sm ||
-                8,
-
-              paddingVertical:
-                theme.spacing.xs ||
-                4,
-
-              borderRadius:
-                theme.radius.md ||
-                10,
-            }}
-          >
-
-            <CircleAlert
-              size={13}
-              color={
-                priorityConfig.color
-              }
-              strokeWidth={2}
-            />
-
-
-            <Text
-              style={{
-                marginLeft:
-                  theme.spacing.xs ||
-                  4,
-
-                fontSize: 10,
-
-                color:
-                  priorityConfig.color,
-
-                fontFamily:
-                  theme.fonts.semiBold,
-              }}
-            >
-              {priorityConfig.text}
-            </Text>
-
-          </View>
-
-        </View>
-
-      )}
-
-
-      {/* =================================================
-          DETAILS
-      ================================================= */}
-
+      {/* DIVIDER */}
       <View
         style={{
-          marginTop:
-            theme.spacing.lg ||
-            17,
+          height: 1,
+          backgroundColor: CARD_COLORS.divider,
+          marginTop: 16,
+          marginBottom: 16,
+        }}
+      />
+
+      {/* DETAILS ROW 1 */}
+      <View
+        style={{
+          flexDirection: "row",
+          marginBottom: 14,
         }}
       >
-
-        {/* =================================================
-            ROW 1
-        ================================================= */}
-
-        <View
-          style={{
-            flexDirection: "row",
-
-            marginBottom:
-              theme.spacing.md ||
-              14,
-          }}
-        >
-
-          {/* =================================================
-              LOCATION
-          ================================================= */}
-
-          <View
-            style={{
-              width: "50%",
-
-              flexDirection: "row",
-
-              alignItems: "center",
-
-              paddingRight:
-                theme.spacing.sm ||
-                8,
-
-              minWidth: 0,
-            }}
-          >
-
-            <MapPin
-              size={17}
-              color={
-                secondaryTextColor
-              }
-            />
-
-
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                marginLeft:
-                  theme.spacing.sm ||
-                  8,
-
-                flex: 1,
-
-                minWidth: 0,
-
-                fontSize:
-                  theme.typography.b2,
-
-
-                color:
-                  secondaryTextColor,
-
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              {location ||
-                "Location unavailable"}
-            </Text>
-
-          </View>
-
-
-          {/* =================================================
-              PRODUCT
-          ================================================= */}
-
-          <View
-            style={{
-              width: "50%",
-
-              flexDirection: "row",
-
-              alignItems: "center",
-
-              paddingLeft:
-                theme.spacing.sm ||
-                8,
-
-              minWidth: 0,
-            }}
-          >
-
-            <WalletCards
-              size={17}
-              color={
-                secondaryTextColor
-              }
-            />
-
-
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                marginLeft:
-                  theme.spacing.sm ||
-                  8,
-
-                flex: 1,
-
-                minWidth: 0,
-
-                fontSize:
-                  theme.typography.b2,
-
-                color:
-                  secondaryTextColor,
-
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              {productName}
-            </Text>
-
-          </View>
-
-        </View>
-
-
-        {/* =================================================
-            ROW 2
-        ================================================= */}
-
-        <View
-          style={{
-            flexDirection: "row",
-          }}
-        >
-
-          {/* =================================================
-              DATE
-          ================================================= */}
-
-          <View
-            style={{
-              width: "50%",
-
-              flexDirection: "row",
-
-              alignItems: "center",
-
-              paddingRight:
-                theme.spacing.sm ||
-                8,
-
-              minWidth: 0,
-            }}
-          >
-
-            <CalendarDays
-              size={17}
-              color={
-                secondaryTextColor
-              }
-            />
-
-
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                marginLeft:
-                  theme.spacing.sm ||
-                  8,
-
-                flex: 1,
-
-                minWidth: 0,
-
-                fontSize:
-                  theme.typography.b2,
-
-                color:
-                  secondaryTextColor,
-
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              {assignedDate}
-            </Text>
-
-          </View>
-
-
-          {/* =================================================
-              PHONE
-          ================================================= */}
-
-          <View
-            style={{
-              width: "50%",
-
-              flexDirection: "row",
-
-              alignItems: "center",
-
-              paddingLeft:
-                theme.spacing.sm ||
-                8,
-
-              minWidth: 0,
-            }}
-          >
-
-            <Phone
-              size={17}
-              color={
-                secondaryTextColor
-              }
-            />
-
-
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                marginLeft:
-                  theme.spacing.sm ||
-                  8,
-
-                flex: 1,
-
-                minWidth: 0,
-
-                fontSize:
-                  theme.typography.b2,
-                color:
-                  secondaryTextColor,
-
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              {phone || "-"}
-            </Text>
-
-          </View>
-
-        </View>
-
-
-        {/* =================================================
-            LOAN AMOUNT
-        ================================================= */}
-
-        {amount && (
-
-          <View
-            style={{
-              flexDirection: "row",
-
-              alignItems: "center",
-
-              marginTop:
-                theme.spacing.md ||
-                14,
-            }}
-          >
-
-            <IndianRupee
-              size={16}
-              color={
-                secondaryTextColor
-              }
-            />
-
-
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                marginLeft:
-                  theme.spacing.xs ||
-                  7,
-
-                fontSize:
-                  theme.typography.b2,
-
-                color:
-                  secondaryTextColor,
-
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              Loan Amount: ₹{amount}
-            </Text>
-
-          </View>
-
-        )}
-
+        <DetailItem
+          icon={MapPin}
+          label="CITY"
+          value={locationValue}
+        />
+
+        <DetailItem
+          icon={House}
+          label="PRODUCT"
+          value={productName}
+        />
       </View>
 
-
-      {/* =================================================
-          VIEW MORE
-      ================================================= */}
-
-      {/* =================================================
-    VIEW MORE
-================================================= */}
-
-      <TouchableOpacity
-        activeOpacity={isVerificationCompleted ? 1 : 0.8}
-        disabled={isVerificationCompleted}
-        onPress={() => {
-          if (isVerificationCompleted) {
-            return;
-          }
-
-          onPress?.(item);
-        }}
+      {/* DETAILS ROW 2 */}
+      <View
         style={{
-          height: theme.button.height || 46,
+          flexDirection: "row",
+        }}
+      >
+        <DetailItem
+          icon={CalendarClock}
+          label={displayDateLabel}
+          value={formatDate(displayDate)}
+        />
 
-          marginTop:
-            theme.spacing.lg || 18,
+        <DetailItem
+          icon={ContactRound}
+          label="CONTACT"
+          value={contact}
+        />
+      </View>
 
-          borderRadius:
-            theme.button.borderRadius || 9,
-
+      {/* VIEW MORE */}
+      <TouchableOpacity
+        activeOpacity={0.75}
+        onPress={handlePress}
+        accessibilityRole="button"
+        accessibilityLabel={`View details for ${customerName}`}
+        style={{
+          minHeight: 60,
+          marginTop: 18,
+          borderRadius: 15,
           borderWidth: 1,
-
-          borderColor: isVerificationCompleted
-            ? "#D1D5DB"
-            : "#FFB895",
-
+          borderColor: CARD_COLORS.buttonBorder,
+          backgroundColor: CARD_COLORS.buttonBackground,
+          flexDirection: "row",
           alignItems: "center",
           justifyContent: "center",
-          flexDirection: "row",
-
-          backgroundColor:
-            isVerificationCompleted
-              ? "#F3F4F6"
-              : theme.colors.white,
-
-          opacity:
-            isVerificationCompleted ? 0.55 : 1,
         }}
       >
         <Text
           style={{
-            fontSize:
-              theme.button.fontSize || 14,
-
-            color:
-              isVerificationCompleted
-                ? "#9CA3AF"
-                : primaryColor,
-
-            fontFamily:
-              theme.fonts.semiBold,
+            fontSize: 15,
+            lineHeight: 21,
+            color: CARD_COLORS.buttonText,
+            fontFamily: theme.fonts.medium,
           }}
         >
           View More
@@ -1209,24 +494,12 @@ const VisitorHomeScreenJobCard = ({
 
         <ArrowRight
           size={18}
-          color={
-            isVerificationCompleted
-              ? "#9CA3AF"
-              : primaryColor
-          }
-          style={{
-            marginLeft:
-              theme.spacing.sm || 8,
-          }}
+          color={CARD_COLORS.buttonText}
+          style={{ marginLeft: 9 }}
         />
       </TouchableOpacity>
-
     </View>
-
   );
 };
 
-
-export default memo(
-  VisitorHomeScreenJobCard
-);
+export default memo(VisitorHomeScreenJobCard);

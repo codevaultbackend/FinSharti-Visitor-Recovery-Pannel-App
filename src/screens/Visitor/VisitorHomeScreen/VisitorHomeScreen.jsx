@@ -40,10 +40,12 @@ import VisitorHomeScreenSkeleton from "./components/VisitorHomeScreenSkeleton";
 import DashboardEmpty from "./components/VisitorHomeScreenEmpty";
 
 import DashboardRetry from "./components/VisitorHomeScreenRetry";
+import { useBottomTabHeight } from "../../../navigation/BottomTabHeightContext";
 
 
 const VisitorDashboardScreen = () => {
-
+  const { height: bottomTabHeight } =
+    useBottomTabHeight();
   const navigation =
     useNavigation();
 
@@ -663,7 +665,7 @@ const VisitorDashboardScreen = () => {
 
 
         contentContainerStyle={{
-          paddingBottom: 20,
+                paddingBottom: bottomTabHeight + theme.spacing.screen,
         }}
 
       />

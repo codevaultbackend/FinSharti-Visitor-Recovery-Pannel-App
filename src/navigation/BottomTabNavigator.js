@@ -41,7 +41,7 @@ const FAKE_LOAN_APPLICATIONS = [
     status: "Loan Application Submitted",
     submittedAt: "2026-09-19T18:45:00.000Z",
   },
- 
+
   {
     id: "loan-003",
     title: "Vechle Loan",
@@ -56,7 +56,7 @@ const FAKE_LOAN_APPLICATIONS = [
     status: "Loan Application Submitted",
     submittedAt: "2026-09-20T12:15:00.000Z",
   },
-    {
+  {
     id: "loan-004",
     title: "Agriclture Loan",
     amount: 250000,
@@ -97,47 +97,38 @@ const BottomTabNavigator = ({
 
           tabBarBackground: () => null,
         }}
-       tabBar={props => {
-  const activeRoute =
-    props.state.routes[props.state.index];
+        tabBar={props => {
+          const activeRoute =
+            props.state.routes[props.state.index];
 
-  const isHomeScreen =
-    activeRoute?.name === "Home";
+          const isHomeScreen =
+            activeRoute?.name === "Home";
 
-  return (
-    <FinsaarthiCustomTabBar
-      {...props}
-      isHomeScreen={isHomeScreen}
-      loanApplications={applications}
-      onLoanApplicationPress={
-        onLoanApplicationPress ||
-        (item => {
-          if (item?.title === "Personal Loan") {
-            navigation.navigate(
-              "step-2-apply-personal-loan"
-            );
-          } else if (item?.title === "Gold Loan") {
-            navigation.navigate(
-              "step-2-apply-gold-loan"
-            );
-          } else if (item?.title === "Vechle Loan") {
-            navigation.navigate(
-              "step-2-apply-vechicle-loan"
-            );
-          } else if (item?.title === "Education Loan") {
-            navigation.navigate(
-              "step-2-apply-education -loan"
-            );
-          } else if (item?.title === "Agriclture Loan") {
-            navigation.navigate(
-              "step-2-apply-agriculture-loan"
-            );
-          }
-        })
-      }
-    />
-  );
-}}
+          return (
+            <FinsaarthiCustomTabBar
+              {...props}
+              isHomeScreen={isHomeScreen}
+              isVisitor={isVisitor}
+              loanApplications={applications}
+              onLoanApplicationPress={
+                onLoanApplicationPress ||
+                (item => {
+                  if (item?.title === "Personal Loan") {
+                    navigation.navigate("step-2-apply-personal-loan");
+                  } else if (item?.title === "Gold Loan") {
+                    navigation.navigate("step-2-apply-gold-loan");
+                  } else if (item?.title === "Vechle Loan") {
+                    navigation.navigate("step-2-apply-vechicle-loan");
+                  } else if (item?.title === "Education Loan") {
+                    navigation.navigate("step-2-apply-education -loan");
+                  } else if (item?.title === "Agriclture Loan") {
+                    navigation.navigate("step-2-apply-agriculture-loan");
+                  }
+                })
+              }
+            />
+          );
+        }}
       >
         {/* =================================================
             HOME

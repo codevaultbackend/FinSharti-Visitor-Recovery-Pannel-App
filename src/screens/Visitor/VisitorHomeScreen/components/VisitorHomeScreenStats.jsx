@@ -1,6 +1,4 @@
-import React, {
-  memo,
-} from "react";
+import React, { memo } from "react";
 
 import {
   View,
@@ -8,389 +6,149 @@ import {
 } from "react-native";
 
 import {
-  Activity,
-  CheckCircle2,
-  ClipboardX,
-  UserRoundCheck,
+  PersonStanding,
+  ClipboardCheck,
+  ContactRound,
+  ClipboardList,
 } from "lucide-react-native";
 
-import {
-  theme,
-} from "../../../../theme";
+import { theme } from "../../../../theme";
 
 import ShimmerPlaceholder from "../../../../components/common/Loader/ShimmerPlaceholder";
 
-
 const StatCard = ({
-  icon,
-  iconColor,
+  icon: Icon,
   title,
   value,
-  suffix,
-  growth,
-  growthColor,
   loading = false,
 }) => {
-
   return (
-
     <View
       style={{
-        width: "48%",
-
-        minHeight: 140,
-
-        backgroundColor:
-          "#FFFFFF",
-
-        borderRadius: 16,
-
-        padding: 20,
-
-        marginBottom: 14,
-
+        width: "48.5%",
+        minHeight: 156,
+        backgroundColor: "#FFFFFF",
+        borderRadius: 17,
+        padding: 16,
+        marginBottom: 16,
         borderWidth: 0.4,
-
-        borderColor:
-          "#EEEEEE",
-
+        borderColor: "#F0F0F0",
         ...theme.shadows.card,
       }}
     >
-
-      {/* =================================================
-          TOP ROW
-      ================================================= */}
-
+      {/* ICON CONTAINER */}
       <View
         style={{
-          flexDirection: "row",
-
+          width: 52,
+          height: 52,
+          borderRadius: 13,
+          backgroundColor: "#FFF0DC",
           alignItems: "center",
-
-          justifyContent:
-            "space-between",
+          justifyContent: "center",
+          marginBottom: 9,
         }}
       >
-
-        {/* ICON */}
-
-        <View
-          style={{
-            width: 24,
-
-            height: 24,
-
-            justifyContent:
-              "center",
-
-            alignItems:
-              "center",
-          }}
-        >
-          {icon}
-        </View>
-
-
-        {/* GROWTH */}
-
-        {!!growth && (
-
-          loading ? (
-
-            <ShimmerPlaceholder
-              width={38}
-              height={14}
-              borderRadius={6}
-            />
-
-          ) : (
-
-            <Text
-              style={{
-                fontSize: 14,
-
-                fontFamily:
-                  theme.fonts.semiBold,
-
-                color:
-                  growthColor ||
-                  "#1261C9",
-              }}
-            >
-              {growth}
-            </Text>
-
-          )
-
-        )}
-
+        <Icon
+          size={23}
+          color="#FF571A"
+          strokeWidth={1.7}
+        />
       </View>
 
+      {/* VALUE */}
+      {loading ? (
+        <ShimmerPlaceholder
+          width={58}
+          height={24}
+          borderRadius={6}
+        />
+      ) : (
+        <Text
+          style={{
+            fontSize: 22,
+            lineHeight: 28,
+            color: "#172033",
+            fontFamily: theme.fonts.bold,
+          }}
+        >
+          {value ?? 0}
+        </Text>
+      )}
 
-      {/* =================================================
-          TITLE
-      ================================================= */}
-
+      {/* TITLE */}
       <Text
+        numberOfLines={2}
         style={{
-          marginTop: 16,
-
-          fontSize: 14,
-
-          color:
-            "#77777D",
-
-          fontFamily:
-            theme.fonts.regular,
+          marginTop: 4,
+          fontSize: 16,
+          lineHeight: 21,
+          color: "#344258",
+          fontFamily: theme.fonts.semiBold,
         }}
       >
         {title}
       </Text>
-
-
-      {/* =================================================
-          VALUE
-      ================================================= */}
-
-      <View
-        style={{
-          flexDirection: "row",
-
-          alignItems:
-            "baseline",
-
-          marginTop: 6,
-
-          minHeight: 30,
-        }}
-      >
-
-        {loading ? (
-
-          <ShimmerPlaceholder
-            width={55}
-            height={27}
-            borderRadius={7}
-          />
-
-        ) : (
-
-          <>
-
-            <Text
-              style={{
-                fontSize: 24,
-
-                color:
-                  "#202020",
-
-                fontFamily:
-                  theme.fonts.headingBold,
-              }}
-            >
-              {value ?? 0}
-            </Text>
-
-
-            {!!suffix && (
-
-              <Text
-                style={{
-                  marginLeft: 5,
-
-                  fontSize: 12,
-
-                  color:
-                    "#202020",
-
-                  fontFamily:
-                    theme.fonts.bold,
-                }}
-              >
-                {suffix}
-              </Text>
-
-            )}
-
-          </>
-
-        )}
-
-      </View>
-
     </View>
-
   );
 };
-
 
 const VisitorHomeScreenStats = ({
   summary,
   loading = false,
 }) => {
-
-  const completionRate =
-    summary?.completionRate ?? 0;
-
-  const visitGrowth =
-    summary?.visitGrowth ?? 0;
-
+  const stats = [
+    {
+      key: "visits",
+      title: "Total Visit",
+      value: summary?.totalAssigned ?? 0,
+      icon: PersonStanding,
+    },
+    {
+      key: "completed",
+      title: "Total Completed",
+      value: summary?.submitted ?? 0,
+      icon: ClipboardCheck,
+    },
+    {
+      key: "rejected",
+      title: "Total Rejected",
+      value: summary?.totalRejected ?? summary?.rejected ?? 0,
+      icon: ContactRound,
+    },
+    {
+      key: "assigned",
+      title: "Total Assigned Case",
+      value: summary?.assigned ?? 0,
+      icon: ClipboardList,
+    },
+  ];
 
   return (
-
     <View
       style={{
-        paddingHorizontal: 24,
+        paddingHorizontal: 16,
+        paddingTop: 4,
       }}
     >
-
       <View
         style={{
           flexDirection: "row",
-
           flexWrap: "wrap",
-
-          justifyContent:
-            "space-between",
+          justifyContent: "space-between",
         }}
       >
-
-        {/* =================================================
-            VISITS
-        ================================================= */}
-
-        <StatCard
-
-          title="Visits"
-
-          value={
-            summary?.totalAssigned ?? 0
-          }
-
-          growth={
-            `${visitGrowth >= 0 ? "+" : ""}${visitGrowth}%`
-          }
-
-          icon={
-            <Activity
-              size={20}
-              color="#1261C9"
-            />
-          }
-
-          loading={
-            loading
-          }
-
-        />
-
-
-        {/* =================================================
-            COMPLETED
-        ================================================= */}
-
-        <StatCard
-
-          title="Completed"
-
-          value={
-            summary?.submitted ?? 0
-          }
-
-          suffix="/ Months"
-
-          growth={
-            `${completionRate}%`
-          }
-
-          growthColor="#00A64F"
-
-          icon={
-            <CheckCircle2
-              size={20}
-              color="#00A64F"
-            />
-          }
-
-          loading={
-            loading
-          }
-
-        />
-
-
-        {/* =================================================
-            HIGH PRIORITY
-        ================================================= */}
-
-        <StatCard
-
-          title="High Priority"
-
-          value={
-            summary?.highPriority ?? 0
-          }
-
-          growth="High"
-
-          growthColor="#D32323"
-
-          icon={
-            <ClipboardX
-              size={20}
-              color="#D32323"
-            />
-          }
-
-          loading={
-            loading
-          }
-
-        />
-
-
-        {/* =================================================
-            ASSIGNED
-        ================================================= */}
-
-        <StatCard
-
-          title="Assigned"
-
-          value={
-            summary?.assigned ?? 0
-          }
-
-          growth={
-            summary?.newAssignments
-              ? "New"
-              : ""
-          }
-
-          growthColor="#555555"
-
-          icon={
-            <UserRoundCheck
-              size={20}
-              color="#463A1C"
-            />
-          }
-
-          loading={
-            loading
-          }
-
-        />
-
+        {stats.map((item ,index) => (
+          <StatCard
+            key={item.key}
+            icon={item.icon}
+            title={item.title}
+            value={item.value}
+            loading={loading}
+          />
+        ))}
       </View>
-
     </View>
-
   );
 };
 
-
-export default memo(
-  VisitorHomeScreenStats
-);
+export default memo(VisitorHomeScreenStats);

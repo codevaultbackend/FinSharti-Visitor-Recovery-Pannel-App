@@ -50,6 +50,7 @@ export default function FinsaarthiCustomTabBar({
   loanApplications = [],
   onLoanApplicationPress,
   isHomeScreen = false,
+    isVisitor = false,
 }) {
   const insets = useSafeAreaInsets();
 
@@ -115,8 +116,8 @@ export default function FinsaarthiCustomTabBar({
         
       }}
     >
-{/* Floating carousel: Home screen only */}
-{isHomeScreen && (
+{/* Floating carousel: Customer Home only */}
+{isHomeScreen && !isVisitor && (
   <FloatingLoanApplicationCarousel
     items={loanApplications}
     onContinue={onLoanApplicationPress}

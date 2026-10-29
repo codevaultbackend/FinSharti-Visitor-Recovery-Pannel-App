@@ -1,128 +1,139 @@
-import React, {
-  memo,
-} from "react";
+import React, { memo, useEffect } from "react";
 
 import {
   View,
   Text,
   TouchableOpacity,
+  LayoutAnimation,
+  Platform,
+  UIManager,
 } from "react-native";
+
 import { theme } from "../../../../theme";
 
+// ==========================================
+// ENABLE ANDROID LAYOUT ANIMATION
+// ==========================================
+
+if (
+  Platform.OS === "android" &&
+  UIManager.setLayoutAnimationEnabledExperimental
+) {
+  UIManager.setLayoutAnimationEnabledExperimental(true);
+}
+
+// ==========================================
+// TAB COLORS
+// ==========================================
+
+const TAB_COLORS = {
+  container: "#FFFFFF",
+
+  activeBackground: "#F6F8F7",
+  activeText: "#171717",
+
+  inactiveBackground: "transparent",
+  inactiveText: "#344258",
+};
+
+// ==========================================
+// TAB DESIGN
+// ==========================================
 
 const VisitorHomeScreenJobTabs = ({
   activeTab,
   onChange,
 }) => {
+  const tabs = [
+    {
+      key: "today",
+      title: "Current Jobs",
+    },
+    {
+      key: "upcoming",
+      title: "Upcoming Tasks",
+    },
+  ];
+
+  // ==========================================
+  // SMOOTH ACTIVE TAB TRANSITION
+  // ==========================================
+
+  useEffect(() => {
+    LayoutAnimation.configureNext({
+      duration: 180,
+      update: {
+        type: LayoutAnimation.Types.easeInEaseOut,
+      },
+    });
+  }, [activeTab]);
 
   return (
-
     <View
       style={{
-        marginHorizontal: 24,
- marginBottom:theme.spacing.xl,
-
-        height: 55,
-
-        borderRadius: 11,
-
-        backgroundColor:
-          "#E9EAEC",
-
-        padding: 7,
-
+        marginHorizontal: 12,
+        marginTop: 8,
+        marginBottom: 10,
+        padding: 5,
+        height: 57,
         flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: TAB_COLORS.container,
+        borderRadius: 28,
+        overflow: "hidden",
       }}
     >
+      {tabs.map((tab) => {
+        const isActive = activeTab === tab.key;
 
-      <TouchableOpacity
-        activeOpacity={0.8}
-        onPress={() =>
-          onChange("today")
-        }
-        style={{
-          flex: 1,
-
-          borderRadius: 9,
-
-          alignItems: "center",
-          justifyContent: "center",
-
-          backgroundColor:
-            activeTab === "today"
-              ? "#FFFFFF"
-              : "transparent",
-        }}
-      >
-
-        <Text
-          style={{
-            fontSize: 16,
-
-            color:
-              activeTab === "today"
-                ? "#FF641F"
-                : "#77777D",
-
-            fontFamily:
-              activeTab === "today"
-                ? "Inter-Medium"
-                : "Inter-Regular",
-          }}
-        >
-          Current Jobs
-        </Text>
-
-      </TouchableOpacity>
-
-
-      <TouchableOpacity
-        activeOpacity={0.8}
-        onPress={() =>
-          onChange("upcoming")
-        }
-        style={{
-          flex: 1,
-
-          borderRadius: 9,
-
-          alignItems: "center",
-          justifyContent: "center",
-
-          backgroundColor:
-            activeTab === "upcoming"
-              ? "#FFFFFF"
-              : "transparent",
-        }}
-      >
-
-        <Text
-          style={{
-            fontSize: 16,
-
-            color:
-              activeTab === "upcoming"
-                ? "#FF641F"
-                : "#77777D",
-
-            fontFamily:
-              activeTab === "upcoming"
-                ? "Inter-Medium"
-                : "Inter-Regular",
-          }}
-        >
-          Upcoming Tasks
-        </Text>
-
-      </TouchableOpacity>
-
+        return (
+          <TouchableOpacity
+            key={tab.key}
+            activeOpacity={0.85}
+            onPress={() => {
+              if (activeTab !== tab.key) {
+                onChange(tab.key);
+              }
+            }}
+            accessibilityRole="tab"
+            accessibilityState={{
+              selected: isActive,
+            }}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              height: 40,
+              borderRadius: 22,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: isActive
+                ? TAB_COLORS.activeBackground
+                : TAB_COLORS.inactiveBackground,
+            }}
+          >
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.9}
+              style={{
+                fontSize: 14,
+                lineHeight: 20,
+                fontFamily: isActive
+                  ? theme.fonts.semiBold
+                  : theme.fonts.medium,
+                color: isActive
+                  ? TAB_COLORS.activeText
+                  : TAB_COLORS.inactiveText,
+                textAlign: "center",
+              }}
+            >
+              {tab.title}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
     </View>
-
   );
 };
 
-export default memo(
-  VisitorHomeScreenJobTabs
-);
-
- 
+export default memo(VisitorHomeScreenJobTabs);
