@@ -12,6 +12,7 @@ import {
   StatusBar,
   Dimensions,
   Animated,
+  Image,
 } from "react-native";
 
 import {
@@ -22,7 +23,8 @@ import {
 import Onboarding1 from "./component/Onboarding1";
 import Onboarding2 from "./component/Onboarding2";
 import Onboarding3 from "./component/Onboarding3";
-
+import NextArrowImage from "./assets/onboarding-next-arrow.png";
+ 
 const { width, height } = Dimensions.get("window");
 
 const isTablet = width >= 768;
@@ -97,7 +99,7 @@ const OnboardingScreen = ({ navigation }) => {
 
   const handleLogin = () => {
     navigation.navigate("enter-mpin-login-user");
-    
+
   };
 
   // ==========================================
@@ -105,7 +107,7 @@ const OnboardingScreen = ({ navigation }) => {
   // ==========================================
 
   const handleCreateAccount = () => {
-      navigation.navigate("enter-phone-register-user");
+    navigation.navigate("enter-phone-register-user");
 
     // navigation.navigate("Register");
   };
@@ -147,7 +149,7 @@ const OnboardingScreen = ({ navigation }) => {
       />
 
       <SafeAreaView
-        
+
         style={{
           flex: 1,
           backgroundColor: "#FFFFFF",
@@ -267,8 +269,8 @@ const OnboardingScreen = ({ navigation }) => {
             height: isTablet
               ? 70
               : isSmallDevice
-              ? 42
-              : 55,
+                ? 42
+                : 55,
 
             flexDirection: "row",
             justifyContent: "center",
@@ -313,12 +315,12 @@ const OnboardingScreen = ({ navigation }) => {
 
             minHeight: isTablet
               ? Math.min(
-                  height * 0.27,
-                  280
-                )
+                height * 0.27,
+                280
+              )
               : isSmallDevice
-              ? 180
-              : Math.min(
+                ? 180
+                : Math.min(
                   height * 0.25,
                   235
                 ),
@@ -331,8 +333,8 @@ const OnboardingScreen = ({ navigation }) => {
             paddingTop: isTablet
               ? 55
               : isSmallDevice
-              ? 32
-              : 45,
+                ? 32
+                : 45,
 
             paddingBottom:
               isTablet ? 45 : 30,
@@ -476,7 +478,6 @@ const OnboardingScreen = ({ navigation }) => {
               /* ================================= */
               /* NEXT BUTTON */
               /* ================================= */
-
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={handleNext}
@@ -484,51 +485,38 @@ const OnboardingScreen = ({ navigation }) => {
                   width: isTablet
                     ? 90
                     : isSmallDevice
-                    ? 68
-                    : 78,
+                      ? 68
+                      : 78,
 
                   height: isTablet
                     ? 90
                     : isSmallDevice
-                    ? 68
-                    : 78,
+                      ? 68
+                      : 78,
 
-                  borderRadius:
-                    isTablet
-                      ? 22
-                      : 18,
+                  borderRadius: isTablet ? 22 : 18,
 
-                  backgroundColor:
-                    "#000000",
+                  backgroundColor: "#000000",
 
                   borderWidth: 4,
-                  borderColor:
-                    "#FFFFFF",
+                  borderColor: "#FFFFFF",
 
-                  justifyContent:
-                    "center",
-
-                  alignItems:
-                    "center",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
-                <Text
+                <Image
+
+                  source={NextArrowImage}
+                  resizeMode="contain"
                   style={{
-                    color: "#FFFFFF",
-
-                    fontSize: isTablet
-                      ? 44
-                      : isSmallDevice
-                      ? 32
-                      : 38,
-
-                    fontWeight: "400",
-
-                    marginTop: -5,
+                  
+            
+                    width: 38,
+                    height: 38,
+                    zIndex:1
                   }}
-                >
-                  →
-                </Text>
+                />
               </TouchableOpacity>
             )}
 

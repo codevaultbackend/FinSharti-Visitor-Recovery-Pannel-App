@@ -25,7 +25,7 @@ import { useLoginMutation } from "../../../redux/features/auth/authApi";
 import useHandleMutation from "../../../hooks/useHandleMutation";
 import KeyboardAvoidingBottomView from "../../../components/common/KeyBoard/KeyboardAvoidingBottomView";
 
-const LoginScreen = ({ navigation }) => {
+const CreateAccountEnterMobileNumber = ({ navigation }) => {
 
     const { width, height } = useWindowDimensions();
 
@@ -154,12 +154,12 @@ const LoginScreen = ({ navigation }) => {
                                         ? theme.lineHeight.h2
                                         : theme.lineHeight.h3,
 
-                                    fontFamily: theme.fonts.headingBold,
+                                    fontFamily: theme.fonts.extraBold,
 
                                     color: theme.colors.black,
                                 }}
                             >
-                                Login Account
+                              Create Account
                             </Text>
 
                             <Text
@@ -170,7 +170,7 @@ const LoginScreen = ({ navigation }) => {
 
                                     lineHeight: theme.lineHeight.b1,
 
-                                    fontFamily: theme.fonts.medium,
+                                    fontFamily: theme.fonts.semiBold,
 
                                     color: theme.colors.textSecondary,
                                 }}
@@ -221,13 +221,13 @@ const LoginScreen = ({ navigation }) => {
                             >
                                 <Text
                                     style={{
-                                        fontFamily: theme.fonts.headingBold,
+                                        fontFamily: theme.fonts.extraBold,
                                         color: theme.colors.primary500,
                                     }}
                                 >
-                                    Login
+                                    Create
                                 </Text>{" "}
-                                with your number
+                                 an account
                             </Text>
 
                             <Text
@@ -238,7 +238,7 @@ const LoginScreen = ({ navigation }) => {
 
                                     lineHeight: theme.lineHeight.b1,
 
-                                    fontFamily: theme.fonts.regular,
+                                    fontFamily: theme.fonts.medium,
 
                                     color: theme.colors.textLight,
                                 }}
@@ -424,14 +424,14 @@ const LoginScreen = ({ navigation }) => {
                                             theme.colors.textLight,
                                     }}
                                 >
-                                    Not Registered yet?{" "}
+                                  Already Have an account?
                                 </Text>
 
                                 <TouchableOpacity
                                     activeOpacity={0.8}
                                     onPress={() =>
                                         navigation.navigate(
-                                            "Register"
+                                            "enter-mpin-login-user"
                                         )
                                     }
                                 >
@@ -448,7 +448,7 @@ const LoginScreen = ({ navigation }) => {
                                                 theme.colors.primary500,
                                         }}
                                     >
-                                        Create an Account
+                                     {" "} Login
                                     </Text>
 
                                 </TouchableOpacity>
@@ -467,4 +467,6 @@ const LoginScreen = ({ navigation }) => {
     );
 };
 
-export default LoginScreen;
+export default CreateAccountEnterMobileNumber;
+
+ 

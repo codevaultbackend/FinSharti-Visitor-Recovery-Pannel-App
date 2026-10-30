@@ -50,7 +50,7 @@ const OTP_LENGTH = 6;
 const OTP_VALIDITY = 300;
 
 
-const EnterOtpScreen = ({
+const CreateAccountEnterOtpScreen = ({
   navigation,
   route,
 }) => {
@@ -100,6 +100,42 @@ const EnterOtpScreen = ({
     route?.params?.otp ??
     "123456";
 
+
+  const navigateAfterKeyboardClose = (screen, params = {}) => {
+    let navigated = false;
+    let subscription;
+    let fallback;
+
+    const navigate = () => {
+      if (navigated) return;
+
+      navigated = true;
+
+      subscription?.remove();
+      clearTimeout(fallback);
+
+      navigation.replace(screen, params);
+    };
+
+    // Check if keyboard is actually open
+    const keyboardSubscription = Keyboard.addListener(
+      "keyboardDidHide",
+      () => {
+        keyboardSubscription.remove();
+        navigate();
+      }
+    );
+
+    subscription = keyboardSubscription;
+
+    // Dismiss keyboard
+    Keyboard.dismiss();
+
+    // Fast fallback
+    fallback = setTimeout(() => {
+      navigate();
+    }, 300);
+  };
 
   const [
     otp,
@@ -332,35 +368,17 @@ const EnterOtpScreen = ({
 
 
       onSuccess: (response) => {
-
-
-        if (
-          response?.data?.isRegistered
-        ) {
-
-          Keyboard.dismiss();
-
-          navigation.replace(
+        if (response?.data?.isRegistered) {
+          navigateAfterKeyboardClose(
             "enter-mpin-login-user",
-            {
-              phone,
-            }
+            { phone }
           );
-
-
-        }
-        else {
-
-          navigation.replace(
+        } else {
+          navigateAfterKeyboardClose(
             "create-pin-register-user",
-            {
-              phone,
-            }
+            { phone }
           );
-
         }
-
-
       },
 
 
@@ -440,7 +458,49 @@ const EnterOtpScreen = ({
             : "height"
         }
       >
+        <View
+          style={{
 
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            position: "relative",
+            marginBottom: theme.spacing.lg,
+
+          }}
+        >
+          <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            activeOpacity={0.7}
+            style={{
+              marginHorizontal: theme.spacing.lg,
+              position: "absolute",
+              left: -8,
+              width: 42,
+              height: 42,
+              justifyContent: "center",
+              alignItems: "center",
+              zIndex: 1,
+            }}
+          >
+            <ArrowLeft
+              size={22}
+              color={theme.colors.black}
+              strokeWidth={2.2}
+            />
+          </TouchableOpacity>
+
+          <Text
+            style={{
+              fontSize: 20,
+              fontFamily: theme.fonts.semiBold,
+              color: theme.colors.black,
+              textAlign: "center",
+            }}
+          >
+            OTP Verification
+          </Text>
+        </View>
 
         <View
           style={{
@@ -464,8 +524,8 @@ const EnterOtpScreen = ({
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{
                 flexGrow: 1,
-                paddingBottom:40
-               
+                paddingBottom: 40
+
               }}
             >
 
@@ -483,32 +543,7 @@ const EnterOtpScreen = ({
               >
 
 
-                <TouchableOpacity
-                  onPress={() =>
-                    navigation.goBack()
-                  }
-                  style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius:
-                      theme.radius.circle,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginLeft: -8,
-                    marginBottom:
-                      theme.spacing.lg,
-                  }}
-                >
 
-                  <ArrowLeft
-                    size={22}
-                    color={
-                      theme.colors.black
-                    }
-                    strokeWidth={2.2}
-                  />
-
-                </TouchableOpacity>
 
 
                 <View
@@ -556,7 +591,7 @@ const EnterOtpScreen = ({
                       theme.typography.displayMD,
 
                     fontFamily:
-                      theme.fonts.headingBold,
+                      theme.fonts.bold,
 
                     color:
                       theme.colors.black,
@@ -885,4 +920,5 @@ const EnterOtpScreen = ({
 };
 
 
-export default EnterOtpScreen;
+export default CreateAccountEnterOtpScreen;
+
