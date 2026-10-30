@@ -15,7 +15,7 @@ const VisitorHomeScreenSkeleton  = () => {
 
     <View
       style={{
-        marginHorizontal: 24,
+          marginHorizontal: 16,
 
        
 

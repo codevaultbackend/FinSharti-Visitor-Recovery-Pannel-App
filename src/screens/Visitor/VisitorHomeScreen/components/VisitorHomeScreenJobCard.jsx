@@ -1,3 +1,4 @@
+
 import React, { memo, useMemo } from "react";
 
 import {
@@ -10,15 +11,15 @@ import {
   MapPin,
   House,
   CalendarClock,
-  ContactRound,
+  Phone,
   ArrowRight,
 } from "lucide-react-native";
 
 import { theme } from "../../../../theme";
 
-// =====================================================
-// CARD DESIGN CONFIG
-// =====================================================
+// ==========================================
+// CARD COLORS
+// ==========================================
 
 const CARD_COLORS = {
   background: "#FFFFFF",
@@ -40,9 +41,9 @@ const CARD_COLORS = {
   buttonText: "#FF571A",
 };
 
-// =====================================================
-// ONLY THREE STATUSES
-// =====================================================
+// ==========================================
+// ONLY THREE BACKEND STATUSES
+// ==========================================
 
 const STATUS_CONFIG = {
   ASSIGNED: {
@@ -67,11 +68,18 @@ const STATUS_CONFIG = {
   },
 };
 
-// =====================================================
-// REUSABLE DETAIL ITEM
-// =====================================================
+const EMPTY_STATUS = {
+  label: "-",
+  background: "#F5F6F7",
+  border: "#E5E7EB",
+  text: "#64748B",
+};
 
-const DetailItem = memo(({
+// ==========================================
+// REUSABLE DETAIL ITEM
+// ==========================================
+
+const   DetailItem = memo(({
   icon: Icon,
   label,
   value,
@@ -116,10 +124,10 @@ const DetailItem = memo(({
         <Text
           numberOfLines={1}
           style={{
-            fontSize: 10,
+            fontSize: 12,
             lineHeight: 14,
             color: CARD_COLORS.label,
-            fontFamily: theme.fonts.medium,
+            fontFamily: theme.fonts.semiBold,
             letterSpacing: 0.5,
           }}
         >
@@ -131,7 +139,7 @@ const DetailItem = memo(({
           ellipsizeMode="tail"
           style={{
             marginTop: 2,
-            fontSize: 13,
+            fontSize: 15,
             lineHeight: 19,
             color: CARD_COLORS.secondaryText,
             fontFamily: theme.fonts.medium,
@@ -144,62 +152,74 @@ const DetailItem = memo(({
   );
 });
 
-// =====================================================
-// COMMON JOB CARD
-// =====================================================
+// ==========================================
+// VISITOR JOB CARD
+// ==========================================
 
 const VisitorHomeScreenJobCard = ({
   item,
   onPress,
-  dateLabel,
   onViewMore,
+  dateLabel,
 }) => {
-  const customer = item?.customer || {};
-  const product = item?.product || {};
+
+   console.log(item ,"item")
+  // ========================================
+  // ONLY BACKEND OBJECTS
+  // ========================================
+
+  const customer = item?.customer;
+  const product = item?.product;
+
+  // ========================================
+  // CUSTOMER NAME
+  // ========================================
 
   const customerName =
-    customer?.name ||
-    customer?.fullName ||
-    item?.customerName ||
-    "Customer";
+    customer?.name || "-";
+
+  // ========================================
+  // INITIALS
+  // ========================================
 
   const initials = useMemo(() => {
-    const parts = customerName.trim().split(/\s+/).filter(Boolean);
+    const parts = customerName
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
 
     if (parts.length > 1) {
-      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+      return (
+        `${parts[0][0]}${parts[parts.length - 1][0]}`
+      ).toUpperCase();
     }
 
-    return (parts[0]?.slice(0, 2) || "CU").toUpperCase();
+    return (
+      parts[0]?.slice(0, 2) || "-"
+    ).toUpperCase();
+
   }, [customerName]);
 
-  // -----------------------------------------------------
-  // STATUS NORMALIZATION
-  // -----------------------------------------------------
+  // ========================================
+  // STATUS
+  // ========================================
 
   const rawStatus = String(
-    item?.status ||
-    item?.verificationStatus ||
-    "ASSIGNED"
+    item?.verificationStatus || ""
   )
     .trim()
     .toUpperCase()
-    .replace(/^VISITOR_/, "")
     .replace(/[\s-]+/g, "_");
 
-  // Any other status is displayed as ASSIGNED.
-  // The UI intentionally supports only three statuses.
-  const normalizedStatus = STATUS_CONFIG[rawStatus]
-    ? rawStatus
-    : "ASSIGNED";
+  const status =
+    STATUS_CONFIG[rawStatus] || EMPTY_STATUS;
 
-  const status = STATUS_CONFIG[normalizedStatus];
+  const isSubmitted =
+    rawStatus === "SUBMITTED";
 
-  // -----------------------------------------------------
+  // ========================================
   // DATE
-  // -----------------------------------------------------
-
-  const isSubmitted = normalizedStatus === "SUBMITTED";
+  // ========================================
 
   const formatDate = (value) => {
     if (!value) return "-";
@@ -207,7 +227,7 @@ const VisitorHomeScreenJobCard = ({
     const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) {
-      return String(value);
+      return "-";
     }
 
     return date.toLocaleDateString("en-IN", {
@@ -217,58 +237,43 @@ const VisitorHomeScreenJobCard = ({
     });
   };
 
-  const displayDate =
-    isSubmitted
-      ? item?.submittedAt ||
-        item?.submissionDate ||
-        item?.updatedAt ||
-        item?.dueDate
-      : item?.dueDate ||
-        item?.assignedAt ||
-        item?.assignedDate ||
-        item?.date;
+  // Only actual API fields
+  const displayDate = '-';
 
   const displayDateLabel =
-    dateLabel ||
-    (isSubmitted ? "SUBMISSION DATE" : "DUE DATE");
+   "APPLIED DATE"
 
-  // -----------------------------------------------------
-  // DETAILS
-  // -----------------------------------------------------
+  // ========================================
+  // CITY
+  // ========================================
 
-  const locationValue =
-    item?.location?.city ||
-    item?.city ||
-    (typeof item?.location === "string" ? item.location : null) ||
-    customer?.address?.city ||
-    customer?.city ||
-    (typeof customer?.address === "string" ? customer.address : null) ||
-    item?.address?.city ||
-    (typeof item?.address === "string" ? item.address : null) ||
-    "-";
+  // City is not present in the shared API response.
+  const city = "-";
+
+  // ========================================
+  // PRODUCT
+  // ========================================
 
   const productName =
-    product?.name ||
-    product?.displayName ||
-    item?.productName ||
-    "Personal Loan";
+    product?.name || "-";
+
+  // ========================================
+  // CONTACT
+  // ========================================
 
   const contact =
-    customer?.mobile ||
-    customer?.phone ||
-    customer?.contact ||
-    item?.contact ||
-    item?.mobile ||
-    "-";
+    customer?.mobile || "-";
+
+  // ========================================
+  // APPLICATION ID
+  // ========================================
 
   const applicationId =
-    item?.applicationId ||
-    item?.loanId ||
-    item?.verificationId ||
-    item?.jobId ||
-    item?._id ||
-    item?.id ||
-    "-";
+    item?.applicationId || "-";
+
+  // ========================================
+  // VIEW MORE
+  // ========================================
 
   const handlePress = () => {
     if (onViewMore) {
@@ -278,6 +283,10 @@ const VisitorHomeScreenJobCard = ({
 
     onPress?.(item);
   };
+
+  // ========================================
+  // RENDER
+  // ========================================
 
   return (
     <View
@@ -292,7 +301,9 @@ const VisitorHomeScreenJobCard = ({
         ...theme.shadows?.card,
       }}
     >
+
       {/* CUSTOMER HEADER */}
+
       <View
         style={{
           minHeight: 76,
@@ -300,7 +311,9 @@ const VisitorHomeScreenJobCard = ({
           alignItems: "center",
         }}
       >
-        {/* AVATAR + ONLINE INDICATOR */}
+
+        {/* AVATAR */}
+
         <View
           style={{
             width: 58,
@@ -334,6 +347,8 @@ const VisitorHomeScreenJobCard = ({
             </Text>
           </View>
 
+          {/* GREEN INDICATOR */}
+
           <View
             style={{
               position: "absolute",
@@ -349,7 +364,8 @@ const VisitorHomeScreenJobCard = ({
           />
         </View>
 
-        {/* CUSTOMER NAME + ID */}
+        {/* CUSTOMER INFORMATION */}
+
         <View
           style={{
             flex: 1,
@@ -385,6 +401,7 @@ const VisitorHomeScreenJobCard = ({
         </View>
 
         {/* STATUS BADGE */}
+
         <View
           style={{
             maxWidth: 110,
@@ -412,9 +429,11 @@ const VisitorHomeScreenJobCard = ({
             {status.label}
           </Text>
         </View>
+
       </View>
 
       {/* DIVIDER */}
+
       <View
         style={{
           height: 1,
@@ -425,45 +444,51 @@ const VisitorHomeScreenJobCard = ({
       />
 
       {/* DETAILS ROW 1 */}
+
       <View
         style={{
           flexDirection: "row",
           marginBottom: 14,
         }}
       >
-        <DetailItem
-          icon={MapPin}
-          label="CITY"
-          value={locationValue}
-        />
+{/* CITY */}
+<DetailItem
+  icon={MapPin}
+  label="CITY"
+  value={city}
+/>
 
-        <DetailItem
-          icon={House}
-          label="PRODUCT"
-          value={productName}
-        />
+  <DetailItem
+  icon={House}
+  label="PRODUCT"
+  value={productName}
+/>
       </View>
 
       {/* DETAILS ROW 2 */}
+
       <View
         style={{
           flexDirection: "row",
         }}
       >
-        <DetailItem
-          icon={CalendarClock}
-          label={displayDateLabel}
-          value={formatDate(displayDate)}
-        />
+    {/* APPLIED DATE */}
+<DetailItem
+  icon={CalendarClock}
+  label={displayDateLabel}
+  value={formatDate(displayDate)}
+/>
 
-        <DetailItem
-          icon={ContactRound}
-          label="CONTACT"
-          value={contact}
-        />
+     {/* CONTACT */}
+<DetailItem
+  icon={Phone}
+  label="CONTACT"
+  value={contact}
+/>
       </View>
 
       {/* VIEW MORE */}
+
       <TouchableOpacity
         activeOpacity={0.75}
         onPress={handlePress}
@@ -495,9 +520,12 @@ const VisitorHomeScreenJobCard = ({
         <ArrowRight
           size={18}
           color={CARD_COLORS.buttonText}
-          style={{ marginLeft: 9 }}
+          style={{
+            marginLeft: 9,
+          }}
         />
       </TouchableOpacity>
+
     </View>
   );
 };
