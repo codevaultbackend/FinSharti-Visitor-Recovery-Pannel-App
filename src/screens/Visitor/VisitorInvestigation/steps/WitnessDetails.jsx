@@ -22,6 +22,7 @@ import {
   X,
   Plus,
   Trash2,
+  Users,
 } from "lucide-react-native";
 
 import {
@@ -41,6 +42,8 @@ import UploadBottomSheet from
 
 import IDDetailsModal from
   "../components/IDDetailsModal";
+
+import ReportIssueButton from "../steps/ReportIssueButton";
 
 import {
   useUploadWitnessDocumentsMutation,
@@ -1349,148 +1352,122 @@ const WitnessDetails = ({
   // REMOVE PHOTO
   // =====================================================
 
+  const removePhoto = async (index) => {
+    const item = photos?.[index];
 
-  const confirmDeleteFile = ({
-    item,
-    onConfirm,
-  }) => {
+    // New/local file
     if (!item?.publicId) {
-      onConfirm();
+      const updatedPhotos = photos.filter(
+        (_, itemIndex) => itemIndex !== index
+      );
+
+      updateField("photos", updatedPhotos);
       return;
     }
 
-    Alert.alert(
-      "Delete File?",
-      "This file will be permanently deleted from the server and cloud storage. Once deleted, it cannot be recovered.",
-      [
-        {
-          text: "Cancel",
-          style: "cancel",
+    // Backend uploaded file
+    if (!loanId) {
+      Alert.alert(
+        "Delete Failed",
+        "Loan ID is missing."
+      );
+      return;
+    }
+
+    try {
+      setDeletingFileId(item.publicId);
+
+      await handleMutation({
+        apiFunc: deleteLoanFile,
+        params: {
+          loanId,
+          publicId: item.publicId,
         },
-        {
-          text: "Delete",
-          style: "destructive",
-          onPress: onConfirm,
+        showSuccess: false,
+
+        onSuccess: () => {
+          const updatedPhotos = photos.filter(
+            (_, itemIndex) => itemIndex !== index
+          );
+
+          updateField(
+            "photos",
+            updatedPhotos
+          );
         },
-      ],
-      {
-        cancelable: true,
-      }
-    );
+      });
+    } catch (error) {
+      console.log(
+        "DELETE WITNESS PHOTO ERROR:",
+        error
+      );
+    } finally {
+      setDeletingFileId(null);
+    }
   };
-
-const removePhoto = async (index) => {
-  const item = photos?.[index];
-
-  if (!item) return;
-
-  confirmDeleteFile({
-    item,
-    onConfirm: async () => {
-      if (!item?.publicId) {
-        updateField(
-          "photos",
-          photos.filter((_, i) => i !== index)
-        );
-        return;
-      }
-
-      if (!loanId) {
-        Alert.alert(
-          "Delete Failed",
-          "Loan ID is missing."
-        );
-        return;
-      }
-
-      try {
-        setDeletingFileId(item.publicId);
-
-        await handleMutation({
-          apiFunc: deleteLoanFile,
-          params: {
-            loanId,
-            publicId: item.publicId,
-          },
-          showSuccess: false,
-
-          onSuccess: () => {
-            updateField(
-              "photos",
-              photos.filter((_, i) => i !== index)
-            );
-          },
-        });
-      } catch (error) {
-        console.log(
-          "DELETE WITNESS PHOTO ERROR:",
-          error
-        );
-      } finally {
-        setDeletingFileId(null);
-      }
-    },
-  });
-};
 
 
   // =====================================================
   // REMOVE SIGNATURE
   // =====================================================
 
-const removeSignature = async (index) => {
-  const item = signatures?.[index];
+  const removeSignature = async (index) => {
+    const item = signatures?.[index];
 
-  if (!item) return;
+    if (!item?.publicId) {
+      const updatedSignatures = signatures.filter(
+        (_, itemIndex) => itemIndex !== index
+      );
 
-  confirmDeleteFile({
-    item,
-    onConfirm: async () => {
-      if (!item?.publicId) {
-        updateField(
-          "signatures",
-          signatures.filter((_, i) => i !== index)
-        );
-        return;
-      }
+      updateField(
+        "signatures",
+        updatedSignatures
+      );
 
-      if (!loanId) {
-        Alert.alert(
-          "Delete Failed",
-          "Loan ID is missing."
-        );
-        return;
-      }
+      return;
+    }
 
-      try {
-        setDeletingFileId(item.publicId);
+    if (!loanId) {
+      Alert.alert(
+        "Delete Failed",
+        "Loan ID is missing."
+      );
+      return;
+    }
 
-        await handleMutation({
-          apiFunc: deleteLoanFile,
-          params: {
-            loanId,
-            publicId: item.publicId,
-          },
-          showSuccess: false,
+    try {
+      setDeletingFileId(item.publicId);
 
-          onSuccess: () => {
-            updateField(
-              "signatures",
-              signatures.filter((_, i) => i !== index)
+      await handleMutation({
+        apiFunc: deleteLoanFile,
+        params: {
+          loanId,
+          publicId: item.publicId,
+        },
+        showSuccess: false,
+
+        onSuccess: () => {
+          const updatedSignatures =
+            signatures.filter(
+              (_, itemIndex) =>
+                itemIndex !== index
             );
-          },
-        });
-      } catch (error) {
-        console.log(
-          "DELETE WITNESS SIGNATURE ERROR:",
-          error
-        );
-      } finally {
-        setDeletingFileId(null);
-      }
-    },
-  });
-};
+
+          updateField(
+            "signatures",
+            updatedSignatures
+          );
+        },
+      });
+    } catch (error) {
+      console.log(
+        "DELETE WITNESS SIGNATURE ERROR:",
+        error
+      );
+    } finally {
+      setDeletingFileId(null);
+    }
+  };
 
 
   // =====================================================
@@ -1498,58 +1475,62 @@ const removeSignature = async (index) => {
   // =====================================================
 
   const removeDocument = async (index) => {
-  const item = documents?.[index];
+    const item = documents?.[index];
 
-  if (!item) return;
+    if (!item?.publicId) {
+      const updatedDocuments = documents.filter(
+        (_, itemIndex) => itemIndex !== index
+      );
 
-  confirmDeleteFile({
-    item,
-    onConfirm: async () => {
-      if (!item?.publicId) {
-        updateField(
-          "documents",
-          documents.filter((_, i) => i !== index)
-        );
-        return;
-      }
+      updateField(
+        "documents",
+        updatedDocuments
+      );
 
-      if (!loanId) {
-        Alert.alert(
-          "Delete Failed",
-          "Loan ID is missing."
-        );
-        return;
-      }
+      return;
+    }
 
-      try {
-        setDeletingFileId(item.publicId);
+    if (!loanId) {
+      Alert.alert(
+        "Delete Failed",
+        "Loan ID is missing."
+      );
+      return;
+    }
 
-        await handleMutation({
-          apiFunc: deleteLoanFile,
-          params: {
-            loanId,
-            publicId: item.publicId,
-          },
-          showSuccess: false,
+    try {
+      setDeletingFileId(item.publicId);
 
-          onSuccess: () => {
-            updateField(
-              "documents",
-              documents.filter((_, i) => i !== index)
+      await handleMutation({
+        apiFunc: deleteLoanFile,
+        params: {
+          loanId,
+          publicId: item.publicId,
+        },
+        showSuccess: false,
+
+        onSuccess: () => {
+          const updatedDocuments =
+            documents.filter(
+              (_, itemIndex) =>
+                itemIndex !== index
             );
-          },
-        });
-      } catch (error) {
-        console.log(
-          "DELETE WITNESS DOCUMENT ERROR:",
-          error
-        );
-      } finally {
-        setDeletingFileId(null);
-      }
-    },
-  });
-};
+
+          updateField(
+            "documents",
+            updatedDocuments
+          );
+        },
+      });
+    } catch (error) {
+      console.log(
+        "DELETE WITNESS DOCUMENT ERROR:",
+        error
+      );
+    } finally {
+      setDeletingFileId(null);
+    }
+  };;
 
 
   // =====================================================
@@ -1814,9 +1795,9 @@ const removeSignature = async (index) => {
           }
 
           style={{
-            minHeight: 88,
+            minHeight: 82,
 
-            borderRadius: 16,
+            borderRadius: 14,
 
             borderWidth: 1,
 
@@ -2049,10 +2030,10 @@ const removeSignature = async (index) => {
           backgroundColor:
             theme.colors.white,
 
-          borderRadius: 20,
+          borderRadius: 16,
 
           padding:
-            theme.spacing.lg,
+            theme.spacing.md,
 
           marginBottom:
             theme.spacing.lg,
@@ -2060,29 +2041,95 @@ const removeSignature = async (index) => {
           borderWidth: 1,
 
           borderColor:
-            "#F0E5DD",
+            "#FFB18A",
+
+          position: "relative",
+          overflow: "visible",
 
           ...theme.shadows.card,
+           marginTop: theme.spacing.lg,
         }}
       >
 
-        <Text
+        {/* REPORT ISSUE BUTTON - SAME AS SITE DETAILS */}
+        <ReportIssueButton
+          buttonSize={34}
+          iconSize={17}
+          iconColor="#FF6428"
+          buttonBackgroundColor="transparent"
+          buttonStyle={{
+            position: "absolute",
+            top: -2,
+            right: -2,
+            width: 40,
+            height: 40,
+            borderTopWidth: 0,
+            borderRightWidth: 0,
+            borderLeftWidth: 1,
+            borderBottomWidth: 1,
+            borderColor: "#FFB18A",
+            borderTopLeftRadius: 0,
+            borderTopRightRadius: 18,
+            borderBottomLeftRadius: 12,
+            borderBottomRightRadius: 0,
+            backgroundColor: "#F6F8F7",
+            elevation: 0,
+            shadowOpacity: 0,
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 20,
+          }}
+        />
+
+        <View
           style={{
-            color:
-              theme.colors.black,
-
-            fontSize:
-              theme.typography.b1,
-
-            fontFamily:
-              theme.fonts.headingBold,
-
-            marginBottom:
-              theme.spacing.lg,
+            flexDirection: "row",
+            alignItems: "center",
+            marginBottom: theme.spacing.lg,
           }}
         >
-          Witness Details
-        </Text>
+          <View
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 11,
+              backgroundColor: "#FFF1E8",
+              alignItems: "center",
+              justifyContent: "center",
+              marginRight: 10,
+            }}
+          >
+            <Users
+              size={19}
+              color={theme.colors.primary500}
+              strokeWidth={2}
+            />
+          </View>
+
+          <View style={{ flex: 1 }}>
+            <Text
+              style={{
+                color: theme.colors.black,
+                fontSize: theme.typography.b2,
+                fontFamily: theme.fonts.semiBold,
+              }}
+            >
+              Witness Details
+            </Text>
+
+            <Text
+              style={{
+                color: theme.colors.gray500,
+                fontSize: 11,
+                lineHeight: 16,
+                fontFamily: theme.fonts.regular,
+                marginTop: 2,
+              }}
+            >
+              Enter your details as per your documents.
+            </Text>
+          </View>
+        </View>
 
 
         {/* =================================================
@@ -2226,10 +2273,10 @@ const removeSignature = async (index) => {
           backgroundColor:
             theme.colors.white,
 
-          borderRadius: 20,
+          borderRadius: 16,
 
           padding:
-            theme.spacing.lg,
+            theme.spacing.md,
 
           marginBottom:
             theme.spacing.lg,
@@ -2237,7 +2284,7 @@ const removeSignature = async (index) => {
           borderWidth: 1,
 
           borderColor:
-            "#F0E5DD",
+            "#FFB18A",
 
           ...theme.shadows.card,
         }}

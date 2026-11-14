@@ -37,14 +37,20 @@ import {
 import {
   saveFcmTokenToBackend,
 } from "../utils/fcmTokenService";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 
 const Stack =
   createNativeStackNavigator();
 
+ 
+
+
 
 const RootNavigator = () => {
-
+  const insets =
+    useSafeAreaInsets();
+          console.log("Safe Area Insets:", insets);
   // ==========================================
   // AUTH USER
   // ==========================================

@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import {
@@ -7,19 +8,27 @@ import {
 } from "react-native";
 
 import {
-  ClipboardCheck,
+  ClipboardList,
   Check,
 } from "lucide-react-native";
 
 import { theme } from "../../../../theme";
 
-import ShimmerPlaceholder from "../../../../components/common/Loader/ShimmerPlaceholder.jsx";
+// =====================================================
+// COLORS
+// =====================================================
 
-import InlineRetry from "../../../../components/common/RetryScreen/InlineRetry.jsx";
-
+const COLORS = {
+  orange: "#FF641F",
+  orangeLight: "#FCE9E1",
+  text: "#171C25",
+  secondary: "#626873",
+  border: "#8E9196",
+  white: "#FFFFFF",
+};
 
 // =====================================================
-// CHECKBOX
+// DECLARATION CHECKBOX
 // =====================================================
 
 const DeclarationCheckbox = ({
@@ -28,118 +37,78 @@ const DeclarationCheckbox = ({
   title,
   description,
 }) => {
-
   return (
-
     <TouchableOpacity
       activeOpacity={0.8}
       onPress={onPress}
       style={{
         flexDirection: "row",
-
         alignItems: "flex-start",
-
-        marginBottom:
-          theme.spacing.xl,
+        marginBottom: theme.spacing.lg,
       }}
     >
-
       {/* CHECKBOX */}
 
       <View
         style={{
-          width: 20,
-
-          height: 20,
-
-          borderRadius: 4,
-
+          width: 21,
+          height: 21,
+          borderRadius: 5,
           borderWidth: 1,
-
-          borderColor:
-            checked
-              ? "#FF641F"
-              : "#8E9196",
-
-          backgroundColor:
-            checked
-              ? "#FF641F"
-              : theme.colors.white,
-
+          borderColor: checked
+            ? COLORS.orange
+            : COLORS.border,
+          backgroundColor: checked
+            ? COLORS.orange
+            : COLORS.white,
           alignItems: "center",
-
           justifyContent: "center",
-
           marginTop: 1,
         }}
       >
-
         {checked && (
-
           <Check
             size={14}
-            color={
-              theme.colors.white
-            }
+            color={COLORS.white}
             strokeWidth={3}
           />
-
         )}
-
       </View>
-
 
       {/* TEXT */}
 
       <View
         style={{
           flex: 1,
-
           marginLeft: 16,
         }}
       >
-
         <Text
           style={{
             fontSize: 14,
-
             lineHeight: 19,
-
-            color:
-              theme.colors.black,
-
-            fontFamily:
-              theme.fonts.semiBold,
+            color: COLORS.text,
+            fontFamily: theme.fonts.medium,
           }}
         >
           {title}
         </Text>
 
-
         <Text
           style={{
             marginTop: 2,
-
-            fontSize: 13,
-
-            lineHeight: 18,
-
-            color:
-              theme.colors.textSecondary,
-
-            fontFamily:
-              theme.fonts.regular,
+            fontSize: 11,
+            lineHeight: 17,
+            color: COLORS.secondary,
+            fontFamily: theme.fonts.regular,
           }}
         >
           {description}
         </Text>
-
       </View>
-
     </TouchableOpacity>
   );
 };
-
 
 // =====================================================
 // SUBMIT VERIFICATION
@@ -151,141 +120,57 @@ const SubmitVerification = ({
   onChange,
 }) => {
 
-  // =====================================================
+  // ===================================================
   // DECLARATION DATA
-  // =====================================================
+  // ===================================================
 
   const declaration =
     data?.declaration || {};
 
-
   const informationCorrect =
-    Boolean(
-      declaration?.informationCorrect
-    );
-
+    declaration?.informationCorrect === true;
 
   const photosGenuine =
-    Boolean(
-      declaration?.photosGenuine
-    );
-
+    declaration?.photosGenuine === true;
 
   const investigationCompleted =
-    Boolean(
-      declaration?.investigationCompleted
-    );
+    declaration?.investigationCompleted === true;
 
-
-  // =====================================================
+  // ===================================================
   // UPDATE DECLARATION
-  // =====================================================
+  // ===================================================
 
-  const updateDeclaration = (
-    field
-  ) => {
+  const updateDeclaration = (field) => {
 
     const updatedData = {
-
       ...declaration,
-
-      [field]:
-        !declaration?.[field],
-
+      [field]: !declaration?.[field],
     };
 
-    onChange?.(
-      updatedData
-    );
+    onChange?.(updatedData);
   };
 
-
-  // =====================================================
-  // ALL DECLARATIONS COMPLETED
-  // =====================================================
-
-  const allConfirmed =
-    informationCorrect &&
-    photosGenuine &&
-    investigationCompleted;
-
-
-  // =====================================================
+  // ===================================================
   // RENDER
-  // =====================================================
+  // ===================================================
 
   return (
-
     <View
       style={{
         width: "100%",
       }}
     >
 
-      {/* =================================================
-          SUBMIT TITLE
-      ================================================= */}
+      {/* ============================================= */}
+      {/* DECLARATION CARD */}
+      {/* ============================================= */}
 
       <View
         style={{
-          marginBottom:
-            theme.spacing.lg,
-        }}
-      >
-
-        <Text
-          style={{
-            fontSize: 24,
-
-            lineHeight: 30,
-
-            color:
-              theme.colors.black,
-
-            fontFamily:
-              theme.fonts.bold,
-          }}
-          
-        >
-          Submit Verification
-        </Text>
-
-
-        <Text
-          style={{
-            marginTop: 5,
-
-            fontSize: 14,
-
-            lineHeight: 20,
-
-            color:
-              theme.colors.textSecondary,
-
-            fontFamily:
-              theme.fonts.regular,
-          }}
-        >
-          Please confirm all information is accurate
-          before final submission.
-        </Text>
-
-      </View>
-
-
-      {/* =================================================
-          DECLARATION CARD
-      ================================================= */}
-
-      <View
-        style={{
-          backgroundColor:
-            theme.colors.white,
-
+          width: "100%",
+          backgroundColor: COLORS.white,
           borderRadius: 18,
-
-          padding: 18,
-
+          padding: 16,
           ...theme.shadows.card,
         }}
       >
@@ -295,52 +180,39 @@ const SubmitVerification = ({
         <View
           style={{
             flexDirection: "row",
-
             alignItems: "center",
-
-            marginBottom:
-              theme.spacing.lg,
+            marginBottom: 10,
           }}
         >
+
+          {/* ICON */}
 
           <View
             style={{
               width: 42,
-
               height: 42,
-
               borderRadius: 10,
-
-              backgroundColor:
-                "#FFE5C7",
-
+              backgroundColor: COLORS.orangeLight,
               alignItems: "center",
-
               justifyContent: "center",
-
-              marginRight: 14,
+              marginRight: 13,
             }}
           >
-
-            <ClipboardCheck
+            <ClipboardList
               size={21}
-              color="#FF641F"
+              color={COLORS.orange}
+              strokeWidth={1.8}
             />
-
           </View>
 
+          {/* TITLE */}
 
           <Text
             style={{
               flex: 1,
-
-              fontSize: 18,
-
-              color:
-                theme.colors.black,
-
-              fontFamily:
-                theme.fonts.medium,
+              fontSize: 16,
+              color: COLORS.text,
+              fontFamily: theme.fonts.semiBold,
             }}
           >
             Declaration of Accuracy
@@ -348,95 +220,63 @@ const SubmitVerification = ({
 
         </View>
 
-
         {/* DESCRIPTION */}
 
         <Text
           style={{
-            fontSize: 15,
-
-            lineHeight: 27,
-
-            color:
-              theme.colors.textSecondary,
-
-            fontFamily:
-              theme.fonts.regular,
-
-            marginBottom:
-              theme.spacing.xl,
+            fontSize: 11,
+            lineHeight: 21,
+            color: COLORS.secondary,
+            fontFamily: theme.fonts.regular,
+            marginBottom: 12,
           }}
         >
-          By submitting this verification, you
-          acknowledge that all investigation steps
-          have been finalized. Please confirm the
-          following statements to proceed with the
-          final submission.
+          By submitting this verification, you acknowledge that all investigation steps have been finalized. Please confirm the following statements to proceed with the final submission.
         </Text>
 
-
+        {/* =========================================== */}
         {/* CHECKBOX 1 */}
+        {/* =========================================== */}
 
         <DeclarationCheckbox
-          checked={
-            informationCorrect
-          }
-
+          checked={informationCorrect}
           onPress={() =>
-            updateDeclaration(
-              "informationCorrect"
-            )
+            updateDeclaration("informationCorrect")
           }
-
           title="Information is correct"
-
           description="I certify that all textual data entered in the flow matches the official records provided."
         />
 
-
+        {/* =========================================== */}
         {/* CHECKBOX 2 */}
+        {/* =========================================== */}
 
         <DeclarationCheckbox
-          checked={
-            photosGenuine
-          }
-
+          checked={photosGenuine}
           onPress={() =>
-            updateDeclaration(
-              "photosGenuine"
-            )
+            updateDeclaration("photosGenuine")
           }
-
           title="Photos are genuine"
-
           description="The photographic evidence uploaded was captured in real-time and has not been digitally altered."
         />
 
-
+        {/* =========================================== */}
         {/* CHECKBOX 3 */}
+        {/* =========================================== */}
 
         <DeclarationCheckbox
-          checked={
-            investigationCompleted
-          }
-
+          checked={investigationCompleted}
           onPress={() =>
-            updateDeclaration(
-              "investigationCompleted"
-            )
+            updateDeclaration("investigationCompleted")
           }
-
           title="Investigation completed"
-
           description="I have reviewed all 6 steps and confirm that no further edits are required at this stage."
         />
 
       </View>
 
-
     </View>
   );
 };
-
 
 export default SubmitVerification;

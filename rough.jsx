@@ -1,1248 +1,1625 @@
 import React, {
-  useRef,
-  useEffect,
-  forwardRef,
-  useImperativeHandle,
+  memo,
   useState,
-  useCallback,
-} from 'react';
+} from "react";
 
 import {
   View,
   Text,
-  Modal,
-  Animated,
-  ScrollView,
-  TouchableWithoutFeedback,
-  Dimensions,
-  Keyboard,
-  Platform,
-  Easing,
-  StatusBar,
   TouchableOpacity,
-  FlatList,
-} from 'react-native';
-
-import { X } from 'lucide-react-native';
+  Image,
+  Alert,
+  ActivityIndicator,
+} from "react-native";
 
 import {
-  PanGestureHandler,
-  NativeViewGestureHandler,
-  GestureHandlerRootView,
-  State,
-} from 'react-native-gesture-handler';
+  FileText,
+  Trash2,
+  Upload,
+} from "lucide-react-native";
 
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import LinearGradient from "react-native-linear-gradient";
 
-import { theme } from '../../../theme';
+import {
+  theme,
+} from "../../../../theme";
 
-const SCREEN_HEIGHT = Dimensions.get('window').height;
+import UploadBottomSheet from
+  "../../../../components/common/Modal/UploadBottomSheet";
 
-const STATUS_BAR_HEIGHT =
-  Platform.OS === 'android'
-    ? StatusBar.currentHeight || 0
-    : 0;
+import DocumentNameModal from
+  "../components/DocumentNameModal";
 
-const SAFE_TOP_OFFSET =
-  Platform.OS === 'android'
-    ? STATUS_BAR_HEIGHT * 2
-    : 0;
+import ReportIssueButton from
+  "../steps/ReportIssueButton";
 
-const CLOSE_THRESHOLD = 170;
-const FAST_CLOSE_DISTANCE = 95;
-const VELOCITY_THRESHOLD = 1.8;
+import {
+  launchCamera,
+  launchImageLibrary,
+} from "react-native-image-picker";
 
-const RUBBER_BAND_FACTOR = 0.25;
+import {
+  pick,
+  types,
+  isCancel,
+} from "@react-native-documents/picker";
 
-const NewCustomBottomSheet = forwardRef(
-  (
-    {
-      children,
-      data = null,
-      renderItem = null,
+import {
+  useSaveVisitorSiteDetailsMutation,
+  useUploadSitePhotoMutation,
+  useDeleteLoanFileMutation,
+} from "../../../../redux/features/visitor/visitorApi";
 
-      visible = false,
-      onClose,
+import useHandleMutation from
+  "../../../../hooks/useHandleMutation";
 
-      sheetheading = '',
-      showHeader = true,
+// =====================================================
+// CONSTANTS
+// =====================================================
 
-      heightPercent = 0.75,
-      sheetBg = '#FFFFFF',
+const MAX_UPLOADS = 10;
 
-      enableDrag = true,
-      showDragHandle = true,
-      closeOnBackdrop = true,
-      closeOnDragDown = true,
+const MAX_FILE_SIZE =
+  10 * 1024 * 1024;
 
-      dragOnlyAtContentBottom = false,
+// =====================================================
+// COMPONENT
+// =====================================================
 
-      sheetStyle,
-      headerStyle,
-      headingContainerStyle,
-      headingStyle,
-      closeButtonStyle,
-      closeIconColor = '#374151',
-      closeIconSize = 20,
-      contentStyle,
-      dragHandleContainerStyle,
-      dragHandleStyle,
-    },
-    ref,
-  ) => {
-    const insets = useSafeAreaInsets();
+const SiteDetails = ({
+  job,
+  data = {},
+  onChange,
+}) => {
 
-    const [keyboardVisible, setKeyboardVisible] =
-      useState(false);
+  // ===================================================
+  // DELETE FILE API
+  // ===================================================
 
-    const [keyboardHeight, setKeyboardHeight] =
-      useState(0);
+  const [
+    deleteLoanFile,
+  ] = useDeleteLoanFileMutation();
 
-    // IMPORTANT:
-    // Modal ko parent visible false hote hi remove nahi karna.
-    // Pehle close animation complete hogi.
-    const [modalVisible, setModalVisible] =
-      useState(visible);
+  // ===================================================
+  // DELETE LOADING
+  // Only the selected file shows loading
+  // ===================================================
 
-    const SAFE_TOP_BOUNDARY =
-      SAFE_TOP_OFFSET + insets.top;
+  const [deletingFileKey, setDeletingFileKey] =
+    useState(null);
 
-    const NORMAL_SAFE_HEIGHT = Math.max(
-      0,
-      SCREEN_HEIGHT -
-      SAFE_TOP_BOUNDARY -
-      insets.bottom,
+  // ===================================================
+  // DOCUMENT NAME MODAL
+  // ===================================================
+
+  const [
+    documentNameVisible,
+    setDocumentNameVisible,
+  ] = useState(false);
+
+  // ===================================================
+  // UPLOAD SHEET
+  // ===================================================
+
+  const [
+    uploadSheetVisible,
+    setUploadSheetVisible,
+  ] = useState(false);
+
+  // ===================================================
+  // DOCUMENT NAME
+  // ===================================================
+
+  const [
+    documentName,
+    setDocumentName,
+  ] = useState("");
+
+  // ===================================================
+  // HANDLE MUTATION
+  // ===================================================
+
+  const {
+    handleMutation,
+  } = useHandleMutation();
+
+  // ===================================================
+  // UPLOAD PHOTO API
+  // ===================================================
+
+  const [
+    uploadSitePhoto,
+    { isLoading: isUploadLoading },
+  ] = useUploadSitePhotoMutation();
+
+  // ===================================================
+  // SAVE SITE DETAILS API
+  // ===================================================
+
+  const [
+    saveVisitorSiteDetails,
+  ] = useSaveVisitorSiteDetailsMutation();
+
+  // ===================================================
+  // FINAL UPLOAD LOADING
+  // ===================================================
+
+  const isDocumentUploading =
+    isUploadLoading;
+
+  // ===================================================
+  // DOCUMENTS
+  // ===================================================
+
+  const uploadedDocuments =
+    Array.isArray(
+      data?.uploadedDocuments
+    )
+      ? data.uploadedDocuments
+      : [];
+
+  const uploadedCount =
+    uploadedDocuments.length;
+
+  // ===================================================
+  // PREVIOUSLY UPLOADED DOCUMENTS
+  // ===================================================
+
+  const uploadedOldDocuments =
+    Array.isArray(
+      data?.uploadedOldDocuments
+    )
+      ? data.uploadedOldDocuments
+      : [];
+
+  // ===================================================
+  // PROGRESS
+  // ===================================================
+
+  const uploadPercentage =
+    Math.min(
+      Math.round(
+        (
+          uploadedCount /
+          MAX_UPLOADS
+        ) * 100
+      ),
+      100
     );
 
-    const SHEET_HEIGHT = Math.min(
-      NORMAL_SAFE_HEIGHT * heightPercent,
-      NORMAL_SAFE_HEIGHT,
-    );
+  // ===================================================
+  // OPEN DOCUMENT NAME MODAL
+  // ===================================================
 
-    const MAX_UPWARD_TRANSLATE = Math.max(
-      0,
-      SHEET_HEIGHT - SAFE_TOP_BOUNDARY,
-    );
+  const handleOpenDocumentModal =
+    () => {
 
-    const translateY = useRef(
-      new Animated.Value(SHEET_HEIGHT),
-    ).current;
-
-    const animatedSheetHeight = useRef(
-      new Animated.Value(SHEET_HEIGHT),
-    ).current;
-
-    const keyboardOffset = useRef(
-      new Animated.Value(0),
-    ).current;
-
-    const currentSheetHeightRef = useRef(
-      SHEET_HEIGHT,
-    );
-
-    const sheetHeightListenerRef = useRef(null);
-
-    const backdropOpacity = useRef(
-      new Animated.Value(0),
-    ).current;
-
-    const isDragging = useRef(false);
-    const isAnimating = useRef(false);
-
-    const wasVisible = useRef(false);
-
-    const isClosing = useRef(false);
-
-    const keyboardVisibleRef = useRef(false);
-
-    const closeSheetRef = useRef(null);
-
-    const enableDragRef = useRef(enableDrag);
-
-    const closeOnDragDownRef =
-      useRef(closeOnDragDown);
-
-    const contentGestureRef = useRef(null);
-
-    const contentOffsetYRef = useRef(0);
-
-    const sheetHandoffActiveRef =
-      useRef(false);
-
-    const sheetHandoffStartTranslationYRef =
-      useRef(0);
-
-    const contentScrollInProgressRef =
-      useRef(false);
-
-    // FIX 5:
-    // Window keyboard ke saath resize hoti hai ya nahi, ye measure karte hain
-    const rootViewRef = useRef(null);
-
-    // Keyboard ka top (screen Y). 0 matlab keyboard band hai.
-    const keyboardTopRef = useRef(0);
-
-    const applyKeyboardRef = useRef(null);
-
-    applyKeyboardRef.current = () => {
-      const kbTop = keyboardTopRef.current;
-
-      if (!kbTop || !rootViewRef.current) {
+      if (isDocumentUploading) {
         return;
       }
 
-      rootViewRef.current.measureInWindow(
-        (x, y, w, h) => {
-          if (!keyboardTopRef.current) {
-            return;
-          }
-
-          // Root view ka bottom (screen Y)
-          const rootBottom = y + h;
-
-          // Keyboard root view ko kitna dhak raha hai
-          const overlap = Math.max(
-            0,
-            rootBottom - keyboardTopRef.current,
-          );
-
-          // Sheet ka bottom = offset + insets.bottom
-          // Isliye overlap me se insets.bottom minus
-          const target = Math.max(
-            0,
-            overlap - insets.bottom,
-          );
-
-          keyboardOffset.stopAnimation();
-
-          Animated.timing(keyboardOffset, {
-            toValue: target,
-            duration: 220,
-            easing: Easing.out(Easing.ease),
-            useNativeDriver: false,
-          }).start();
-        },
-      );
-    };
-
-    const handleRootLayout = () => {
-      // Keyboard khula hai aur layout badla (window resize) -> dobara measure
-      if (keyboardTopRef.current) {
-        applyKeyboardRef.current?.();
-      }
-    };
-
-    useEffect(() => {
-      keyboardVisibleRef.current =
-        keyboardVisible;
-    }, [keyboardVisible]);
-
-    enableDragRef.current = enableDrag;
-    closeOnDragDownRef.current =
-      closeOnDragDown;
-
-    useEffect(() => {
-      if (sheetHeightListenerRef.current) {
-        animatedSheetHeight.removeListener(
-          sheetHeightListenerRef.current,
-        );
-      }
-
-      const listenerId =
-        animatedSheetHeight.addListener(
-          ({ value }) => {
-            currentSheetHeightRef.current =
-              value;
-          },
-        );
-
-      sheetHeightListenerRef.current =
-        listenerId;
-
-      currentSheetHeightRef.current =
-        SHEET_HEIGHT;
-
-      return () => {
-        animatedSheetHeight.removeListener(
-          listenerId,
-        );
-
-        sheetHeightListenerRef.current =
-          null;
-      };
-    }, [
-      animatedSheetHeight,
-      SHEET_HEIGHT,
-    ]);
-
-    useEffect(() => {
-      const showEvent =
-        Platform.OS === 'ios'
-          ? 'keyboardWillShow'
-          : 'keyboardDidShow';
-
-      const hideEvent =
-        Platform.OS === 'ios'
-          ? 'keyboardWillHide'
-          : 'keyboardDidHide';
-
-      const showSub = Keyboard.addListener(
-        showEvent,
-        event => {
-          const height =
-            event?.endCoordinates?.height || 0;
-
-          setKeyboardHeight(height);
-          setKeyboardVisible(true);
-
-          const keyboardSafeHeight =
-            Math.max(
-              0,
-              SCREEN_HEIGHT -
-              SAFE_TOP_BOUNDARY -
-              height -
-              insets.bottom,
-            );
-
-          const currentSheetHeight =
-            currentSheetHeightRef.current;
-
-          const shouldResizeForKeyboard =
-            currentSheetHeight >
-            keyboardSafeHeight;
-
-          const targetHeight =
-            shouldResizeForKeyboard
-              ? keyboardSafeHeight
-              : currentSheetHeight;
-
-          if (shouldResizeForKeyboard) {
-            animatedSheetHeight.stopAnimation();
-
-            Animated.timing(
-              animatedSheetHeight,
-              {
-                toValue: targetHeight,
-                duration: 220,
-                easing: Easing.out(
-                  Easing.ease,
-                ),
-                useNativeDriver: false,
-              },
-            ).start();
-          } else {
-            animatedSheetHeight.stopAnimation();
-
-            animatedSheetHeight.setValue(
-              currentSheetHeight,
-            );
-          }
-
-          // FIX 1:
-          // Sheet ko keyboard ke upar uthao
-          // (pehle yaha setValue(0) tha, isliye sheet neeche reh jaati thi)
-          keyboardTopRef.current =
-            event?.endCoordinates?.screenY ||
-            SCREEN_HEIGHT - height;
-
-          applyKeyboardRef.current?.();
-        },
-      );
-
-      const hideSub = Keyboard.addListener(
-        hideEvent,
-        () => {
-          setKeyboardVisible(false);
-          setKeyboardHeight(0);
-
-          // FIX 2:
-          // Keyboard band hone par offset smoothly 0 karo
-          keyboardTopRef.current = 0;
-          keyboardOffset.stopAnimation();
-
-          Animated.timing(keyboardOffset, {
-            toValue: 0,
-            duration: 220,
-            easing: Easing.out(Easing.ease),
-            useNativeDriver: false,
-          }).start();
-
-          if (
-            isClosing.current ||
-            isDragging.current
-          ) {
-            return;
-          }
-
-          animatedSheetHeight.stopAnimation();
-
-          Animated.timing(
-            animatedSheetHeight,
-            {
-              toValue: SHEET_HEIGHT,
-              duration: 220,
-              easing: Easing.out(
-                Easing.ease,
-              ),
-              useNativeDriver: false,
-            },
-          ).start();
-
-          currentSheetHeightRef.current =
-            SHEET_HEIGHT;
-        },
-      );
-
-      return () => {
-        showSub.remove();
-        hideSub.remove();
-      };
-    }, [
-      keyboardOffset,
-      animatedSheetHeight,
-      heightPercent,
-      SAFE_TOP_BOUNDARY,
-      SHEET_HEIGHT,
-      insets.bottom,
-    ]);
-
-    // ==================================================
-    // OPEN SHEET
-    // ==================================================
-
-    useEffect(() => {
-      if (!visible) {
-        // IMPORTANT:
-        // Parent false karega to closeSheet() wala
-        // animation effect handle karega.
-        return;
-      }
-
-      if (wasVisible.current) {
-        return;
-      }
-
-      wasVisible.current = true;
-
-      isClosing.current = false;
-
-      // Modal ko visible karo.
-      setModalVisible(true);
-
-      translateY.setValue(
-        SHEET_HEIGHT,
-      );
-
-      animatedSheetHeight.setValue(
-        SHEET_HEIGHT,
-      );
-
-      currentSheetHeightRef.current =
-        SHEET_HEIGHT;
-
-      keyboardOffset.setValue(0);
-      backdropOpacity.setValue(0);
-
-      isAnimating.current = true;
-
-      Animated.parallel([
-        Animated.spring(
-          translateY,
-          {
-            toValue: 0,
-            tension: 65,
-            friction: 11,
-            useNativeDriver: false,
-          },
-        ),
-
-        Animated.timing(
-          backdropOpacity,
-          {
-            toValue: 1,
-            duration: 250,
-            easing: Easing.out(
-              Easing.ease,
-            ),
-            useNativeDriver: false,
-          },
-        ),
-      ]).start(() => {
-        isAnimating.current = false;
-      });
-    }, [
-      visible,
-      translateY,
-      backdropOpacity,
-      dragOnlyAtContentBottom,
-      SHEET_HEIGHT,
-      animatedSheetHeight,
-      keyboardOffset,
-    ]);
-
-    // ==================================================
-    // CLOSE SHEET
-    // ==================================================
-
-    const closeSheet = useCallback(() => {
-      if (isClosing.current) {
-        return;
-      }
-
-      if (isAnimating.current) {
-        translateY.stopAnimation();
-        backdropOpacity.stopAnimation();
-        animatedSheetHeight.stopAnimation();
-
-        isAnimating.current = false;
-      }
-
-      isClosing.current = true;
-
-      sheetHandoffActiveRef.current = false;
-      sheetHandoffStartTranslationYRef.current = 0;
-
-      if (keyboardVisibleRef.current) {
-        Keyboard.dismiss();
-      }
-
-      isAnimating.current = true;
-
-      animatedSheetHeight.stopAnimation();
-
-      // FIX 3:
-      // Yaha se keyboardOffset.stopAnimation() / setValue(0) hata diya.
-      // Keyboard dismiss hone par hide listener offset ko smoothly 0 karega.
-
-      Animated.parallel([
-        Animated.timing(
-          translateY,
-          {
-            toValue: SHEET_HEIGHT,
-            duration: 250,
-            easing: Easing.in(
-              Easing.ease,
-            ),
-            useNativeDriver: false,
-          },
-        ),
-
-        Animated.timing(
-          backdropOpacity,
-          {
-            toValue: 0,
-            duration: 200,
-            easing: Easing.in(
-              Easing.ease,
-            ),
-            useNativeDriver: false,
-          },
-        ),
-      ]).start(() => {
-        isAnimating.current = false;
-
-        isClosing.current = false;
-
-        wasVisible.current = false;
-
-        // Safety: modal hatne se pehle offset reset
-        keyboardOffset.setValue(0);
-
-        // IMPORTANT:
-        // Animation complete hone ke baad hi Modal remove hoga.
-        setModalVisible(false);
-
-        onClose?.();
-      });
-    }, [
-      SHEET_HEIGHT,
-      translateY,
-      animatedSheetHeight,
-      backdropOpacity,
-      keyboardOffset,
-      onClose,
-    ]);
-
-    useEffect(() => {
-      closeSheetRef.current =
-        closeSheet;
-    }, [closeSheet]);
-
-    // IMPORTANT:
-    // Parent sirf visible=false karega.
-    // Internal close animation automatically chalegi.
-    useEffect(() => {
       if (
-        !visible &&
-        wasVisible.current &&
-        !isClosing.current
+        uploadedCount >=
+        MAX_UPLOADS
       ) {
-        closeSheet();
+        Alert.alert(
+          "Maximum Documents",
+          "Maximum 10 documents can be uploaded."
+        );
+
+        return;
       }
-    }, [visible, closeSheet]);
 
-    useImperativeHandle(
-      ref,
-      () => ({
-        close: closeSheet,
-      }),
-      [closeSheet],
-    );
+      setDocumentName("");
 
-    // ==================================================
-    // CONTENT SCROLL
-    // ==================================================
-
-    const TOP_HANDOFF_TOLERANCE = 2;
-
-    const handleContentScroll =
-      useCallback(
-        event => {
-          const nativeEvent =
-            event?.nativeEvent || {};
-
-          const offsetY = Math.max(
-            0,
-            nativeEvent.contentOffset?.y || 0,
-          );
-
-          contentOffsetYRef.current =
-            offsetY;
-        },
-        [],
+      setDocumentNameVisible(
+        true
       );
-
-    const handleContentScrollBeginDrag =
-      useCallback(() => {
-        if (!dragOnlyAtContentBottom) {
-          return;
-        }
-
-        sheetHandoffActiveRef.current =
-          false;
-
-        sheetHandoffStartTranslationYRef.current =
-          0;
-
-        contentScrollInProgressRef.current =
-          true;
-      }, [dragOnlyAtContentBottom]);
-
-    const handleContentScrollEndDrag =
-      useCallback(() => {
-        if (!dragOnlyAtContentBottom) {
-          return;
-        }
-
-        contentScrollInProgressRef.current =
-          false;
-      }, [dragOnlyAtContentBottom]);
-
-    const handleContentMomentumBegin =
-      useCallback(() => {
-        if (!dragOnlyAtContentBottom) {
-          return;
-        }
-
-        sheetHandoffActiveRef.current =
-          false;
-
-        contentScrollInProgressRef.current =
-          true;
-      }, [dragOnlyAtContentBottom]);
-
-    const handleContentMomentumEnd =
-      useCallback(() => {
-        if (!dragOnlyAtContentBottom) {
-          return;
-        }
-
-        contentScrollInProgressRef.current =
-          false;
-      }, [dragOnlyAtContentBottom]);
-
-    // ==================================================
-    // SHEET GESTURE
-    // ==================================================
-
-    const handleSheetGestureEvent =
-      useCallback(
-        event => {
-          if (
-            !enableDragRef.current ||
-            isClosing.current
-          ) {
-            return;
-          }
-
-          const translationY =
-            event?.nativeEvent
-              ?.translationY || 0;
-
-          if (translationY <= 0) {
-            return;
-          }
-
-          if (dragOnlyAtContentBottom) {
-            const contentOffset =
-              contentOffsetYRef.current;
-
-            if (
-              !sheetHandoffActiveRef.current &&
-              contentOffset >
-              TOP_HANDOFF_TOLERANCE
-            ) {
-              return;
-            }
-
-            if (
-              !sheetHandoffActiveRef.current
-            ) {
-              sheetHandoffActiveRef.current =
-                true;
-
-              sheetHandoffStartTranslationYRef.current =
-                translationY;
-
-              translateY.stopAnimation();
-            }
-
-            const sheetTranslation =
-              Math.max(
-                0,
-                translationY -
-                sheetHandoffStartTranslationYRef.current,
-              );
-
-            translateY.setValue(
-              sheetTranslation,
-            );
-
-            return;
-          }
-
-          translateY.setValue(
-            translationY,
-          );
-        },
-        [
-          translateY,
-          dragOnlyAtContentBottom,
-        ],
-      );
-
-    const handleSheetGestureStateChange =
-      useCallback(
-        event => {
-          const state =
-            event?.nativeEvent?.state;
-
-          const translationY =
-            event?.nativeEvent
-              ?.translationY || 0;
-
-          const velocityY =
-            event?.nativeEvent
-              ?.velocityY || 0;
-
-          if (state === State.BEGAN) {
-            if (
-              !enableDragRef.current ||
-              isClosing.current
-            ) {
-              isDragging.current = false;
-
-              sheetHandoffActiveRef.current =
-                false;
-
-              return;
-            }
-
-            sheetHandoffActiveRef.current =
-              false;
-
-            sheetHandoffStartTranslationYRef.current =
-              0;
-
-            isDragging.current = true;
-
-            translateY.stopAnimation();
-            animatedSheetHeight.stopAnimation();
-            keyboardOffset.stopAnimation();
-
-            return;
-          }
-
-          if (
-            state !== State.END &&
-            state !== State.CANCELLED &&
-            state !== State.FAILED
-          ) {
-            return;
-          }
-
-          if (!isDragging.current) {
-            sheetHandoffActiveRef.current =
-              false;
-
-            return;
-          }
-
-          isDragging.current = false;
-
-          const dragDistance =
-            dragOnlyAtContentBottom
-              ? sheetHandoffActiveRef.current
-                ? Math.max(
-                  0,
-                  translationY -
-                  sheetHandoffStartTranslationYRef.current,
-                )
-                : 0
-              : Math.max(
-                0,
-                translationY,
-              );
-
-          const downwardVelocity =
-            Math.max(
-              0,
-              velocityY,
-            );
-
-          const closeThreshold =
-            keyboardVisibleRef.current
-              ? 120
-              : CLOSE_THRESHOLD;
-
-          const fastCloseDistance =
-            keyboardVisibleRef.current
-              ? 70
-              : FAST_CLOSE_DISTANCE;
-
-          const velocityThreshold =
-            keyboardVisibleRef.current
-              ? 1.7
-              : VELOCITY_THRESHOLD;
-
-          const shouldClose =
-            closeOnDragDownRef.current &&
-            dragDistance >=
-            fastCloseDistance &&
-            (
-              dragDistance >=
-              closeThreshold ||
-              downwardVelocity >=
-              velocityThreshold * 1000
-            );
-
-          if (shouldClose) {
-            sheetHandoffActiveRef.current =
-              false;
-
-            sheetHandoffStartTranslationYRef.current =
-              0;
-
-            closeSheetRef.current?.();
-
-            return;
-          }
-
-          sheetHandoffActiveRef.current =
-            false;
-
-          sheetHandoffStartTranslationYRef.current =
-            0;
-
-          Animated.spring(
-            translateY,
-            {
-              toValue: 0,
-              tension: 85,
-              friction: 14,
-              useNativeDriver: false,
-            },
-          ).start();
-        },
-        [
-          translateY,
-          animatedSheetHeight,
-          keyboardOffset,
-          dragOnlyAtContentBottom,
-        ],
-      );
-
-    // ==================================================
-    // BACKDROP
-    // ==================================================
-
-    const backdropStyle = {
-      opacity:
-        backdropOpacity.interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, 0.5],
-        }),
     };
 
-    // ==================================================
-    // RENDER
-    // ==================================================
+  // ===================================================
+  // DOCUMENT NAME SUBMIT
+  // ===================================================
 
-    return (
-      <Modal
-        transparent
-        visible={modalVisible}
-        animationType="none"
-        onRequestClose={closeSheet}
-        statusBarTranslucent
-      >
-        <GestureHandlerRootView
-          style={{
-            flex: 1,
-          }}
-        >
-        <View
-          ref={rootViewRef}
-          collapsable={false}
-          onLayout={handleRootLayout}
-          style={{
-            flex: 1,
-          }}
-        >
-          {/* BACKDROP */}
+  const handleDocumentNameContinue =
+    (name) => {
 
-          <TouchableWithoutFeedback
-            onPress={
-              closeOnBackdrop
-                ? closeSheet
-                : undefined
-            }
-          >
-            <Animated.View
-              style={[
-                {
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  backgroundColor: '#000000',
+      const trimmedName =
+        name?.trim();
+
+      if (!trimmedName) {
+        return;
+      }
+
+      setDocumentName(
+        trimmedName
+      );
+
+      setDocumentNameVisible(
+        false
+      );
+
+      setTimeout(() => {
+        setUploadSheetVisible(
+          true
+        );
+      }, 250);
+    };
+
+  // ===================================================
+  // SAVE DOCUMENT LOCALLY
+  // ===================================================
+
+  const saveDocument =
+    (document) => {
+
+      const updatedDocuments = [
+        document,
+        ...uploadedDocuments,
+      ].slice(
+        0,
+        MAX_UPLOADS
+      );
+
+      onChange?.({
+        uploadedDocuments:
+          updatedDocuments,
+      });
+    };
+
+  // ===================================================
+  // VALIDATE FILE
+  // ===================================================
+
+  const validateFile =
+    (file) => {
+
+      if (!file?.uri) {
+
+        Alert.alert(
+          "File Missing",
+          "Selected file is not available."
+        );
+
+        return false;
+      }
+
+      if (
+        file?.size &&
+        file.size >
+        MAX_FILE_SIZE
+      ) {
+
+        Alert.alert(
+          "File Too Large",
+          "Maximum file size is 10 MB."
+        );
+
+        return false;
+      }
+
+      return true;
+    };
+
+  // ===================================================
+  // HANDLE SELECTED FILE
+  // ===================================================
+
+  const handleSelectedFile =
+    async (file) => {
+
+      // -----------------------------------------------
+      // VALIDATE FILE
+      // -----------------------------------------------
+
+      if (
+        !validateFile(file)
+      ) {
+        return;
+      }
+
+      // -----------------------------------------------
+      // LOAN ID
+      // -----------------------------------------------
+
+      if (!job?.loanId) {
+
+        Alert.alert(
+          "Error",
+          "Loan ID is missing."
+        );
+
+        return;
+      }
+
+      // -----------------------------------------------
+      // DOCUMENT NAME
+      // -----------------------------------------------
+
+      const trimmedDocumentName =
+        documentName?.trim();
+
+      if (!trimmedDocumentName) {
+
+        Alert.alert(
+          "Document Name Required",
+          "Please enter document name first."
+        );
+
+        return;
+      }
+
+      try {
+
+        // =============================================
+        // FORM DATA
+        // =============================================
+
+        const formData =
+          new FormData();
+
+        // =============================================
+        // PHOTO FILE
+        // =============================================
+
+        formData.append(
+          "files",
+          {
+            uri:
+              file?.uri,
+
+            name:
+              file?.name ||
+              `document_${Date.now()}`,
+
+            type:
+              file?.type ||
+              "application/octet-stream",
+          }
+        );
+
+        // =============================================
+        // CATEGORY
+        // =============================================
+
+        formData.append(
+          "category",
+          trimmedDocumentName
+        );
+
+        // =============================================
+        // CONSOLE PAYLOAD
+        // =============================================
+
+        console.log(
+          "DOCUMENT UPLOAD PAYLOAD",
+          {
+            endpoint:
+              `/applyloan/${job?.loanId}/upload-photo`,
+
+            loanId:
+              job?.loanId,
+
+            photo: {
+              name:
+                file?.name,
+
+              type:
+                file?.type,
+
+              size:
+                file?.size,
+
+              uri:
+                file?.uri,
+            },
+
+            category:
+              trimmedDocumentName,
+          }
+        );
+
+        // =============================================
+        // API CALL
+        // =============================================
+
+        const response =
+          await handleMutation({
+            apiFunc:
+              uploadSitePhoto,
+
+            params: {
+              loanId:
+                job?.loanId,
+
+              formData,
+            },
+
+            showSuccess:
+              true,
+
+            customSuccessMsg:
+              "Document uploaded successfully",
+
+            onSuccess:
+              (apiResponse) => {
+
+                console.log(
+                  "DOCUMENT UPLOAD RESPONSE:",
+                  apiResponse
+                );
+              },
+          });
+
+        // =============================================
+        // FAILED
+        // =============================================
+
+        if (!response) {
+          return;
+        }
+
+        // =============================================
+        // SERVER RESPONSE
+        // =============================================
+
+        const serverData =
+          response?.data?.[0] || {}
+
+
+
+        // =============================================
+        // MAP RECENT DOCUMENT
+        // =============================================
+
+        const uploadedDocument = {
+
+          id:
+            serverData?.publicId ||
+            `${Date.now()}`,
+
+          name:
+            trimmedDocumentName,
+
+          title:
+            trimmedDocumentName,
+
+          category:
+            serverData?.category ||
+            trimmedDocumentName,
+
+          fileName:
+            file?.name ||
+            "document",
+
+          uri:
+            file?.uri,
+
+          url:
+            serverData?.url ||
+            file?.uri,
+
+          publicId:
+            serverData?.publicId ||
+            null,
+
+          uploadedBy:
+            serverData?.uploadedBy ||
+            null,
+
+          type:
+            file?.type ||
+            "application/octet-stream",
+
+          size:
+            file?.size ||
+            0,
+
+          uploaded:
+            true,
+
+          uploadedAt:
+            serverData?.uploadedAt ||
+            new Date().toISOString(),
+        };
+
+        // =============================================
+        // ADD TO RECENTLY UPLOADED
+        // =============================================
+        console.log(uploadedDocument, "uploadedDocument")
+        saveDocument(
+          uploadedDocument
+        );
+
+        // =============================================
+        // CLOSE FILE SHEET
+        // =============================================
+
+        setUploadSheetVisible(
+          false
+        );
+
+        // =============================================
+        // RESET
+        // =============================================
+
+        setDocumentName("");
+
+      } catch (error) {
+
+        console.log(
+          "DOCUMENT UPLOAD ERROR:",
+          error
+        );
+
+      }
+    };
+
+  // ===================================================
+  // CAMERA
+  // ===================================================
+
+  const handleCamera =
+    async () => {
+
+      try {
+
+        const result =
+          await launchCamera({
+            mediaType:
+              "photo",
+
+            cameraType:
+              "back",
+
+            quality:
+              0.85,
+
+            includeBase64:
+              false,
+          });
+
+        if (
+          result?.didCancel
+        ) {
+          return;
+        }
+
+        if (
+          result?.errorCode
+        ) {
+
+          Alert.alert(
+            "Camera Error",
+            result?.errorMessage ||
+            "Unable to open camera."
+          );
+
+          return;
+        }
+
+        const asset =
+          result?.assets?.[0];
+
+        if (!asset?.uri) {
+          return;
+        }
+
+        await handleSelectedFile({
+          uri:
+            asset.uri,
+
+          name:
+            asset.fileName ||
+            `document_${Date.now()}.jpg`,
+
+          type:
+            asset.type ||
+            "image/jpeg",
+
+          size:
+            asset.fileSize ||
+            0,
+        });
+
+      } catch (error) {
+
+        console.log(
+          "CAMERA ERROR:",
+          error
+        );
+
+        Alert.alert(
+          "Error",
+          "Unable to capture image."
+        );
+      }
+    };
+
+  // ===================================================
+  // GALLERY
+  // ===================================================
+
+  const handleGallery =
+    async () => {
+
+      try {
+
+        const result =
+          await launchImageLibrary({
+            mediaType:
+              "photo",
+
+            selectionLimit:
+              1,
+
+            quality:
+              0.85,
+
+            includeBase64:
+              false,
+          });
+
+        if (
+          result?.didCancel
+        ) {
+          return;
+        }
+
+        if (
+          result?.errorCode
+        ) {
+
+          Alert.alert(
+            "Gallery Error",
+            result?.errorMessage ||
+            "Unable to open gallery."
+          );
+
+          return;
+        }
+
+        const asset =
+          result?.assets?.[0];
+
+        if (!asset?.uri) {
+          return;
+        }
+
+        await handleSelectedFile({
+          uri:
+            asset.uri,
+
+          name:
+            asset.fileName ||
+            `document_${Date.now()}.jpg`,
+
+          type:
+            asset.type ||
+            "image/jpeg",
+
+          size:
+            asset.fileSize ||
+            0,
+        });
+
+      } catch (error) {
+
+        console.log(
+          "GALLERY ERROR:",
+          error
+        );
+
+        Alert.alert(
+          "Error",
+          "Unable to select image."
+        );
+      }
+    };
+
+  // ===================================================
+  // DOCUMENT / PDF
+  // ===================================================
+
+  const handleDocument =
+    async () => {
+
+      try {
+
+        const [
+          result,
+        ] =
+          await pick({
+            type: [
+              types.images,
+              types.pdf,
+            ],
+
+            allowMultiSelection:
+              false,
+          });
+
+        if (!result) {
+          return;
+        }
+
+        await handleSelectedFile({
+          uri:
+            result.uri,
+
+          name:
+            result.name ||
+            `document_${Date.now()}`,
+
+          type:
+            result.type ||
+            "application/octet-stream",
+
+          size:
+            result.size ||
+            0,
+        });
+
+      } catch (error) {
+
+        if (
+          isCancel(error)
+        ) {
+          return;
+        }
+
+        console.log(
+          "DOCUMENT PICK ERROR:",
+          error
+        );
+
+        Alert.alert(
+          "Error",
+          "Unable to select document."
+        );
+      }
+    };
+  // =====================================================
+  // COMMON DELETE FILE FUNCTION
+  // =====================================================
+
+  const handleDeleteFile = ({
+    item,
+    index,
+    list,
+    stateKey,
+  }) => {
+    // ============================================
+    // LOCAL FILE
+    // ============================================
+
+    if (!item?.publicId) {
+      const updatedList = list.filter(
+        (_, itemIndex) => itemIndex !== index
+      );
+
+      onChange?.({
+        [stateKey]: updatedList,
+      });
+
+      return;
+    }
+
+    // ============================================
+    // LOAN ID
+    // ============================================
+
+    if (!job?.loanId) {
+      Alert.alert(
+        "Delete Failed",
+        "Loan ID is missing."
+      );
+
+      return;
+    }
+
+    // ============================================
+    // UNIQUE FILE KEY
+    // ============================================
+
+    const fileKey =
+      `${stateKey}:${item?.publicId || item?.id || index}`;
+
+    // ============================================
+    // CONFIRMATION
+    // ============================================
+
+    Alert.alert(
+      "Delete File",
+      "This file will be permanently deleted. Once deleted, it cannot be recovered.",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Delete",
+          style: "destructive",
+
+          onPress: async () => {
+            // ========================================
+            // START LOADING FOR THIS FILE ONLY
+            // ========================================
+
+            setDeletingFileKey(fileKey);
+
+            try {
+              // ========================================
+              // DELETE API
+              // ========================================
+
+              await handleMutation({
+                apiFunc: deleteLoanFile,
+
+                params: {
+                  loanId: job.loanId,
+                  publicId: item.publicId,
                 },
-                backdropStyle,
-              ]}
-            />
-          </TouchableWithoutFeedback>
 
-          {/* BOTTOM SHEET */}
+                showSuccess: true,
 
-          <PanGestureHandler
-            enabled={
-              enableDrag &&
-              modalVisible
-            }
-            activeOffsetY={[-10, 10]}
-            failOffsetX={[-20, 20]}
-            minPointers={1}
-            maxPointers={1}
-            shouldCancelWhenOutside={false}
-            simultaneousHandlers={
-              contentGestureRef
-            }
-            onGestureEvent={
-              handleSheetGestureEvent
-            }
-            onHandlerStateChange={
-              handleSheetGestureStateChange
-            }
-          >
-            <Animated.View
-              style={[
-                {
-                  height:
-                    animatedSheetHeight,
+                customSuccessMsg:
+                  "File deleted successfully",
 
-                  transform: [
-                    {
-                      translateY,
-                    },
-                  ],
+                // ======================================
+                // ONLY AFTER API SUCCESS
+                // REMOVE FROM UI
+                // ======================================
 
-                  backgroundColor:
-                    sheetBg,
+                onSuccess: () => {
+                  const updatedList =
+                    list.filter(
+                      (file) =>
+                        file?.publicId !==
+                        item.publicId
+                    );
 
-                  borderTopLeftRadius: 24,
-                  borderTopRightRadius: 24,
-
-                  position: 'absolute',
-
-                  // FIX 4:
-                  // keyboard aane par sheet keyboard ke upar slide hogi
-                  bottom: Animated.add(
-                    keyboardOffset,
-                    insets.bottom,
-                  ),
-
-                  left: 0,
-                  right: 0,
-
-                  overflow: 'hidden',
-
-                  shadowColor: '#000000',
-
-                  shadowOffset: {
-                    width: 0,
-                    height: -4,
-                  },
-
-                  shadowOpacity: 0.1,
-                  shadowRadius: 12,
-
-                  elevation: 16,
+                  onChange?.({
+                    [stateKey]: updatedList,
+                  });
                 },
-                sheetStyle,
-              ]}
-            >
-              {/* HEADER */}
+              });
+            } catch (error) {
+              console.log(
+                "DELETE FILE ERROR:",
+                error
+              );
 
-              {showHeader && (
-                <View
-                  style={[
-                    {
-                      paddingTop: 4,
-                      paddingBottom:
-                        sheetheading
-                          ? 12
-                          : 6,
-                    },
-                    headerStyle,
-                  ]}
-                >
-                  {/* DRAG HANDLE */}
+              // ======================================
+              // API FAILED
+              // DO NOT REMOVE FROM UI
+              // ======================================
+            } finally {
+              // ======================================
+              // STOP LOADING FOR THIS FILE
+              // ======================================
 
-                  {showDragHandle && (
-                    <View
-                      style={[
-                        {
-                          alignItems: 'center',
-                          paddingVertical: 10,
-                        },
-                        dragHandleContainerStyle,
-                      ]}
-                    >
-                      <View
-                        style={[
-                          {
-                            width: 44,
-                            height: 4,
-                            borderRadius: 2,
-                            backgroundColor:
-                              '#D1D5DB',
-                          },
-                          dragHandleStyle,
-                        ]}
-                      />
-                    </View>
-                  )}
-
-                  {/* HEADING */}
-
-                  {sheetheading ? (
-                    <View
-                      style={[
-                        {
-                          paddingHorizontal: 30,
-                          paddingRight: 60,
-                        },
-                        headingContainerStyle,
-                      ]}
-                    >
-                      <Text
-                        numberOfLines={1}
-                        style={[
-                          {
-                            fontSize: 18,
-                            lineHeight: 24,
-                            fontFamily:
-                              theme?.fonts?.bold ||
-                              'Manrope-Bold',
-                            color:
-                              theme?.colors?.navy900 ||
-                              '#172B3A',
-                          },
-                          headingStyle,
-                        ]}
-                      >
-                        {sheetheading}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
-              )}
-
-              {/* CLOSE BUTTON */}
-
-              {showHeader && (
-                <TouchableOpacity
-                  activeOpacity={0.7}
-                  onPress={closeSheet}
-                  hitSlop={{
-                    top: 10,
-                    bottom: 10,
-                    left: 10,
-                    right: 10,
-                  }}
-                  style={[
-                    {
-                      position: 'absolute',
-                      top: 12,
-                      right: 16,
-                      width: 36,
-                      height: 36,
-                      borderRadius: 18,
-                      backgroundColor: '#F8FAFC',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      zIndex: 50,
-                    },
-                    closeButtonStyle,
-                  ]}
-                >
-                  <X
-                    size={closeIconSize}
-                    color={closeIconColor}
-                    strokeWidth={2}
-                  />
-                </TouchableOpacity>
-              )}
-
-              {/* CONTENT */}
-
-              {data && renderItem ? (
-                <NativeViewGestureHandler
-                  ref={contentGestureRef}
-                >
-                  <FlatList
-                    style={{
-                      flex: 1,
-                    }}
-                    data={data}
-                    renderItem={renderItem}
-                    keyExtractor={(
-                      item,
-                      index,
-                    ) =>
-                      item?.item_id
-                        ?.toString() ||
-                      item?.id?.toString() ||
-                      item?._id?.toString() ||
-                      index.toString()
-                    }
-                    nestedScrollEnabled
-                    showsVerticalScrollIndicator={
-                      false
-                    }
-                    keyboardShouldPersistTaps="handled"
-                    scrollEventThrottle={16}
-                    onScroll={
-                      handleContentScroll
-                    }
-                    onScrollBeginDrag={
-                      handleContentScrollBeginDrag
-                    }
-                    onScrollEndDrag={
-                      handleContentScrollEndDrag
-                    }
-                    onMomentumScrollBegin={
-                      handleContentMomentumBegin
-                    }
-                    onMomentumScrollEnd={
-                      handleContentMomentumEnd
-                    }
-                    bounces={
-                      !dragOnlyAtContentBottom
-                    }
-                    overScrollMode={
-                      dragOnlyAtContentBottom
-                        ? 'never'
-                        : 'auto'
-                    }
-                    contentContainerStyle={[
-                      {
-                        paddingBottom:
-                          (Platform.OS ===
-                            'android'
-                            ? 60
-                            : 20) +
-                          insets.bottom,
-
-                        paddingHorizontal: 12,
-                      },
-                      contentStyle,
-                    ]}
-                  />
-                </NativeViewGestureHandler>
-              ) : (
-                <NativeViewGestureHandler
-                  ref={contentGestureRef}
-                >
-                  <ScrollView
-                    style={{
-                      flex: 1,
-                    }}
-                    keyboardShouldPersistTaps="handled"
-                    showsVerticalScrollIndicator={
-                      false
-                    }
-                    nestedScrollEnabled
-                    scrollEventThrottle={16}
-                    onScroll={
-                      handleContentScroll
-                    }
-                    onScrollBeginDrag={
-                      handleContentScrollBeginDrag
-                    }
-                    onScrollEndDrag={
-                      handleContentScrollEndDrag
-                    }
-                    onMomentumScrollBegin={
-                      handleContentMomentumBegin
-                    }
-                    onMomentumScrollEnd={
-                      handleContentMomentumEnd
-                    }
-                    bounces={
-                      !dragOnlyAtContentBottom
-                    }
-                    overScrollMode={
-                      dragOnlyAtContentBottom
-                        ? 'never'
-                        : 'auto'
-                    }
-                    contentContainerStyle={[
-                      {
-                        paddingBottom:
-                          (Platform.OS ===
-                            'android'
-                            ? 60
-                            : 20) +
-                          insets.bottom,
-
-                        paddingHorizontal: 12,
-                      },
-                      contentStyle,
-                    ]}
-                  >
-                    {children}
-                  </ScrollView>
-                </NativeViewGestureHandler>
-              )}
-            </Animated.View>
-          </PanGestureHandler>
-        </View>
-        </GestureHandlerRootView>
-      </Modal>
+              setDeletingFileKey(null);
+            }
+          },
+        },
+      ],
+      {
+        cancelable: true,
+      }
     );
-  },
-);
+  };
 
-export default NewCustomBottomSheet;
+  // ===================================================
+  // DELETE RECENT DOCUMENT
+  // ===================================================
+
+  const handleDeleteDocument = (
+    documentId,
+    index
+  ) => {
+    const selectedDocument =
+      uploadedDocuments.find(
+        (item) =>
+          item?.id === documentId ||
+          item?.publicId === documentId
+      ) || uploadedDocuments?.[index];
+
+    handleDeleteFile({
+      item: selectedDocument,
+      index,
+      list: uploadedDocuments,
+      stateKey: "uploadedDocuments",
+    });
+  };
+
+  // ===================================================
+  // DELETE PREVIOUSLY UPLOADED DOCUMENT
+  // ===================================================
+
+  const handleDeleteOldDocument = (
+    documentId,
+    index
+  ) => {
+    const selectedDocument =
+      uploadedOldDocuments.find(
+        (item) =>
+          item?.id === documentId ||
+          item?.publicId === documentId
+      ) || uploadedOldDocuments?.[index];
+
+    handleDeleteFile({
+      item: selectedDocument,
+      index,
+      list: uploadedOldDocuments,
+      stateKey: "uploadedOldDocuments",
+    });
+  };
+
+
+  // ===================================================
+  // RENDER PREVIOUSLY UPLOADED ITEM
+  // ===================================================
+
+  const renderOldUploadedItem =
+    (
+      item,
+      index
+    ) => {
+
+      const imageUri =
+        item?.url ||
+        item?.uri;
+
+      const fileKey =
+        `uploadedOldDocuments:${item?.publicId || item?.id || index}`;
+
+      const isDeleting =
+        deletingFileKey === fileKey;
+
+      return (
+        <View
+          key={
+            item?.id ||
+            item?.publicId ||
+            `${imageUri}-${index}`
+          }
+          style={{
+            minHeight: 86,
+            backgroundColor:
+              theme.colors.white,
+            borderRadius: 16,
+            padding:
+              theme.spacing.md,
+            marginBottom:
+              theme.spacing.sm,
+            flexDirection: "row",
+            alignItems: "center",
+            borderWidth: 1,
+            borderColor:
+              "#F0F1F3",
+          }}
+        >
+
+          {/* PREVIEW */}
+
+          <View
+            style={{
+              width: 54,
+              height: 54,
+              borderRadius: 13,
+              overflow: "hidden",
+              backgroundColor:
+                "#FFF4EA",
+              alignItems: "center",
+              justifyContent:
+                "center",
+            }}
+          >
+
+            {imageUri ? (
+              <Image
+                source={{
+                  uri:
+                    imageUri,
+                }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                }}
+                resizeMode="cover"
+              />
+            ) : (
+              <FileText
+                size={25}
+                color={
+                  theme.colors.primary500
+                }
+              />
+            )}
+
+          </View>
+
+          {/* DETAILS */}
+
+          <View
+            style={{
+              flex: 1,
+              marginLeft:
+                theme.spacing.md,
+            }}
+          >
+
+            <Text
+              numberOfLines={1}
+              style={{
+                color:
+                  theme.colors.black,
+                fontSize:
+                  theme.typography.b1,
+                fontFamily:
+                  theme.fonts.semiBold,
+              }}
+            >
+              {item?.name ||
+                item?.title ||
+                item?.fileName ||
+                item?.category ||
+                "Site Photo"}
+            </Text>
+
+            <Text
+              style={{
+                marginTop: 3,
+                color:
+                  theme.colors.gray500,
+                fontSize: 12,
+                fontFamily:
+                  theme.fonts.regular,
+              }}
+            >
+              Previously uploaded
+            </Text>
+
+            <Text
+              style={{
+                marginTop: 2,
+                color:
+                  theme.colors.success,
+                fontSize: 11,
+                fontFamily:
+                  theme.fonts.medium,
+              }}
+            >
+              ✓ Available
+            </Text>
+
+          </View>
+
+          {/* DELETE */}
+
+          <TouchableOpacity
+            activeOpacity={0.8}
+            disabled={
+              isDeleting
+            }
+            onPress={() =>
+              handleDeleteOldDocument(
+                item?.id ||
+                item?.publicId,
+                index
+              )
+            }
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 12,
+              backgroundColor:
+                "#FFF5F5",
+              alignItems:
+                "center",
+              justifyContent:
+                "center",
+            }}
+          >
+
+            {isDeleting ? (
+              <ActivityIndicator
+                size="small"
+                color={
+                  theme.colors.error
+                }
+              />
+            ) : (
+              <Trash2
+                size={18}
+                color={
+                  theme.colors.error
+                }
+              />
+            )}
+
+          </TouchableOpacity>
+
+        </View>
+      );
+    };
+
+  // ===================================================
+  // RENDER RECENT DOCUMENT
+  // ===================================================
+
+  const renderUploadedItem =
+    (
+      item,
+      index
+    ) => {
+
+      const isImage =
+        item?.type
+          ?.toLowerCase()
+          ?.startsWith(
+            "image/"
+          );
+
+      const imageUri =
+        item?.url ||
+        item?.uri;
+
+      const fileKey =
+        `uploadedDocuments:${item?.publicId || item?.id || index}`;
+
+      const isDeleting =
+        deletingFileKey === fileKey;
+
+      return (
+        <View
+          key={
+            item?.id ||
+            index
+          }
+          style={{
+            minHeight: 86,
+            backgroundColor:
+              theme.colors.white,
+            borderRadius: 16,
+            padding:
+              theme.spacing.md,
+            marginBottom:
+              theme.spacing.sm,
+            flexDirection:
+              "row",
+            alignItems:
+              "center",
+            borderWidth: 1,
+            borderColor:
+              "#F0F1F3",
+          }}
+        >
+
+          {/* PREVIEW */}
+
+          <View
+            style={{
+              width: 54,
+              height: 54,
+              borderRadius: 13,
+              overflow: "hidden",
+              backgroundColor:
+                "#FFF4EA",
+              alignItems: "center",
+              justifyContent:
+                "center",
+            }}
+          >
+
+            {isImage &&
+              imageUri ? (
+              <Image
+                source={{
+                  uri:
+                    imageUri,
+                }}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                }}
+                resizeMode="cover"
+              />
+            ) : (
+              <FileText
+                size={25}
+                color={
+                  theme.colors.primary500
+                }
+              />
+            )}
+
+          </View>
+
+          {/* DETAILS */}
+
+          <View
+            style={{
+              flex: 1,
+              marginLeft:
+                theme.spacing.md,
+            }}
+          >
+
+            <Text
+              numberOfLines={1}
+              style={{
+                color:
+                  theme.colors.black,
+                fontSize:
+                  theme.typography.b1,
+                fontFamily:
+                  theme.fonts.semiBold,
+              }}
+            >
+              {item?.category ||
+                item?.title ||
+                item?.name ||
+                "Uploaded Document"}
+            </Text>
+
+            <Text
+              style={{
+                color:
+                  theme.colors.gray500,
+                fontSize: 12,
+                fontFamily:
+                  theme.fonts.semiBold,
+              }}
+            >
+              Uploaded just now
+            </Text>
+
+            <Text
+              style={{
+                color:
+                  theme.colors.success,
+                fontSize: 11,
+                fontFamily:
+                  theme.fonts.medium,
+                marginTop: 2,
+              }}
+            >
+              ✓ Uploaded
+            </Text>
+
+          </View>
+
+          {/* DELETE */}
+          {/* LOCAL DELETE ONLY */}
+
+          <TouchableOpacity
+            activeOpacity={0.8}
+            disabled={
+              isDeleting
+            }
+            onPress={() =>
+              handleDeleteDocument(
+                item?.id,
+                index
+              )
+            }
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 12,
+              backgroundColor:
+                "#FFF5F5",
+              alignItems:
+                "center",
+              justifyContent:
+                "center",
+            }}
+          >
+
+            {isDeleting ? (
+              <ActivityIndicator
+                size="small"
+                color={theme.colors.error}
+              />
+            ) : (
+              <Trash2
+                size={18}
+                color={theme.colors.error}
+              />
+            )}
+
+          </TouchableOpacity>
+
+        </View>
+      );
+    };
+
+  // ===================================================
+  // UPDATED SUPPORTING EVIDENCE DESIGN
+  // ===================================================
+  const uploadDisabled = isDocumentUploading || uploadedCount >= MAX_UPLOADS;
+
+  return (
+    <View style={{ width: "100%" ,marginTop:theme.spacing.lg }}>
+      {/* EVIDENCE COLLECTION + UPLOAD */}
+      <View
+        style={{
+          backgroundColor: theme.colors.white,
+          borderRadius: 18,
+          borderWidth: 1,
+          borderColor: "#FFB18A",
+         
+          padding: 15,
+          marginBottom: theme.spacing.lg,
+          position: "relative",
+          overflow: "visible",
+        }}
+      >
+        {/* REPORT ISSUE ICON - TRANSPARENT, NO BACKGROUND */}
+        <ReportIssueButton
+          buttonSize={34}
+          iconSize={17}
+          iconColor="#FF6428"
+          buttonBackgroundColor="transparent"
+          buttonStyle={{
+            position: "absolute",
+            top: -1,
+            right: -1,
+            width: 34,
+            height: 34,
+            borderTopWidth: 0,
+            borderRightWidth: 0,
+            borderLeftWidth: 1,
+            borderBottomWidth: 1,
+            borderColor: "#FFB18A",
+            borderTopLeftRadius: 0,
+            borderTopRightRadius: 18,
+            borderBottomLeftRadius: 12,
+            borderBottomRightRadius: 0,
+            backgroundColor:  "#F6F8F7" ,
+            elevation: 0,
+            shadowOpacity: 0,
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 20,
+          }}
+        />
+
+        {/* COLLECTION PROGRESS */}
+        <View
+          style={{
+            backgroundColor: "#FBFCFE",
+            borderRadius: 13,
+            borderWidth: 1,
+            borderColor: "#DFE7F0",
+            padding: 14,
+            marginBottom: 16,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 9,
+                backgroundColor: "#FFF0E8",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <FileText size={19} color="#FF641F" strokeWidth={1.8} />
+            </View>
+            <View style={{ flex: 1, marginLeft: 10 }}>
+              <Text style={{ color: "#182333", fontSize: 14, fontFamily: theme.fonts.semiBold }}>
+                Evidence Collection
+              </Text>
+              <Text style={{ color: "#8B929D", fontSize: 11, fontFamily: theme.fonts.regular, marginTop: 2 }}>
+                Keep adding verification files
+              </Text>
+            </View>
+            <Text style={{ color: "#FF641F", fontSize: 14, fontFamily: theme.fonts.bold }}>
+              {uploadPercentage}%
+            </Text>
+          </View>
+
+          <View
+            style={{
+              height: 6,
+              borderRadius: 20,
+              backgroundColor: "#F0F1F3",
+              overflow: "hidden",
+              marginTop: 15,
+            }}
+          >
+            <LinearGradient
+              colors={["#F4B397", "#FF8651"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={{ width: `${uploadPercentage}%`, height: "100%", borderRadius: 20 }}
+            />
+          </View>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 6 }}>
+            <Text style={{ color: "#8B9DB5", fontSize: 11, fontFamily: theme.fonts.regular }}>
+              {uploadedCount} files uploaded
+            </Text>
+            <Text style={{ color: "#8B9DB5", fontSize: 11, fontFamily: theme.fonts.regular }}>
+              {Math.max(MAX_UPLOADS - uploadedCount, 0)} remaining
+            </Text>
+          </View>
+        </View>
+
+        {/* ADD PHOTOS AND DOCUMENTS */}
+        <TouchableOpacity
+          activeOpacity={0.92}
+          onPress={handleOpenDocumentModal}
+          disabled={uploadDisabled}
+          style={{
+            backgroundColor: theme.colors.white,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: "#DFE7F0",
+            overflow: "hidden",
+            opacity: uploadDisabled ? 0.65 : 1,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", padding: 16 }}>
+            <View
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 13,
+                backgroundColor: "#FFF0E5",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              {isDocumentUploading ? (
+                <ActivityIndicator size="small" color="#FF641F" />
+              ) : (
+                <Upload size={22} color="#FF641F" strokeWidth={1.8} />
+              )}
+            </View>
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={{ color: "#172033", fontSize: 14, fontFamily: theme.fonts.semiBold }}>
+                Add Photos &amp; Documents
+              </Text>
+              <Text style={{ color: "#9AA3B2", fontSize: 11, fontFamily: theme.fonts.regular, marginTop: 3 }}>
+                Capture photos or upload files for verification.
+              </Text>
+            </View>
+          </View>
+
+          <View
+            style={{
+              marginHorizontal: 16,
+              marginBottom: 16,
+              minHeight: 188,
+              borderRadius: 16,
+              borderWidth: 1,
+              borderColor: "#F0CBB6",
+              borderStyle: "dashed",
+              backgroundColor: "#FFFEFD",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 16,
+            }}
+          >
+            <View
+              style={{
+                width: 58,
+                height: 58,
+                borderRadius: 18,
+                backgroundColor: "#FFF2E8",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 14,
+              }}
+            >
+              {isDocumentUploading ? (
+                <ActivityIndicator size="large" color="#FF641F" />
+              ) : (
+                <Upload size={26} color="#FF641F" strokeWidth={2} />
+              )}
+            </View>
+            <Text style={{ color: "#172033", fontSize: 13, fontFamily: theme.fonts.semiBold, textAlign: "center" }}>
+              {isDocumentUploading ? "Uploading document..." : uploadDisabled ? "Upload limit reached" : "Tap to Add Photos or Files"}
+            </Text>
+            <Text style={{ color: "#7D8493", fontSize: 12, fontFamily: theme.fonts.regular, marginTop: 6, textAlign: "center" }}>
+              {isDocumentUploading ? "Uploading securely to server" : "Camera, Gallery or PDF"}
+            </Text>
+            {!isDocumentUploading && (
+              <Text style={{ color: "#A3AAB6", fontSize: 10.5, fontFamily: theme.fonts.regular, marginTop: 12 }}>
+                Maximum file size 10 MB
+              </Text>
+            )}
+          </View>
+
+          <View
+            style={{
+              backgroundColor: "#FBF3EC",
+              paddingHorizontal: 16,
+              paddingVertical: 11,
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <View style={{ width: 24, height: 24, borderRadius: 6, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", marginRight: 7 }}>
+                <FileText size={15} color="#FF641F" />
+              </View>
+              <Text style={{ color: "#747D8C", fontSize: 11, fontFamily: theme.fonts.regular }}>
+                {isDocumentUploading ? "Uploading..." : "Documents uploaded"}
+              </Text>
+            </View>
+            <Text style={{ color: "#FF641F", fontSize: 11, fontFamily: theme.fonts.bold }}>
+              {uploadedCount} / {MAX_UPLOADS}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+
+      {/* RECENTLY UPLOADED */}
+      <View style={{ marginBottom: theme.spacing.lg }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+          <Text style={{ color: theme.colors.black, fontSize: 13, fontFamily: theme.fonts.extraBold }}>
+            RECENTLY UPLOADED
+          </Text>
+          <Text style={{ color: "#8B9DB5", fontSize: 12, fontFamily: theme.fonts.medium }}>
+            {uploadedCount} Uploaded
+          </Text>
+        </View>
+        {uploadedCount > 0 ? uploadedDocuments.map(renderUploadedItem) : (
+          <View style={{ backgroundColor: theme.colors.white, borderRadius: 16, padding: 24, alignItems: "center" }}>
+            <FileText size={28} color={theme.colors.gray500} />
+            <Text style={{ marginTop: 8, color: theme.colors.gray500, fontSize: 12, fontFamily: theme.fonts.medium }}>
+              No documents uploaded yet
+            </Text>
+          </View>
+        )}
+      </View>
+
+      {/* PREVIOUSLY UPLOADED - EXISTING FUNCTIONALITY PRESERVED */}
+      <View style={{ marginBottom: theme.spacing.xl }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+          <Text style={{ color: theme.colors.black, fontSize: 13, fontFamily: theme.fonts.extraBold }}>
+            PREVIOUSLY UPLOADED
+          </Text>
+          <Text style={{ color: "#8B9DB5", fontSize: 12, fontFamily: theme.fonts.medium }}>
+            {uploadedOldDocuments.length} Uploaded
+          </Text>
+        </View>
+        {uploadedOldDocuments.length > 0 ? uploadedOldDocuments.map(renderOldUploadedItem) : (
+          <View style={{ backgroundColor: theme.colors.white, borderRadius: 16, padding: 24, alignItems: "center" }}>
+            <FileText size={28} color={theme.colors.gray500} />
+            <Text style={{ marginTop: 8, color: theme.colors.gray500, fontSize: 12, fontFamily: theme.fonts.medium, textAlign: "center" }}>
+              No previously uploaded documents
+            </Text>
+          </View>
+        )}
+      </View>
+
+      <DocumentNameModal
+        visible={documentNameVisible}
+        onClose={() => {
+          setDocumentNameVisible(false);
+          setDocumentName("");
+        }}
+        onContinue={handleDocumentNameContinue}
+      />
+
+      <UploadBottomSheet
+        sheetVisible={uploadSheetVisible}
+        setSheetVisible={setUploadSheetVisible}
+        openCamera={handleCamera}
+        openGallery={handleGallery}
+        openDocument={handleDocument}
+        type="photo"
+      />
+    </View>
+  );
+};
+
+export default memo(SiteDetails);

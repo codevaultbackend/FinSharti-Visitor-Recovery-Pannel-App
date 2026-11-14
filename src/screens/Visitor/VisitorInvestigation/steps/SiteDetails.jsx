@@ -30,6 +30,9 @@ import UploadBottomSheet from
 import DocumentNameModal from
   "../components/DocumentNameModal";
 
+import ReportIssueButton from
+  "../steps/ReportIssueButton";
+
 import {
   launchCamera,
   launchImageLibrary,
@@ -958,1184 +961,579 @@ const SiteDetails = ({
   // RENDER PREVIOUSLY UPLOADED ITEM
   // ===================================================
 
-  const renderOldUploadedItem =
-    (
-      item,
-      index
-    ) => {
+ const renderOldUploadedItem = (item, index) => {
+  const imageUri = item?.url || item?.uri;
 
-      const imageUri =
-        item?.url ||
-        item?.uri;
+  const fileKey = `uploadedOldDocuments:${item?.publicId || item?.id || index}`;
 
-      const fileKey =
-        `uploadedOldDocuments:${item?.publicId || item?.id || index}`;
+  const isDeleting = deletingFileKey === fileKey;
 
-      const isDeleting =
-        deletingFileKey === fileKey;
+  return (
+    <View
+      key={
+        item?.id ||
+        item?.publicId ||
+        `${imageUri}-${index}`
+      }
+      style={{
+        minHeight: 86,
+        backgroundColor: theme.colors.white,
+        borderRadius: 16,
+        padding: theme.spacing.md,
+        marginBottom: theme.spacing.sm,
+        flexDirection: "row",
+        alignItems: "center",
+        borderWidth: 1,
+        borderColor: "#F0F1F3",
+      }}
+    >
+      {/* PREVIEW */}
+      <View
+        style={{
+          width: 54,
+          height: 54,
+          borderRadius: 13,
+          overflow: "hidden",
+          backgroundColor: "#FFF4EA",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {imageUri ? (
+          <Image
+            source={{ uri: imageUri }}
+            style={{
+              width: "100%",
+              height: "100%",
+            }}
+            resizeMode="cover"
+          />
+        ) : (
+          <FileText
+            size={25}
+            color={theme.colors.primary500}
+          />
+        )}
+      </View>
 
-      return (
-        <View
-          key={
-            item?.id ||
-            item?.publicId ||
-            `${imageUri}-${index}`
-          }
+      {/* DETAILS */}
+      <View
+        style={{
+          flex: 1,
+          marginLeft: theme.spacing.md,
+        }}
+      >
+        <Text
+          numberOfLines={1}
           style={{
-            minHeight: 88,
-            backgroundColor:
-              theme.colors.white,
-            borderRadius: 16,
-            padding:
-              theme.spacing.md,
-            marginBottom:
-              theme.spacing.sm,
-            flexDirection: "row",
-            alignItems: "center",
-            borderWidth: 1,
-            borderColor:
-              "#EEEEEE",
+            color: theme.colors.black,
+            fontSize: theme.typography.b1,
+            fontFamily: theme.fonts.semiBold,
           }}
         >
+          {item?.name ||
+            item?.title ||
+            item?.fileName ||
+            item?.category ||
+            "Site Photo"}
+        </Text>
 
-          {/* PREVIEW */}
+        <Text
+          style={{
+            marginTop: 3,
+            color: theme.colors.gray500,
+            fontSize: 12,
+            fontFamily: theme.fonts.regular,
+          }}
+        >
+          Previously uploaded
+        </Text>
 
-          <View
-            style={{
-              width: 54,
-              height: 54,
-              borderRadius: 13,
-              overflow: "hidden",
-              backgroundColor:
-                "#FFF4EA",
-              alignItems: "center",
-              justifyContent:
-                "center",
-            }}
-          >
+        <Text
+          style={{
+            marginTop: 2,
+            color: theme.colors.success,
+            fontSize: 11,
+            fontFamily: theme.fonts.medium,
+          }}
+        >
+          ✓ Available
+        </Text>
+      </View>
 
-            {imageUri ? (
-              <Image
-                source={{
-                  uri:
-                    imageUri,
-                }}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                }}
-                resizeMode="cover"
-              />
-            ) : (
-              <FileText
-                size={25}
-                color={
-                  theme.colors.primary500
-                }
-              />
-            )}
+      {/* REPORT + DELETE */}
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 8,
+        }}
+      >
+        {/* REPORT BUTTON */}
+        <ReportIssueButton
+          buttonSize={38}
+          iconSize={18}
+          iconColor="#FF6428"
+          buttonBackgroundColor="#FFF0E8"
+          buttonStyle={{
+            width: 38,
+            height: 38,
+            borderRadius: 12,
+            backgroundColor: "#FFF0E8",
+            alignItems: "center",
+            justifyContent: "center",
+            elevation: 0,
+            shadowOpacity: 0,
+          }}
+        />
 
-          </View>
-
-          {/* DETAILS */}
-
-          <View
-            style={{
-              flex: 1,
-              marginLeft:
-                theme.spacing.md,
-            }}
-          >
-
-            <Text
-              numberOfLines={1}
-              style={{
-                color:
-                  theme.colors.black,
-                fontSize:
-                  theme.typography.b1,
-                fontFamily:
-                  theme.fonts.semiBold,
-              }}
-            >
-              {item?.name ||
-                item?.title ||
-                item?.fileName ||
-                item?.category ||
-                "Site Photo"}
-            </Text>
-
-            <Text
-              style={{
-                marginTop: 3,
-                color:
-                  theme.colors.gray500,
-                fontSize: 12,
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              Previously uploaded
-            </Text>
-
-            <Text
-              style={{
-                marginTop: 2,
-                color:
-                  theme.colors.success,
-                fontSize: 11,
-                fontFamily:
-                  theme.fonts.medium,
-              }}
-            >
-              ✓ Available
-            </Text>
-
-          </View>
-
-          {/* DELETE */}
-
-          <TouchableOpacity
-            activeOpacity={0.8}
-            disabled={
-              isDeleting
-            }
-            onPress={() =>
-              handleDeleteOldDocument(
-                item?.id ||
-                item?.publicId,
-                index
-              )
-            }
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: 12,
-              backgroundColor:
-                "#FFF5F5",
-              alignItems:
-                "center",
-              justifyContent:
-                "center",
-            }}
-          >
-
-            {isDeleting ? (
-              <ActivityIndicator
-                size="small"
-                color={
-                  theme.colors.error
-                }
-              />
-            ) : (
-              <Trash2
-                size={18}
-                color={
-                  theme.colors.error
-                }
-              />
-            )}
-
-          </TouchableOpacity>
-
-        </View>
-      );
-    };
+        {/* DELETE BUTTON */}
+        <TouchableOpacity
+          activeOpacity={0.8}
+          disabled={isDeleting}
+          onPress={() =>
+            handleDeleteOldDocument(
+              item?.id || item?.publicId,
+              index
+            )
+          }
+          style={{
+            width: 38,
+            height: 38,
+            borderRadius: 12,
+            backgroundColor: "#FFF5F5",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          {isDeleting ? (
+            <ActivityIndicator
+              size="small"
+              color={theme.colors.error}
+            />
+          ) : (
+            <Trash2
+              size={18}
+              color={theme.colors.error}
+            />
+          )}
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
 
   // ===================================================
   // RENDER RECENT DOCUMENT
   // ===================================================
 
-  const renderUploadedItem =
-    (
-      item,
-      index
-    ) => {
+ // ===================================================
+// RENDER RECENT DOCUMENT
+// ===================================================
 
-      const isImage =
-        item?.type
-          ?.toLowerCase()
-          ?.startsWith(
-            "image/"
-          );
+const renderUploadedItem = (item, index) => {
+  const isImage = item?.type
+    ?.toLowerCase()
+    ?.startsWith("image/");
 
-      const imageUri =
-        item?.url ||
-        item?.uri;
+  const imageUri = item?.url || item?.uri;
 
-      const fileKey =
-        `uploadedDocuments:${item?.publicId || item?.id || index}`;
+  const fileKey = `uploadedDocuments:${item?.publicId || item?.id || index}`;
 
-      const isDeleting =
-        deletingFileKey === fileKey;
-
-      return (
-        <View
-          key={
-            item?.id ||
-            index
-          }
-          style={{
-            minHeight: 88,
-            backgroundColor:
-              theme.colors.white,
-            borderRadius: 16,
-            padding:
-              theme.spacing.md,
-            marginBottom:
-              theme.spacing.sm,
-            flexDirection:
-              "row",
-            alignItems:
-              "center",
-            borderWidth: 1,
-            borderColor:
-              "#EEEEEE",
-          }}
-        >
-
-          {/* PREVIEW */}
-
-          <View
-            style={{
-              width: 54,
-              height: 54,
-              borderRadius: 13,
-              overflow: "hidden",
-              backgroundColor:
-                "#FFF4EA",
-              alignItems: "center",
-              justifyContent:
-                "center",
-            }}
-          >
-
-            {isImage &&
-              imageUri ? (
-              <Image
-                source={{
-                  uri:
-                    imageUri,
-                }}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                }}
-                resizeMode="cover"
-              />
-            ) : (
-              <FileText
-                size={25}
-                color={
-                  theme.colors.primary500
-                }
-              />
-            )}
-
-          </View>
-
-          {/* DETAILS */}
-
-          <View
-            style={{
-              flex: 1,
-              marginLeft:
-                theme.spacing.md,
-            }}
-          >
-
-            <Text
-              numberOfLines={1}
-              style={{
-                color:
-                  theme.colors.black,
-                fontSize:
-                  theme.typography.b1,
-                fontFamily:
-                  theme.fonts.semiBold,
-              }}
-            >
-              {item?.category ||
-                item?.title ||
-                item?.name ||
-                "Uploaded Document"}
-            </Text>
-
-            <Text
-              style={{
-                color:
-                  theme.colors.gray500,
-                fontSize: 12,
-                fontFamily:
-                  theme.fonts.semiBold,
-              }}
-            >
-              Uploaded just now
-            </Text>
-
-            <Text
-              style={{
-                color:
-                  theme.colors.success,
-                fontSize: 11,
-                fontFamily:
-                  theme.fonts.medium,
-                marginTop: 2,
-              }}
-            >
-              ✓ Uploaded
-            </Text>
-
-          </View>
-
-          {/* DELETE */}
-          {/* LOCAL DELETE ONLY */}
-
-          <TouchableOpacity
-            activeOpacity={0.8}
-            disabled={
-              isDeleting
-            }
-            onPress={() =>
-              handleDeleteDocument(
-                item?.id,
-                index
-              )
-            }
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: 12,
-              backgroundColor:
-                "#FFF5F5",
-              alignItems:
-                "center",
-              justifyContent:
-                "center",
-            }}
-          >
-
-            {isDeleting ? (
-              <ActivityIndicator
-                size="small"
-                color={theme.colors.error}
-              />
-            ) : (
-              <Trash2
-                size={18}
-                color={theme.colors.error}
-              />
-            )}
-
-          </TouchableOpacity>
-
-        </View>
-      );
-    };
-
-  // ===================================================
-  // RENDER
-  // ===================================================
+  const isDeleting = deletingFileKey === fileKey;
 
   return (
-
     <View
+      key={item?.id || index}
       style={{
-        width: "100%",
+        minHeight: 86,
+        backgroundColor: theme.colors.white,
+        borderRadius: 16,
+        padding: theme.spacing.md,
+        marginBottom: theme.spacing.sm,
+        flexDirection: "row",
+        alignItems: "center",
+        borderWidth: 1,
+        borderColor: "#F0F1F3",
       }}
     >
-
-      {/* =================================================
-          UPLOAD PROGRESS
-      ================================================= */}
-
+      {/* PREVIEW */}
       <View
         style={{
-          backgroundColor:
-            theme.colors.white,
-          borderRadius:
-            theme.radius.xl,
-          padding:
-            theme.spacing.xl,
-          marginBottom:
-            theme.spacing.lg,
-          ...theme.shadows.card,
+          width: 54,
+          height: 54,
+          borderRadius: 13,
+          overflow: "hidden",
+          backgroundColor: "#FFF4EA",
+          alignItems: "center",
+          justifyContent: "center",
         }}
       >
-
-        <View
-          style={{
-            flexDirection:
-              "row",
-            alignItems:
-              "center",
-          }}
-        >
-
-          <View
+        {isImage && imageUri ? (
+          <Image
+            source={{ uri: imageUri }}
             style={{
-              flex: 1,
+              width: "100%",
+              height: "100%",
             }}
-          >
-
-            <Text
-              style={{
-                color:
-                  theme.colors.black,
-                fontSize:
-                  theme.typography.b2,
-                fontFamily:
-                  theme.fonts.medium,
-              }}
-            >
-              Upload Progress
-            </Text>
-
-            <View
-              style={{
-                height: 8,
-                borderRadius: 999,
-                backgroundColor:
-                  theme.colors.gray200,
-                overflow:
-                  "hidden",
-                marginTop:
-                  theme.spacing.sm,
-              }}
-            >
-
-              <LinearGradient
-                colors={[
-                  theme.colors.primary300,
-                  theme.colors.primary500,
-                ]}
-                start={{
-                  x: 0,
-                  y: 0,
-                }}
-                end={{
-                  x: 1,
-                  y: 0,
-                }}
-                style={{
-                  width:
-                    `${uploadPercentage}%`,
-                  height:
-                    "100%",
-                }}
-              />
-
-            </View>
-
-          </View>
-
-          {/* COUNT */}
-
-          <View
-            style={{
-              alignItems:
-                "center",
-              marginHorizontal:
-                theme.spacing.lg,
-            }}
-          >
-
-            <Text
-              style={{
-                color:
-                  theme.colors.black,
-                fontSize: 24,
-                fontFamily:
-                  theme.fonts.headingBold,
-              }}
-            >
-              {uploadedCount}/
-              {MAX_UPLOADS}
-            </Text>
-
-            <Text
-              style={{
-                color:
-                  theme.colors.gray500,
-                fontSize: 11,
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              Uploaded
-            </Text>
-
-          </View>
-
-          {/* PERCENT */}
-
-          <View
-            style={{
-              width: 58,
-              height: 58,
-              borderRadius: 29,
-              borderWidth: 4,
-              borderColor:
-                theme.colors.primary400,
-              alignItems:
-                "center",
-              justifyContent:
-                "center",
-            }}
-          >
-
-            <Text
-              style={{
-                color:
-                  theme.colors.black,
-                fontSize: 11,
-                fontFamily:
-                  theme.fonts.bold,
-              }}
-            >
-              {uploadPercentage}%
-            </Text>
-
-          </View>
-
-        </View>
-
-      </View>
-
-      {/* =================================================
-          DOCUMENT UPLOAD CARD
-      ================================================= */}
-
-      <TouchableOpacity
-        activeOpacity={0.92}
-        onPress={
-          handleOpenDocumentModal
-        }
-        disabled={
-          isDocumentUploading ||
-          uploadedCount >=
-          MAX_UPLOADS
-        }
-        style={{
-          backgroundColor:
-            theme.colors.white,
-          borderRadius:
-            20,
-          marginBottom:
-            theme.spacing.lg,
-          borderWidth: 1,
-          borderColor:
-            isDocumentUploading ||
-              uploadedCount >=
-              MAX_UPLOADS
-              ? theme.colors.gray300
-              : "#EAD9CC",
-          overflow:
-            "hidden",
-          opacity:
-            isDocumentUploading ||
-              uploadedCount >=
-              MAX_UPLOADS
-              ? 0.65
-              : 1,
-          ...theme.shadows.card,
-        }}
-      >
-
-        {/* HEADER */}
-
-        <View
-          style={{
-            paddingHorizontal:
-              theme.spacing.lg,
-            paddingTop:
-              theme.spacing.lg,
-            paddingBottom:
-              theme.spacing.md,
-            flexDirection:
-              "row",
-            alignItems:
-              "center",
-          }}
-        >
-
-          <View
-            style={{
-              width: 46,
-              height: 46,
-              borderRadius: 14,
-              backgroundColor:
-                "#FFF5EC",
-              alignItems:
-                "center",
-              justifyContent:
-                "center",
-              borderWidth: 1,
-              borderColor:
-                "#FCE2CF",
-            }}
-          >
-
-            {isDocumentUploading ? (
-              <ActivityIndicator
-                size="small"
-                color={
-                  theme.colors.primary500
-                }
-              />
-            ) : (
-              <FileText
-                size={22}
-                color={
-                  theme.colors.primary500
-                }
-                strokeWidth={2}
-              />
-            )}
-
-          </View>
-
-          <View
-            style={{
-              flex: 1,
-              marginLeft:
-                theme.spacing.md,
-            }}
-          >
-
-            <Text
-              style={{
-                color:
-                  theme.colors.black,
-                fontSize:
-                  theme.typography.b1,
-                fontFamily:
-                  theme.fonts.headingBold,
-              }}
-            >
-              {isDocumentUploading
-                ? "Uploading Document"
-                : "Upload Document"}
-            </Text>
-
-            <Text
-              style={{
-                marginTop: 3,
-                color:
-                  theme.colors.gray500,
-                fontSize:
-                  theme.typography.b3,
-                fontFamily:
-                  theme.fonts.regular,
-              }}
-            >
-              {isDocumentUploading
-                ? "Please wait while your document is being uploaded"
-                : "Add a document for this loan"}
-            </Text>
-
-          </View>
-
-        </View>
-
-        {/* UPLOAD AREA */}
-
-        <View
-          style={{
-            marginHorizontal:
-              theme.spacing.lg,
-            marginBottom:
-              theme.spacing.lg,
-            minHeight: 150,
-            borderRadius: 16,
-            borderWidth: 1.2,
-            borderColor:
-              isDocumentUploading
-                ? "#F3D6BE"
-                : "#E9CDB8",
-            borderStyle:
-              "dashed",
-            backgroundColor:
-              isDocumentUploading
-                ? "#FFF8F2"
-                : "#FFFCF9",
-            alignItems:
-              "center",
-            justifyContent:
-              "center",
-            padding:
-              theme.spacing.lg,
-          }}
-        >
-
-          {/* ICON */}
-
-          <View
-            style={{
-              width: 52,
-              height: 52,
-              borderRadius: 18,
-              backgroundColor:
-                "#FFF1E5",
-              alignItems:
-                "center",
-              justifyContent:
-                "center",
-              marginBottom:
-                theme.spacing.sm,
-            }}
-          >
-
-            {isDocumentUploading ? (
-              <ActivityIndicator
-                size="small"
-                color={
-                  theme.colors.primary500
-                }
-              />
-            ) : (
-              <Upload
-                size={24}
-                color={
-                  theme.colors.primary500
-                }
-                strokeWidth={2}
-              />
-            )}
-
-          </View>
-
-          {/* MAIN TEXT */}
-
-          {isDocumentUploading ? (
-
-            <View
-              style={{
-                flexDirection:
-                  "row",
-                alignItems:
-                  "center",
-                justifyContent:
-                  "center",
-              }}
-            >
-
-              <ActivityIndicator
-                size="small"
-                color={
-                  theme.colors.primary500
-                }
-              />
-
-              <Text
-                style={{
-                  marginLeft:
-                    theme.spacing.sm,
-                  color:
-                    theme.colors.primary500,
-                  fontSize:
-                    theme.typography.b2,
-                  fontFamily:
-                    theme.fonts.semiBold,
-                  textAlign:
-                    "center",
-                }}
-              >
-                Uploading document...
-              </Text>
-
-            </View>
-
-          ) : (
-
-            <Text
-              style={{
-                color:
-                  theme.colors.black,
-                fontSize:
-                  theme.typography.b2,
-                fontFamily:
-                  theme.fonts.semiBold,
-                textAlign:
-                  "center",
-              }}
-            >
-              Tap to upload document
-            </Text>
-
-          )}
-
-          <Text
-            style={{
-              marginTop: 5,
-              color:
-                theme.colors.gray500,
-              fontSize: 12,
-              fontFamily:
-                theme.fonts.regular,
-              textAlign:
-                "center",
-            }}
-          >
-            {isDocumentUploading
-              ? "Uploading securely to server"
-              : "Camera, Gallery or PDF"}
-          </Text>
-
-          {!isDocumentUploading && (
-
-            <Text
-              style={{
-                marginTop:
-                  theme.spacing.sm,
-                color:
-                  theme.colors.gray400,
-                fontSize: 10.5,
-                fontFamily:
-                  theme.fonts.regular,
-                textAlign:
-                  "center",
-              }}
-            >
-              Maximum file size 10 MB
-            </Text>
-
-          )}
-
-        </View>
-
-        {/* FOOTER */}
-
-        <View
-          style={{
-            backgroundColor:
-              "#FAF7F4",
-            paddingHorizontal:
-              theme.spacing.lg,
-            paddingVertical:
-              theme.spacing.sm,
-            flexDirection:
-              "row",
-            alignItems:
-              "center",
-            justifyContent:
-              "space-between",
-          }}
-        >
-
-          <Text
-            style={{
-              color:
-                theme.colors.gray500,
-              fontSize: 11,
-              fontFamily:
-                theme.fonts.regular,
-            }}
-          >
-            {isDocumentUploading
-              ? "Uploading..."
-              : "Documents uploaded"}
-          </Text>
-
-          <Text
-            style={{
-              color:
-                theme.colors.primary500,
-              fontSize: 11,
-              fontFamily:
-                theme.fonts.semiBold,
-            }}
-          >
-            {uploadedCount} /{" "}
-            {MAX_UPLOADS}
-          </Text>
-
-        </View>
-
-      </TouchableOpacity>
-
-      {/* =================================================
-          RECENTLY UPLOADED
-      ================================================= */}
-
-      <View
-        style={{
-          backgroundColor:
-            "#F1F2F1",
-          borderRadius:
-            theme.radius.xl,
-          padding:
-            theme.spacing.lg,
-          marginBottom:
-            theme.spacing.xl,
-          borderWidth: 0.1,
-          borderColor:
-            "#0E0E0E",
-        }}
-      >
-
-        <View
-          style={{
-            flexDirection:
-              "row",
-            alignItems:
-              "center",
-            justifyContent:
-              "space-between",
-            marginBottom:
-              theme.spacing.lg,
-          }}
-        >
-
-          <Text
-            style={{
-              color:
-                theme.colors.black,
-              fontSize:
-                theme.typography.b2,
-              fontFamily:
-                theme.fonts.extraBold,
-            }}
-          >
-            RECENTLY UPLOADED
-          </Text>
-
-          {uploadedCount > 0 && (
-
-            <Text
-              style={{
-                color:
-                  theme.colors.gray700,
-                fontSize:
-                  theme.typography.b3,
-                fontFamily:
-                  theme.fonts.medium,
-              }}
-            >
-              {uploadedCount} Uploaded
-            </Text>
-
-          )}
-
-        </View>
-
-        {uploadedCount > 0 ? (
-
-          uploadedDocuments.map(
-            renderUploadedItem
-          )
-
+            resizeMode="cover"
+          />
         ) : (
-
-          <View
-            style={{
-              backgroundColor:
-                theme.colors.white,
-              borderRadius:
-                theme.radius.lg,
-              padding:
-                theme.spacing.xl,
-              alignItems:
-                "center",
-            }}
-          >
-
-            <FileText
-              size={30}
-              color={
-                theme.colors.gray500
-              }
-            />
-
-            <Text
-              style={{
-                marginTop:
-                  theme.spacing.sm,
-                color:
-                  theme.colors.gray500,
-                fontSize:
-                  theme.typography.b2,
-                fontFamily:
-                  theme.fonts.medium,
-              }}
-            >
-              No documents uploaded yet
-            </Text>
-
-          </View>
-
+          <FileText
+            size={25}
+            color={theme.colors.primary500}
+          />
         )}
-
       </View>
 
-      {/* =================================================
-          PREVIOUSLY UPLOADED
-      ================================================= */}
-
+      {/* DETAILS */}
       <View
         style={{
-          backgroundColor:
-            "#F1F2F1",
-          borderRadius:
-            theme.radius.xl,
-          padding:
-            theme.spacing.lg,
-          marginBottom:
-            theme.spacing.xl,
-          borderWidth: 0.1,
-          borderColor:
-            "#0E0E0E",
+          flex: 1,
+          marginLeft: theme.spacing.md,
         }}
       >
-
-        <View
+        <Text
+          numberOfLines={1}
           style={{
-            flexDirection:
-              "row",
-            alignItems:
-              "center",
-            justifyContent:
-              "space-between",
-            marginBottom:
-              theme.spacing.lg,
+            color: theme.colors.black,
+            fontSize: theme.typography.b1,
+            fontFamily: theme.fonts.semiBold,
           }}
         >
+          {item?.category ||
+            item?.title ||
+            item?.name ||
+            "Uploaded Document"}
+        </Text>
 
-          <Text
-            style={{
-              color:
-                theme.colors.black,
-              fontSize:
-                theme.typography.b2,
-              fontFamily:
-                theme.fonts.extraBold,
-            }}
-          >
-            PREVIOUSLY UPLOADED
-          </Text>
+        <Text
+          style={{
+            color: theme.colors.gray500,
+            fontSize: 12,
+            fontFamily: theme.fonts.semiBold,
+          }}
+        >
+          Uploaded just now
+        </Text>
 
-          {uploadedOldDocuments.length >
-            0 && (
-
-              <Text
-                style={{
-                  color:
-                    theme.colors.gray700,
-                  fontSize:
-                    theme.typography.b3,
-                  fontFamily:
-                    theme.fonts.medium,
-                }}
-              >
-                {uploadedOldDocuments.length}{" "}
-                Uploaded
-              </Text>
-
-            )}
-
-        </View>
-
-        {uploadedOldDocuments.length >
-          0 ? (
-
-          uploadedOldDocuments.map(
-            renderOldUploadedItem
-          )
-
-        ) : (
-
-          <View
-            style={{
-              backgroundColor:
-                theme.colors.white,
-              borderRadius:
-                theme.radius.lg,
-              padding:
-                theme.spacing.xl,
-              alignItems:
-                "center",
-            }}
-          >
-
-            <FileText
-              size={30}
-              color={
-                theme.colors.gray500
-              }
-            />
-
-            <Text
-              style={{
-                marginTop:
-                  theme.spacing.sm,
-                color:
-                  theme.colors.gray500,
-                fontSize:
-                  theme.typography.b2,
-                fontFamily:
-                  theme.fonts.medium,
-                textAlign:
-                  "center",
-              }}
-            >
-              No previously uploaded documents
-            </Text>
-
-          </View>
-
-        )}
-
+        <Text
+          style={{
+            color: theme.colors.success,
+            fontSize: 11,
+            fontFamily: theme.fonts.medium,
+            marginTop: 2,
+          }}
+        >
+          ✓ Uploaded
+        </Text>
       </View>
 
-      {/* =================================================
-          DOCUMENT NAME MODAL
-      ================================================= */}
-
-      <DocumentNameModal
-        visible={
-          documentNameVisible
-        }
-        onClose={() => {
-
-          setDocumentNameVisible(
-            false
-          );
-
-          setDocumentName("");
-
+      {/* REPORT BUTTON */}
+      <ReportIssueButton
+        buttonSize={38}
+        iconSize={18}
+        iconColor="#FF6428"
+        buttonBackgroundColor="#FFF0E8"
+        buttonStyle={{
+          width: 38,
+          height: 38,
+          borderRadius: 12,
+          backgroundColor: "#FFF0E8",
+          alignItems: "center",
+          justifyContent: "center",
+          elevation: 0,
+          shadowOpacity: 0,
         }}
-        onContinue={
-          handleDocumentNameContinue
-        }
       />
-
-      {/* =================================================
-          COMMON UPLOAD SHEET
-      ================================================= */}
-
-      <UploadBottomSheet
-        sheetVisible={
-          uploadSheetVisible
-        }
-        setSheetVisible={
-          setUploadSheetVisible
-        }
-        openCamera={
-          handleCamera
-        }
-        openGallery={
-          handleGallery
-        }
-        openDocument={
-          handleDocument
-        }
-        type="photo"
-      />
-
     </View>
   );
 };
 
-export default memo(
-  SiteDetails
-);
+  // ===================================================
+  // UPDATED SUPPORTING EVIDENCE DESIGN
+  // ===================================================
+  const uploadDisabled = isDocumentUploading || uploadedCount >= MAX_UPLOADS;
+
+  return (
+    <View style={{ width: "100%", marginTop: theme.spacing.lg }}>
+      {/* EVIDENCE COLLECTION + UPLOAD */}
+      <View
+        style={{
+          backgroundColor: theme.colors.white,
+          borderRadius: 18,
+          borderWidth: 1,
+          borderColor: "#FFB18A",
+
+          padding: 15,
+          marginBottom: theme.spacing.lg,
+          position: "relative",
+          overflow: "visible",
+        }}
+      >
+        {/* REPORT ISSUE ICON - TRANSPARENT, NO BACKGROUND */}
+        <ReportIssueButton
+          buttonSize={34}
+          iconSize={17}
+          iconColor="#FF6428"
+          buttonBackgroundColor="transparent"
+          buttonStyle={{
+            position: "absolute",
+            top: -2,
+            right: -2,
+            width: 40,
+            height: 40,
+            borderTopWidth: 0,
+            borderRightWidth: 0,
+            borderLeftWidth: 1,
+            borderBottomWidth: 1,
+            borderColor: "#FFB18A",
+            borderTopLeftRadius: 0,
+            borderTopRightRadius: 18,
+            borderBottomLeftRadius: 12,
+            borderBottomRightRadius: 0,
+            backgroundColor: "#F6F8F7",
+            elevation: 0,
+            shadowOpacity: 0,
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 20,
+          }}
+        />
+
+        {/* COLLECTION PROGRESS */}
+        <View
+          style={{
+            backgroundColor: "#FBFCFE",
+            borderRadius: 13,
+            borderWidth: 1,
+            borderColor: "#DFE7F0",
+            padding: 14,
+            marginBottom: 16,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 9,
+                backgroundColor: "#FFF0E8",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <FileText size={19} color="#FF641F" strokeWidth={1.8} />
+            </View>
+            <View style={{ flex: 1, marginLeft: 10 }}>
+              <Text style={{ color: "#182333", fontSize: 14, fontFamily: theme.fonts.semiBold }}>
+                Evidence Collection
+              </Text>
+              <Text style={{ color: "#8B929D", fontSize: 11, fontFamily: theme.fonts.regular, marginTop: 2 }}>
+                Keep adding verification files
+              </Text>
+            </View>
+            <Text style={{ color: "#FF641F", fontSize: 14, fontFamily: theme.fonts.bold }}>
+              {uploadPercentage}%
+            </Text>
+          </View>
+
+          <View
+            style={{
+              height: 6,
+              borderRadius: 20,
+              backgroundColor: "#F0F1F3",
+              overflow: "hidden",
+              marginTop: 15,
+            }}
+          >
+            <LinearGradient
+              colors={["#F4B397", "#FF8651"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={{ width: `${uploadPercentage}%`, height: "100%", borderRadius: 20 }}
+            />
+          </View>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 6 }}>
+            <Text style={{ color: "#8B9DB5", fontSize: 11, fontFamily: theme.fonts.regular }}>
+              {uploadedCount} files uploaded
+            </Text>
+            <Text style={{ color: "#8B9DB5", fontSize: 11, fontFamily: theme.fonts.regular }}>
+              {Math.max(MAX_UPLOADS - uploadedCount, 0)} remaining
+            </Text>
+          </View>
+        </View>
+
+        {/* ADD PHOTOS AND DOCUMENTS */}
+        <TouchableOpacity
+          activeOpacity={0.92}
+          onPress={handleOpenDocumentModal}
+          disabled={uploadDisabled}
+          style={{
+            backgroundColor: theme.colors.white,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: "#DFE7F0",
+            overflow: "hidden",
+            opacity: uploadDisabled ? 0.65 : 1,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", padding: 16 }}>
+            <View
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 13,
+                backgroundColor: "#FFF0E5",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              {isDocumentUploading ? (
+                <ActivityIndicator size="small" color="#FF641F" />
+              ) : (
+                <Upload size={22} color="#FF641F" strokeWidth={1.8} />
+              )}
+            </View>
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={{ color: "#172033", fontSize: 14, fontFamily: theme.fonts.semiBold }}>
+                Add Photos &amp; Documents
+              </Text>
+              <Text style={{ color: "#9AA3B2", fontSize: 11, fontFamily: theme.fonts.regular, marginTop: 3 }}>
+                Capture photos or upload files for verification.
+              </Text>
+            </View>
+          </View>
+
+          <View
+            style={{
+              marginHorizontal: 16,
+              marginBottom: 16,
+              minHeight: 188,
+              borderRadius: 16,
+              borderWidth: 1,
+              borderColor: "#F0CBB6",
+              borderStyle: "dashed",
+              backgroundColor: "#FFFEFD",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 16,
+            }}
+          >
+            <View
+              style={{
+                width: 58,
+                height: 58,
+                borderRadius: 18,
+                backgroundColor: "#FFF2E8",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 14,
+              }}
+            >
+              {isDocumentUploading ? (
+                <ActivityIndicator size="large" color="#FF641F" />
+              ) : (
+                <Upload size={26} color="#FF641F" strokeWidth={2} />
+              )}
+            </View>
+            <Text style={{ color: "#172033", fontSize: 13, fontFamily: theme.fonts.semiBold, textAlign: "center" }}>
+              {isDocumentUploading ? "Uploading document..." : uploadDisabled ? "Upload limit reached" : "Tap to Add Photos or Files"}
+            </Text>
+            <Text style={{ color: "#7D8493", fontSize: 12, fontFamily: theme.fonts.regular, marginTop: 6, textAlign: "center" }}>
+              {isDocumentUploading ? "Uploading securely to server" : "Camera, Gallery or PDF"}
+            </Text>
+            {!isDocumentUploading && (
+              <Text style={{ color: "#A3AAB6", fontSize: 10.5, fontFamily: theme.fonts.regular, marginTop: 12 }}>
+                Maximum file size 10 MB
+              </Text>
+            )}
+          </View>
+
+          <View
+            style={{
+              backgroundColor: "#FBF3EC",
+              paddingHorizontal: 16,
+              paddingVertical: 11,
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <View style={{ width: 24, height: 24, borderRadius: 6, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", marginRight: 7 }}>
+                <FileText size={15} color="#FF641F" />
+              </View>
+              <Text style={{ color: "#747D8C", fontSize: 11, fontFamily: theme.fonts.regular }}>
+                {isDocumentUploading ? "Uploading..." : "Documents uploaded"}
+              </Text>
+            </View>
+            <Text style={{ color: "#FF641F", fontSize: 11, fontFamily: theme.fonts.bold }}>
+              {uploadedCount} / {MAX_UPLOADS}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+
+      {/* RECENTLY UPLOADED */}
+      <View style={{ marginBottom: theme.spacing.lg }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+          <Text style={{ color: theme.colors.black, fontSize: 13, fontFamily: theme.fonts.extraBold }}>
+            RECENTLY UPLOADED
+          </Text>
+          <Text style={{ color: "#8B9DB5", fontSize: 12, fontFamily: theme.fonts.medium }}>
+            {uploadedCount} Uploaded
+          </Text>
+        </View>
+        {uploadedCount > 0 ? uploadedDocuments.map(renderUploadedItem) : (
+          <View style={{ backgroundColor: theme.colors.white, borderRadius: 16, padding: 24, alignItems: "center" }}>
+            <FileText size={28} color={theme.colors.gray500} />
+            <Text style={{ marginTop: 8, color: theme.colors.gray500, fontSize: 12, fontFamily: theme.fonts.medium }}>
+              No documents uploaded yet
+            </Text>
+          </View>
+        )}
+      </View>
+
+      {/* PREVIOUSLY UPLOADED - EXISTING FUNCTIONALITY PRESERVED */}
+      <View style={{ marginBottom: theme.spacing.xl }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+          <Text style={{ color: theme.colors.black, fontSize: 13, fontFamily: theme.fonts.extraBold }}>
+            PREVIOUSLY UPLOADED
+          </Text>
+          <Text style={{ color: "#8B9DB5", fontSize: 12, fontFamily: theme.fonts.medium }}>
+            {uploadedOldDocuments.length} Uploaded
+          </Text>
+        </View>
+        {uploadedOldDocuments.length > 0 ? uploadedOldDocuments.map(renderOldUploadedItem) : (
+          <View style={{ backgroundColor: theme.colors.white, borderRadius: 16, padding: 24, alignItems: "center" }}>
+            <FileText size={28} color={theme.colors.gray500} />
+            <Text style={{ marginTop: 8, color: theme.colors.gray500, fontSize: 12, fontFamily: theme.fonts.medium, textAlign: "center" }}>
+              No previously uploaded documents
+            </Text>
+          </View>
+        )}
+      </View>
+
+      <DocumentNameModal
+        visible={documentNameVisible}
+        onClose={() => {
+          setDocumentNameVisible(false);
+          setDocumentName("");
+        }}
+        onContinue={handleDocumentNameContinue}
+      />
+
+      <UploadBottomSheet
+        sheetVisible={uploadSheetVisible}
+        setSheetVisible={setUploadSheetVisible}
+        openCamera={handleCamera}
+        openGallery={handleGallery}
+        openDocument={handleDocument}
+        type="photo"
+      />
+    </View>
+  );
+};
+
+export default memo(SiteDetails);

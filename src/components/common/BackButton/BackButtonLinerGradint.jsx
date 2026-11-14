@@ -57,7 +57,7 @@ const BackButtonLinerGradint = ({
         y: 1,
       }}
       style={{
-    
+
 
         width: "100%",
       }}
@@ -66,7 +66,7 @@ const BackButtonLinerGradint = ({
       <View
         style={[
           {
-               
+
             flexDirection: "row",
 
             alignItems: "center",
@@ -104,22 +104,19 @@ const BackButtonLinerGradint = ({
               activeOpacity={0.8}
               onPress={onPress}
               style={{
-                width: 42,
-                height: 42,
-
-                justifyContent:
-                  "center",
+                width: 44,
+                height: 44,
+                borderRadius: 22,
+                backgroundColor: "#FFFFFF",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-
               <ArrowLeft
-                size={24}
-                strokeWidth={2.2}
-                color={
-                  theme.colors.black
-                }
+                size={23}
+                strokeWidth={2}
+                color="#344054"
               />
-
             </TouchableOpacity>
 
           )}
@@ -153,7 +150,7 @@ const BackButtonLinerGradint = ({
                     theme.lineHeight.h3,
 
                   fontFamily:
-                    theme.fonts.headingBold,
+                    theme.fonts.bold,
                 },
 
                 titleStyle,

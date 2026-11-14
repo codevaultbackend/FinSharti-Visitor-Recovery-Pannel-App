@@ -21,6 +21,10 @@ import {
   CalendarDays,
   FileText,
   RefreshCw,
+  Eye,
+  MapPin,
+  ArrowRight,
+
 } from "lucide-react-native";
 
 import {
@@ -30,8 +34,8 @@ import {
 import {
   useGetVisitorApplicationDetailsQuery,
 } from "../../../../redux/features/visitor/visitorApi";
-
-
+import { Pressable } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 // =======================================================
 // SHIMMER BLOCK
 // =======================================================
@@ -626,6 +630,66 @@ const VerificationDetailsRetry = ({
 
 
 // =======================================================
+// COMMON CUSTOMER DETAIL ROW
+// =======================================================
+
+const DetailRow = ({
+  icon: Icon,
+  label,
+  value,
+  last = false,
+}) => (
+  <View
+    style={{
+      flexDirection: "row",
+      alignItems: "center",
+      marginBottom: last ? 0 : 15,
+    }}
+  >
+    <View
+      style={{
+        width: 42,
+        height: 42,
+        borderRadius: 12,
+        backgroundColor: "#F6F8FB",
+        borderWidth: 1,
+        borderColor: "#EDF1F5",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Icon size={18} color="#52647D" strokeWidth={1.7} />
+    </View>
+
+    <View style={{ flex: 1, marginLeft: 12 }}>
+      <Text
+        style={{
+          fontSize: 12,
+          color: "#8A9DB8",
+          fontFamily: theme.fonts.medium,
+          letterSpacing: 0.2,
+        }}
+      >
+        {label}
+      </Text>
+
+      <Text
+        style={{
+          marginTop: 3,
+          fontSize: 15,
+          lineHeight: 22,
+          color: "#243047",
+          fontFamily: theme.fonts.semiBold,
+        }}
+      >
+        {value || "-"}
+      </Text>
+    </View>
+  </View>
+);
+
+
+// =======================================================
 // MAIN COMPONENT
 // =======================================================
 
@@ -855,13 +919,13 @@ const VerificationDetails = ({
 
 
 
-useEffect(() => {
-  onRefetchReady?.(() => refetch);
+  useEffect(() => {
+    onRefetchReady?.(() => refetch);
 
-  return () => {
-    onRefetchReady?.(null);
-  };
-}, [refetch, onRefetchReady]);
+    return () => {
+      onRefetchReady?.(null);
+    };
+  }, [refetch, onRefetchReady]);
   // =====================================================
   // DISPLAY DATA
   // =====================================================
@@ -930,8 +994,8 @@ useEffect(() => {
 
     );
 
-  }
-
+  } 
+   console.log(loanId, "loanIdloanIdloanIdloanId Investigtaion Detail" )
 
   // =====================================================
   // NO LOAN ID
@@ -955,525 +1019,291 @@ useEffect(() => {
   // RENDER
   // =====================================================
 
+  const navigation = useNavigation();
+
   return (
-
-    <View
-      style={{
-        width: "100%",
-     
-      }}
-    >
-
-      {/* =================================================
-          VERIFICATION STATUS
-      ================================================= */}
-
+    <View style={{ width: "100%" }}>
+      {/* STATUS + LOAN DETAILS */}
       <View
         style={{
-          backgroundColor:
-            theme.colors.white,
-
-          borderRadius: 18,
-
-          paddingHorizontal:
-            theme.spacing.lg,
-
-          paddingVertical:
-            theme.spacing.lg,
-
-          marginBottom:
-            theme.spacing.lg,
-
-          ...theme.shadows.card,
+          flexDirection: "row",
+          backgroundColor: "#FFFCFA",
+          borderWidth: 1,
+          borderColor: "#FFD0AA",
+          borderRadius: 17,
+          paddingHorizontal: 15,
+          paddingVertical: 17,
+          marginBottom: 16,
+          marginTop: 15
         }}
       >
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text
+            style={{
+              fontSize: 12,
+              color: "#FF571A",
+              fontFamily: theme.fonts.semiBold,
+              marginBottom: 9,
+            }}
+          >
+            VERIFICATION STATUS
+          </Text>
+
+          <View
+            style={{
+              alignSelf: "flex-start",
+              flexDirection: "row",
+              alignItems: "center",
+              borderWidth: 1,
+              borderColor: statusColors.border,
+              borderRadius: 9,
+              paddingHorizontal: 12,
+              height: 36,
+              backgroundColor: statusColors.background,
+            }}
+          >
+            <View
+              style={{
+                width: 7,
+                height: 7,
+                borderRadius: 4,
+                backgroundColor: statusColors.dot,
+                marginRight: 8,
+              }}
+            />
+            <Text
+              numberOfLines={1}
+              style={{
+                fontSize: 13,
+                color: statusColors.text,
+                fontFamily: theme.fonts.medium,
+              }}
+            >
+              {getStatusText()}
+            </Text>
+          </View>
+        </View>
 
         <View
           style={{
-            flexDirection: "row",
-
-            alignItems: "center",
-
-            justifyContent:
-              "space-between",
+            width: 1,
+            borderLeftWidth: 1,
+            borderStyle: "dashed",
+            borderColor: "#FFD0AA",
+            marginHorizontal: 13,
           }}
-        >
+        />
 
-          <View
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text
             style={{
-              flex: 1,
+              fontSize: 12,
+              color: "#FF571A",
+              fontFamily: theme.fonts.semiBold,
+              marginBottom: 9,
             }}
           >
+            LOAN DETAILS
+          </Text>
+
+          <Pressable
+            activeOpacity={0.8}
+            onPress={() => {
+              navigation.navigate("customer-loan-details");
+            }}
+            style={{
+              height: 36,
+              borderWidth: 1,
+              borderColor: "#FFB99A",
+              borderRadius: 9,
+              backgroundColor: "#FFFFFF",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              paddingHorizontal: 8,
+            }}
+          >
+            <Eye size={15} color="#52647D" />
 
             <Text
+              numberOfLines={1}
               style={{
-                fontSize:
-                  theme.typography.b3,
-
-                color:
-                  theme.colors.textSecondary,
-
-                fontFamily:
-                  theme.fonts.medium,
-
-                marginBottom: 6,
+                marginLeft: 7,
+                fontSize: 13,
+                color: "#64748B",
+                fontFamily: theme.fonts.medium,
               }}
             >
-              VERIFICATION STATUS
+              View More Loan
             </Text>
+          </Pressable>
+        </View>
+      </View>
 
-
-            <View
-              style={{
-                alignSelf:
-                  "flex-start",
-
-                flexDirection: "row",
-
-                alignItems: "center",
-
-                paddingHorizontal: 12,
-
-                paddingVertical: 8,
-
-                borderRadius: 9,
-
-                backgroundColor:
-                  statusColors.background,
-
-                borderWidth: 1,
-
-                borderColor:
-                  statusColors.border,
-              }}
-            >
-
-              <View
-                style={{
-                  width: 8,
-
-                  height: 8,
-
-                  borderRadius: 4,
-
-                  backgroundColor:
-                    statusColors.dot,
-
-                  marginRight: 10,
-                }}
-              />
-
-              <Text
-                style={{
-                  fontSize:
-                    theme.typography.b2,
-
-                  color:
-                    statusColors.text,
-
-                  fontFamily:
-                    theme.fonts.semiBold,
-                }}
-              >
-                {getStatusText()}
-              </Text>
-
-            </View>
-
-          </View>
-
-
+      {/* IN-PROGRESS TRACKING BANNER */}
+      {verificationStatus === "IN_PROGRESS" && (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            backgroundColor: "#FFFFFF",
+            borderWidth: 1,
+            borderColor: "#FF641F",
+            borderRadius: 16,
+            padding: 12,
+            marginBottom: 16,
+          }}
+        >
           <View
             style={{
-              width: 48,
-
-              height: 48,
-
-              borderRadius: 14,
-
-              backgroundColor:
-                "#FFF8EF",
-
+              width: 52,
+              height: 52,
+              borderRadius: 11,
+              backgroundColor: "#101010",
               alignItems: "center",
-
               justifyContent: "center",
             }}
           >
-
-            <UserRoundCheck
-              size={24}
-              color="#FF641F"
-              strokeWidth={2}
-            />
-
+            <FileText size={27} color="#FFFFFF" />
           </View>
 
-        </View>
+          <View style={{ flex: 1, marginLeft: 12 }}>
+            <Text
+              style={{
+                fontSize: 12,
+                color: "#172033",
+                fontFamily: theme.fonts.semiBold,
+              }}
+            >
+              Track Your loan status
+            </Text>
+            <Text
+              style={{
+                fontSize: 10,
+                lineHeight: 15,
+                color: "#8A9DB8",
+                fontFamily: theme.fonts.regular,
+                marginTop: 3,
+              }}
+            >
+              Track your loan progress and status updates.
+            </Text>
+          </View>
 
-      </View>
-
-
-      {/* =================================================
-          LOAN DETAILS
-      ================================================= */}
-
-      <View
-        style={{
-          backgroundColor:
-            theme.colors.white,
-
-          borderRadius: 18,
-
-          overflow: "hidden",
-
-          marginBottom:
-            theme.spacing.lg,
-
-          ...theme.shadows.card,
-        }}
-      >
-
-        {/* Header */}
-
-        <View
-          style={{
-            minHeight: 56,
-
-            flexDirection: "row",
-
-            alignItems: "center",
-
-            justifyContent:
-              "space-between",
-
-            paddingHorizontal:
-              theme.spacing.lg,
-
-            backgroundColor:
-              "#FFF1E8",
-          }}
-        >
-
-          <View
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() => {
+              navigation.navigate(
+                "visitor-track-application-screen",
+                {
+                    job:  job,
+                  loanId: loanId,
+                }
+              );
+            }}
             style={{
+              backgroundColor: "#10B981",
+              paddingHorizontal: 11,
+              paddingVertical: 9,
+              borderRadius: 22,
               flexDirection: "row",
-
               alignItems: "center",
             }}
           >
+            <Text
+              style={{
+                color: "#FFFFFF",
+                fontSize: 10,
+                fontFamily: theme.fonts.semiBold,
+              }}
+            >
+              To Continue
+            </Text>
 
-            <FileText
-              size={21}
-              color="#FF641F"
-              strokeWidth={2}
+            <ArrowRight
+              size={13}
+              color="#FFFFFF"
+              style={{ marginLeft: 5 }}
             />
-
-            <Text
-              style={{
-                marginLeft: 10,
-
-                fontSize:
-                  theme.typography.b2,
-
-                color:
-                  theme.colors.black,
-
-                fontFamily:
-                  theme.fonts.headingSemiBold,
-
-                letterSpacing: 0.4,
-              }}
-            >
-              LOAN DETAILS
-            </Text>
-
-          </View>
-
-
-          <View
-            style={{
-              maxWidth: "45%",
-
-              paddingHorizontal: 10,
-
-              paddingVertical: 6,
-
-              borderRadius: 14,
-
-              backgroundColor:
-                "#FFF8F3",
-            }}
-          >
-
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                fontSize: 11,
-
-                color: "#FF8752",
-
-                fontFamily:
-                  theme.fonts.medium,
-              }}
-            >
-              {displayLoanId}
-            </Text>
-
-          </View>
-
+          </TouchableOpacity>
         </View>
+      )}
 
+      {/* CUSTOMER INFORMATION CARD */}
+      <View
+        style={{
+          backgroundColor: "#FFFFFF",
+          borderRadius: 18,
+          paddingHorizontal: 22,
+          paddingVertical: 26,
+          borderWidth: 1,
+          borderColor: "#F0F2F4",
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 13,
+            color: "#8A9DB8",
+            fontFamily: theme.fonts.semiBold,
+            letterSpacing: 0.3,
+          }}
+        >
+          CUSTOMER NAME
+        </Text>
 
-        {/* Details */}
+        <Text
+          style={{
+            fontSize: 20,
+            color: "#151D30",
+            fontFamily: theme.fonts.headingSemiBold,
+            marginTop: 3,
+            marginBottom: 19,
+          }}
+        >
+          {customerName}
+        </Text>
+
+        <DetailRow
+          icon={Phone}
+          label="MOBILE NUMBER"
+          value={customerMobile}
+        />
+
+        <DetailRow
+          icon={Home}
+          label="LOAN PRODUCT"
+          value={loanProduct}
+        />
+
+        <DetailRow
+          icon={CalendarDays}
+          label="ASSIGNED DATE"
+          value={assignedDate}
+        />
+
+        <DetailRow
+          icon={FileText}
+          label="LOAN NUMBER"
+          value={displayLoanId}
+        />
 
         <View
           style={{
-            paddingHorizontal:
-              theme.spacing.lg,
-
-            paddingVertical:
-              theme.spacing.xl,
+            height: 1,
+            backgroundColor: "#EDF1F5",
+            marginVertical: 12,
           }}
-        >
+        />
 
-          {/* Customer Name */}
-
-          <View
-            style={{
-              marginBottom:
-                theme.spacing.lg,
-            }}
-          >
-
-            <Text
-              style={{
-                fontSize: 12,
-
-                color:
-                  theme.colors.textSecondary,
-
-                fontFamily:
-                  theme.fonts.medium,
-
-                marginBottom: 7,
-              }}
-            >
-              CUSTOMER NAME
-            </Text>
-
-            <Text
-              numberOfLines={1}
-              ellipsizeMode="tail"
-              style={{
-                fontSize:
-                  theme.typography.h3,
-
-                color:
-                  theme.colors.black,
-
-                fontFamily:
-                  theme.fonts.headingSemiBold,
-              }}
-            >
-              {customerName}
-            </Text>
-
-          </View>
-
-
-          {/* Mobile */}
-
-          <View
-            style={{
-              marginBottom:
-                theme.spacing.lg,
-            }}
-          >
-
-            <Text
-              style={{
-                fontSize: 12,
-
-                color:
-                  theme.colors.textSecondary,
-
-                fontFamily:
-                  theme.fonts.medium,
-
-                marginBottom: 7,
-              }}
-            >
-              MOBILE NUMBER
-            </Text>
-
-            <View
-              style={{
-                flexDirection: "row",
-
-                alignItems: "center",
-              }}
-            >
-
-              <Phone
-                size={19}
-                color="#0066D6"
-                strokeWidth={2}
-              />
-
-              <Text
-                numberOfLines={1}
-                style={{
-                  flex: 1,
-
-                  marginLeft: 10,
-
-                  fontSize:
-                    theme.typography.b1,
-
-                  color:
-                    theme.colors.black,
-
-                  fontFamily:
-                    theme.fonts.medium,
-                }}
-              >
-                {customerMobile}
-              </Text>
-
-            </View>
-
-          </View>
-
-
-          {/* Loan Product */}
-
-          <View
-            style={{
-              marginBottom:
-                theme.spacing.lg,
-            }}
-          >
-
-            <Text
-              style={{
-                fontSize: 12,
-
-                color:
-                  theme.colors.textSecondary,
-
-                fontFamily:
-                  theme.fonts.medium,
-
-                marginBottom: 7,
-              }}
-            >
-              LOAN PRODUCT
-            </Text>
-
-            <View
-              style={{
-                flexDirection: "row",
-
-                alignItems: "center",
-              }}
-            >
-
-              <Home
-                size={20}
-                color="#0066D6"
-                strokeWidth={2}
-              />
-
-              <Text
-                numberOfLines={1}
-                ellipsizeMode="tail"
-                style={{
-                  flex: 1,
-
-                  marginLeft: 10,
-
-                  fontSize:
-                    theme.typography.b1,
-
-                  color:
-                    theme.colors.black,
-
-                  fontFamily:
-                    theme.fonts.medium,
-                }}
-              >
-                {loanProduct}
-              </Text>
-
-            </View>
-
-          </View>
-
-
-          {/* Assigned Date */}
-
-          <View>
-
-            <Text
-              style={{
-                fontSize: 12,
-
-                color:
-                  theme.colors.textSecondary,
-
-                fontFamily:
-                  theme.fonts.medium,
-
-                marginBottom: 7,
-              }}
-            >
-              ASSIGNED DATE
-            </Text>
-
-            <View
-              style={{
-                flexDirection: "row",
-
-                alignItems: "center",
-              }}
-            >
-
-              <CalendarDays
-                size={19}
-                color="#555A61"
-                strokeWidth={2}
-              />
-
-              <Text
-                style={{
-                  marginLeft: 10,
-
-                  fontSize:
-                    theme.typography.b2,
-
-                  color:
-                    theme.colors.black,
-
-                  fontFamily:
-                    theme.fonts.medium,
-                }}
-              >
-                {assignedDate}
-              </Text>
-
-            </View>
-
-          </View>
-
-        </View>
-
+        <DetailRow
+          icon={MapPin}
+          label="SITE ADDRESS"
+          value="-"
+          last
+        />
       </View>
-
     </View>
-
   );
-
 };
 
 

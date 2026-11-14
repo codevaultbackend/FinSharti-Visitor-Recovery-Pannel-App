@@ -38,7 +38,6 @@ import InvestigationBottomBar from "./steps/InvestigationBottomBar.jsx";
 
 import VerificationDetails from "./steps/VerificationDetails";
 
-import InvestigationDetails from "./steps/InvestigationDetails";
 
 import SiteDetails from "./steps/SiteDetails";
 
@@ -47,6 +46,7 @@ import WitnessDetails from "./steps/WitnessDetails";
 import ReviewInformation from "./steps/ReviewInformation";
 
 import SubmitVerification from "./steps/submitVerification.jsx";
+import VisitorLivePhotoCapture from "./steps/VisitorLivePhotoCapture.jsx";
 
 import useHandleMutation from "../../../hooks/useHandleMutation.js";
 
@@ -66,6 +66,8 @@ import {
 import KeyboardAvoidingBottomView from "../../../components/common/KeyBoard/KeyboardAvoidingBottomView.jsx";
 
 import WitnessVerificationHero from './components/WitnessVerificationHero.jsx'
+
+
 // =====================================================
 // CONSTANTS
 // =====================================================
@@ -89,6 +91,9 @@ const VisitorInvestigationScreen = ({
   const loanId =
     route?.params?.loanId ||
     route?.params?.job?.loanId;
+
+   console.log(loanId, "loanIdloanIdloanIdloanId")
+   console.log(route ,"routerouterouterouteroute route route route")
 
 
   const job =
@@ -117,8 +122,7 @@ const VisitorInvestigationScreen = ({
   ] = useState(false);
 
 
-  console.log(isEditingStep, "isEditingStep")
-  console.log(currentStep, "currentStep currentStepcurrentStepcurrentStep")
+
   // =====================================================
   // SYNC CURRENT STEP WITH ROUTE PARAM
   // =====================================================
@@ -147,6 +151,10 @@ const VisitorInvestigationScreen = ({
     investigationData,
     setInvestigationData,
   ] = useState({
+    facialVerification: {
+      photo: null,
+      location: null,
+    },
     verification: {},
     investigation: {},
     site: {},
@@ -192,14 +200,13 @@ const VisitorInvestigationScreen = ({
   // =====================================================
   // STEP TITLE
   // =====================================================
-
   const stepTitle =
     currentStep === 1
       ? "Verification Details"
       : currentStep === 2
-        ? "Investigation Details"
+        ? "Customer Verification"
         : currentStep === 3
-          ? "Site Details"
+          ? "Supporting Evidence"
           : currentStep === 4
             ? "Witness Details"
             : currentStep === 5
@@ -845,17 +852,76 @@ const VisitorInvestigationScreen = ({
   // NEXT STEP
   // =====================================================
 
+
   const handleNext = async () => {
 
     // ===================================================
-    // STEP 2 - SAVE INVESTIGATION
+    // STEP 2 - CUSTOMER FACIAL VERIFICATION
     // ===================================================
 
     if (currentStep === 2) {
 
-      await saveInvestigation(
-        "continue"
-      );
+      const facialVerification =
+        investigationData?.facialVerification || {};
+
+      const photoPath =
+        facialVerification?.photo?.path;
+
+      const latitude =
+        facialVerification?.location?.latitude;
+
+      const longitude =
+        facialVerification?.location?.longitude;
+
+      // -----------------------------------------------
+      // VALIDATE CUSTOMER PHOTO
+      // -----------------------------------------------
+
+      if (!photoPath) {
+        showToast.error("Please capture customer photo.");
+        return;
+      }
+
+      // -----------------------------------------------
+      // VALIDATE CUSTOMER LOCATION
+      // -----------------------------------------------
+
+      if (
+        latitude == null ||
+        longitude == null ||
+        !Number.isFinite(Number(latitude)) ||
+        !Number.isFinite(Number(longitude))
+      ) {
+        showToast.error("Please capture customer location.");
+        return;
+      }
+
+      // -----------------------------------------------
+      // EDIT MODE
+      // Review -> Customer Verification -> Save & Continue
+      // -> Review
+      // -----------------------------------------------
+
+      if (isEditingStep) {
+
+        // Exit edit mode.
+        setIsEditingStep(false);
+
+        // Refresh latest verification summary.
+        await refetchSummary();
+
+        // Return to Review Information.
+        setCurrentStep(5);
+
+        return;
+      }
+
+      // -----------------------------------------------
+      // NORMAL FLOW
+      // Customer Verification -> Supporting Evidence
+      // -----------------------------------------------
+
+      setCurrentStep(3);
 
       return;
     }
@@ -863,13 +929,12 @@ const VisitorInvestigationScreen = ({
 
     // ===================================================
     // STEP 3 - SAVE SITE DETAILS
+    // Existing Supporting Document flow - unchanged
     // ===================================================
 
     if (currentStep === 3) {
 
-      await saveSiteDetails(
-        "continue"
-      );
+      await saveSiteDetails("continue");
 
       return;
     }
@@ -877,13 +942,12 @@ const VisitorInvestigationScreen = ({
 
     // =====================================================
     // STEP 4 - SAVE WITNESS
+    // Existing Witness flow - unchanged
     // =====================================================
 
     if (currentStep === 4) {
 
-      await saveWitness(
-        "continue"
-      );
+      await saveWitness("continue");
 
       return;
     }
@@ -898,26 +962,23 @@ const VisitorInvestigationScreen = ({
       const declaration =
         investigationData?.declaration || {};
 
-
-      // ===================================================
+      // -----------------------------------------------
       // DECLARATION VALUES
-      // ===================================================
+      // -----------------------------------------------
 
       const informationCorrect =
         declaration?.informationCorrect === true;
 
-
       const photosGenuine =
         declaration?.photosGenuine === true;
-
 
       const investigationCompleted =
         declaration?.investigationCompleted === true;
 
 
-      // ===================================================
+      // -----------------------------------------------
       // VALIDATION
-      // ===================================================
+      // -----------------------------------------------
 
       if (!informationCorrect) {
 
@@ -928,7 +989,6 @@ const VisitorInvestigationScreen = ({
         return;
       }
 
-
       if (!photosGenuine) {
 
         showToast.error(
@@ -937,7 +997,6 @@ const VisitorInvestigationScreen = ({
 
         return;
       }
-
 
       if (!investigationCompleted) {
 
@@ -949,9 +1008,9 @@ const VisitorInvestigationScreen = ({
       }
 
 
-      // ===================================================
+      // -----------------------------------------------
       // FINAL SUBMIT PAYLOAD
-      // ===================================================
+      // -----------------------------------------------
 
       const payload = {
 
@@ -968,11 +1027,9 @@ const VisitorInvestigationScreen = ({
         "========================================"
       );
 
-
       console.log(
         "FINAL SUBMIT VERIFICATION PAYLOAD:"
       );
-
 
       console.log(
         JSON.stringify(
@@ -982,15 +1039,14 @@ const VisitorInvestigationScreen = ({
         )
       );
 
-
       console.log(
         "========================================"
       );
 
 
-      // ===================================================
+      // -----------------------------------------------
       // FINAL SUBMIT API
-      // ===================================================
+      // -----------------------------------------------
 
       await handleMutation({
 
@@ -1024,7 +1080,6 @@ const VisitorInvestigationScreen = ({
 
       });
 
-
       return;
     }
 
@@ -1033,13 +1088,10 @@ const VisitorInvestigationScreen = ({
     // OTHER STEPS
     // =====================================================
 
-    if (
-      currentStep < TOTAL_STEPS
-    ) {
+    if (currentStep < TOTAL_STEPS) {
 
       setCurrentStep(
-        previous =>
-          previous + 1
+        previous => previous + 1
       );
 
     }
@@ -1109,15 +1161,15 @@ const VisitorInvestigationScreen = ({
   const handleSaveDraft = async () => {
 
     // ==========================================
-    // STEP 2 - INVESTIGATION DRAFT
+    // STEP 2 - CUSTOMER VERIFICATION DRAFT
+    // No facial-verification draft endpoint was supplied.
+    // Avoid sending this data to the Investigation API.
     // ==========================================
 
     if (currentStep === 2) {
-
-      await saveInvestigation(
-        "draft"
+      showToast.error(
+        "Customer photo draft is not connected to a save API yet."
       );
-
       return;
     }
 
@@ -1210,27 +1262,22 @@ const VisitorInvestigationScreen = ({
 
       case 2:
 
+
+
         return (
-          <InvestigationDetails
 
-            job={
-              job
-            }
-
+          <VisitorLivePhotoCapture
             data={
-              investigationData.investigation
+              investigationData?.facialVerification || {}
             }
-
             onChange={(data) =>
               updateInvestigationData(
-                "investigation",
+                "facialVerification",
                 data
               )
             }
-
           />
         );
-
 
       // =================================================
       // STEP 3
@@ -1248,7 +1295,6 @@ const VisitorInvestigationScreen = ({
             data={
               investigationData.site
             }
-
             onChange={(data) =>
               updateInvestigationData(
                 "site",
@@ -1828,6 +1874,22 @@ const VisitorInvestigationScreen = ({
                     size={23}
                     color="#FF641F"
                     strokeWidth={2.2}
+                    fill="#FF641F"
+                  />
+
+                  {/* Notification dot */}
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: 5,
+                      right: 5,
+                      width: 8,
+                      height: 8,
+                      borderRadius: 4,
+                      backgroundColor: "#FF3B30",
+                      borderWidth: 1,
+                      borderColor: "#FFF0D8",
+                    }}
                   />
                 </TouchableOpacity>
               }
@@ -1872,13 +1934,15 @@ const VisitorInvestigationScreen = ({
 
             contentContainerStyle={{
               paddingHorizontal:
-                theme.spacing.xxl,
+                theme.spacing.lg,
 
-              paddingTop:
-                theme.spacing.md,
+
 
               paddingBottom:
                 120,
+
+
+
             }}
 
           >
@@ -1887,38 +1951,47 @@ const VisitorInvestigationScreen = ({
                 COMMON INFO
             ================================================= */}
 
-            {currentStep <= 3 && <CommonInfoCard />}
+
+            {[1, 3, 4, 5].includes(currentStep) && (
+              <CommonInfoCard
+                step={currentStep}
+                totalSteps={5}
+                variant={
+                  currentStep === 4
+                    ? "hero"
+                    : currentStep === 5
+                      ? "compact"
+                      : "standard"
+                }
+                title={
+                  currentStep === 3
+                    ? "Get Ready with Supporting Documents"
+                    : "Get Ready for Verification"
+                }
+                description={
+                  currentStep === 3
+                    ? "Keep required documents ready for a faster loan review."
+                    : "Keep your details and documents ready for quick verification."
+                }
+                imageUri={
+                  currentStep === 4
+                    ? "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80"
+                    : undefined
+                }
+              />
+            )}
+
 
             {/* =================================================
     WITNESS HERO IMAGE
 ================================================= */}
 
-            {currentStep === 4 && (
-              <WitnessVerificationHero
-                imageUri="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80"
-              />
-            )}
 
             {/* =================================================
                 STEP PROGRESS
             ================================================= */}
 
-            <StepProgress
 
-              currentStep={
-                currentStep
-              }
-
-              totalSteps={
-                TOTAL_STEPS
-              }
-
-              progress={
-                progress
-              }
-              marginTop={[5, 6].includes(currentStep) ? 0 : theme.spacing.lg}
-              heading={STEP_PROGRESS_HEADINGS[currentStep]}
-            />
 
 
             {/* =================================================

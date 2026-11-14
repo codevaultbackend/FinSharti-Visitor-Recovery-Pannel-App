@@ -139,260 +139,260 @@ const MyApplicationsScreen = () => {
   // FILTER + SEARCH
   // =====================================================
 
- // =====================================================
-// FILTER + SEARCH
-// =====================================================
+  // =====================================================
+  // FILTER + SEARCH
+  // =====================================================
 
-const filteredApplications =
-  useMemo(() => {
+  const filteredApplications =
+    useMemo(() => {
 
-    const query =
-      searchQuery
-        ?.trim()
-        ?.toLowerCase() ||
-      "";
-
-
-    return applications.filter(
-      (item) => {
-
-        // =============================================
-        // APPLICATION STATUS
-        // =============================================
-
-       const rawStatus =
-  String(
-    item?.verificationStatus ||
-    item?.status ||
-    ""
-  )
-    .trim()
-    .toUpperCase();
+      const query =
+        searchQuery
+          ?.trim()
+          ?.toLowerCase() ||
+        "";
 
 
-        // =============================================
-        // NORMALIZE STATUS
-        // =============================================
+      return applications.filter(
+        (item) => {
 
-        const normalizedStatus =
-          rawStatus
-            .replace(
-              /^VISITOR_/,
+          // =============================================
+          // APPLICATION STATUS
+          // =============================================
+
+          const rawStatus =
+            String(
+              item?.verificationStatus ||
+              item?.status ||
               ""
-            );
+            )
+              .trim()
+              .toUpperCase();
 
 
-        let matchesFilter =
-          true;
+          // =============================================
+          // NORMALIZE STATUS
+          // =============================================
+
+          const normalizedStatus =
+            rawStatus
+              .replace(
+                /^VISITOR_/,
+                ""
+              );
 
 
-        // =============================================
-        // ALL
-        // =============================================
-
-        if (
-          activeFilter ===
-          "ALL"
-        ) {
-
-          matchesFilter = true;
-
-        }
+          let matchesFilter =
+            true;
 
 
-        // =============================================
-        // ASSIGNED
-        // =============================================
+          // =============================================
+          // ALL
+          // =============================================
 
-        else if (
-          activeFilter ===
-          "ASSIGNED"
-        ) {
+          if (
+            activeFilter ===
+            "ALL"
+          ) {
 
-          matchesFilter =
-            normalizedStatus ===
-            "ASSIGNED";
+            matchesFilter = true;
 
-        }
+          }
 
 
-        // =============================================
-        // IN PROGRESS
-        // =============================================
+          // =============================================
+          // ASSIGNED
+          // =============================================
 
-        else if (
-          activeFilter ===
-          "IN_PROGRESS"
-        ) {
+          else if (
+            activeFilter ===
+            "ASSIGNED"
+          ) {
 
-          matchesFilter =
-            normalizedStatus ===
+            matchesFilter =
+              normalizedStatus ===
+              "ASSIGNED";
+
+          }
+
+
+          // =============================================
+          // IN PROGRESS
+          // =============================================
+
+          else if (
+            activeFilter ===
+            "IN_PROGRESS"
+          ) {
+
+            matchesFilter =
+              normalizedStatus ===
               "IN_PROGRESS";
 
-        }
+          }
 
 
-        // =============================================
-        // COMPLETED
-        // =============================================
+          // =============================================
+          // COMPLETED
+          // =============================================
 
-        else if (
-          activeFilter ===
-          "COMPLETED"
-        ) {
+          else if (
+            activeFilter ===
+            "COMPLETED"
+          ) {
 
-          matchesFilter =
-            normalizedStatus ===
+            matchesFilter =
+              normalizedStatus ===
               "COMPLETED" ||
 
-            normalizedStatus ===
+              normalizedStatus ===
               "SUBMITTED";
 
+          }
+
+
+          // =============================================
+          // REJECTED
+          // =============================================
+
+          else if (
+            activeFilter ===
+            "REJECTED"
+          ) {
+
+            matchesFilter =
+              normalizedStatus ===
+              "REJECTED";
+
+          }
+
+
+          // =============================================
+          // STATUS NOT MATCHED
+          // =============================================
+
+          if (
+            !matchesFilter
+          ) {
+
+            return false;
+
+          }
+
+
+          // =============================================
+          // SEARCH
+          // =============================================
+
+          if (
+            !query
+          ) {
+
+            return true;
+
+          }
+
+
+          // =============================================
+          // LOAN ID
+          // =============================================
+
+          const loanId =
+            String(
+              item?.loanId ||
+              ""
+            )
+              .toLowerCase();
+
+
+          // =============================================
+          // APPLICATION ID
+          // =============================================
+
+          const applicationId =
+            String(
+              item?.applicationId ||
+              ""
+            )
+              .toLowerCase();
+
+
+          // =============================================
+          // CUSTOMER NAME
+          // =============================================
+
+          const customerName =
+            String(
+              item?.customer?.fullName ||
+              item?.customerName ||
+              ""
+            )
+              .toLowerCase();
+
+
+          // =============================================
+          // MOBILE
+          // =============================================
+
+          const customerMobile =
+            String(
+              item?.customer?.mobile ||
+              item?.mobile ||
+              ""
+            )
+              .toLowerCase();
+
+
+          // =============================================
+          // PRODUCT
+          // =============================================
+
+          const productName =
+            String(
+              item?.product?.displayName ||
+              item?.product?.name ||
+              item?.productName ||
+              ""
+            )
+              .toLowerCase();
+
+
+          // =============================================
+          // SEARCH MATCH
+          // =============================================
+
+          return (
+
+            loanId.includes(
+              query
+            ) ||
+
+            applicationId.includes(
+              query
+            ) ||
+
+            customerName.includes(
+              query
+            ) ||
+
+            customerMobile.includes(
+              query
+            ) ||
+
+            productName.includes(
+              query
+            )
+
+          );
+
         }
+      );
 
-
-        // =============================================
-        // REJECTED
-        // =============================================
-
-        else if (
-          activeFilter ===
-          "REJECTED"
-        ) {
-
-          matchesFilter =
-            normalizedStatus ===
-            "REJECTED";
-
-        }
-
-
-        // =============================================
-        // STATUS NOT MATCHED
-        // =============================================
-
-        if (
-          !matchesFilter
-        ) {
-
-          return false;
-
-        }
-
-
-        // =============================================
-        // SEARCH
-        // =============================================
-
-        if (
-          !query
-        ) {
-
-          return true;
-
-        }
-
-
-        // =============================================
-        // LOAN ID
-        // =============================================
-
-        const loanId =
-          String(
-            item?.loanId ||
-            ""
-          )
-            .toLowerCase();
-
-
-        // =============================================
-        // APPLICATION ID
-        // =============================================
-
-        const applicationId =
-          String(
-            item?.applicationId ||
-            ""
-          )
-            .toLowerCase();
-
-
-        // =============================================
-        // CUSTOMER NAME
-        // =============================================
-
-        const customerName =
-          String(
-            item?.customer?.fullName ||
-            item?.customerName ||
-            ""
-          )
-            .toLowerCase();
-
-
-        // =============================================
-        // MOBILE
-        // =============================================
-
-        const customerMobile =
-          String(
-            item?.customer?.mobile ||
-            item?.mobile ||
-            ""
-          )
-            .toLowerCase();
-
-
-        // =============================================
-        // PRODUCT
-        // =============================================
-
-        const productName =
-          String(
-            item?.product?.displayName ||
-            item?.product?.name ||
-            item?.productName ||
-            ""
-          )
-            .toLowerCase();
-
-
-        // =============================================
-        // SEARCH MATCH
-        // =============================================
-
-        return (
-
-          loanId.includes(
-            query
-          ) ||
-
-          applicationId.includes(
-            query
-          ) ||
-
-          customerName.includes(
-            query
-          ) ||
-
-          customerMobile.includes(
-            query
-          ) ||
-
-          productName.includes(
-            query
-          )
-
-        );
-
-      }
-    );
-
-  }, [
-    applications,
-    activeFilter,
-    searchQuery,
-  ]);
+    }, [
+      applications,
+      activeFilter,
+      searchQuery,
+    ]);
 
 
   // =====================================================
@@ -413,7 +413,7 @@ const filteredApplications =
           await refetch();
 
         } catch (
-          error
+        error
         ) {
 
           console.log(
@@ -487,38 +487,38 @@ const filteredApplications =
 
       return (
 
-      <BackButtonLinerGradint
-  title="Loan Verifier"
-  onPress={() => navigation.goBack()}
-  containerStyle={{
-    paddingTop: insets.top,
-    paddingHorizontal: theme.spacing.xxl,
-  }}
-  rightComponent={
-    <TouchableOpacity
-      activeOpacity={0.7}
-      onPress={() =>
-        navigation.navigate(
-          "visitor-get-notification-screen"
-        )
-      }
-      style={{
-        width: 38,
-        height: 38,
-        borderRadius: 12,
-        backgroundColor: "#FFF0D8",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Bell
-        size={22}
-        color={theme.colors.primary500}
-        strokeWidth={2.2}
-      />
-    </TouchableOpacity>
-  }
-/>
+        <BackButtonLinerGradint
+          title="Loan Verifier"
+          onPress={() => navigation.goBack()}
+          containerStyle={{
+            paddingTop: insets.top,
+            paddingHorizontal: theme.spacing.xxl,
+          }}
+          rightComponent={
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() =>
+                navigation.navigate(
+                  "visitor-get-notification-screen"
+                )
+              }
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 12,
+                backgroundColor: "#FFF0D8",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Bell
+                size={22}
+                color={theme.colors.primary500}
+                strokeWidth={2.2}
+              />
+            </TouchableOpacity>
+          }
+        />
 
       );
     };
@@ -663,7 +663,7 @@ const filteredApplications =
     <SafeAreaView
 
       edges={[
-       
+
         "left",
         "right",
       ]}
@@ -677,10 +677,10 @@ const filteredApplications =
 
     >
       <StatusBar
-  translucent={true}
-  backgroundColor="transparent"
-  barStyle="dark-content"
-/>
+        translucent={true}
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
 
 
       <KeyboardAvoidingView
@@ -812,7 +812,7 @@ const filteredApplications =
           ================================================= */}
 
           {isError &&
-          !applicationsResponse ? (
+            !applicationsResponse ? (
 
             renderError()
 

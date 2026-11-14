@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Provider } from "react-redux";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
   BottomSheetModalProvider,
@@ -14,9 +14,10 @@ import toastConfig from "./src/components/common/Toast/toastConfig.js";
 import { debugStorage } from "./src/utils/storageDebugger.js";
 const App = () => {
 
- useEffect(()=>{
-  debugStorage()
- },[])
+
+//  useEffect(()=>{
+//   debugStorage()
+//  },[])
   return (
     <Provider store={store}>
 
