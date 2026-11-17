@@ -1,14 +1,19 @@
+
 import React, {
   useState,
+  useEffect,
+  useRef,
 } from "react";
 
 import {
   View,
+  Text,
   ScrollView,
   KeyboardAvoidingView,
   Platform,
   StatusBar,
   RefreshControl,
+  Animated,
 } from "react-native";
 
 import {
@@ -29,7 +34,8 @@ import VisitorProfileBanner from "./components/VisitorProfileBanner";
 
 import VisitorSettingsSection from "./components/VisitorSettingsSection";
 
-import LogoutButton from "../../LogOut/LogoutButton.jsx";
+import VisitorLogoutButton from "./components/VisitorLogoutButton.jsx";
+import VisitorProfileSyncProgress from "../VisitorCommonComponent/VisitorProfileSyncProgress/VisitorProfileSyncProgress.jsx";
 
 // ===============================================
 // VISITOR PROFILE SYNC
@@ -39,44 +45,75 @@ import {
   syncVisitorProfile,
 } from "../../../utils/syncVisitorProfile.js";
 
+import {
+  useBottomTabHeight,
+} from "../../../navigation/BottomTabHeightContext.jsx";
+
 const VisitorProfileScreen = () => {
+  const { height: bottomTabHeight } =
+    useBottomTabHeight();
 
   // =====================================================
   // VISITOR USER
   // =====================================================
 
   const user = useSelector(
-    (state) =>
-      state.auth?.user
+    (state) => state.auth?.user
   );
-
 
   // =====================================================
   // PROFILE LOADING
   // =====================================================
 
-  const profileLoading =
-    !user;
-
+  const profileLoading = !user;
 
   // =====================================================
   // REFRESH STATE
   // =====================================================
 
-  const [
-    refreshing,
-    setRefreshing,
-  ] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
+  // =====================================================
+  // ANIMATED PROGRESS BAR
+  // =====================================================
+
+  const [progressWidth, setProgressWidth] = useState(0);
+
+  const translateX = useRef(
+    new Animated.Value(0)
+  ).current;
+
+  useEffect(() => {
+    if (!refreshing || progressWidth <= 0) {
+      return;
+    }
+
+    const barWidth = progressWidth * 0.4;
+
+    translateX.setValue(-barWidth);
+
+    const animation = Animated.loop(
+      Animated.timing(translateX, {
+        toValue: progressWidth,
+        duration: 1100,
+        useNativeDriver: true,
+      })
+    );
+
+    animation.start();
+
+    return () => {
+      animation.stop();
+      translateX.stopAnimation();
+    };
+  }, [refreshing, progressWidth, translateX]);
 
   // =====================================================
   // PULL TO REFRESH
   // =====================================================
 
   const onRefresh = async () => {
-
     try {
-
       setRefreshing(true);
 
       // =========================================
@@ -87,59 +124,40 @@ const VisitorProfileScreen = () => {
       await syncVisitorProfile();
 
     } catch (error) {
-
       console.log(
         "Visitor Profile Refresh Error:",
         error
       );
-
     } finally {
-
       setRefreshing(false);
-
     }
-
   };
-
 
   // =====================================================
   // SCREEN
   // =====================================================
 
   return (
-
     <SafeAreaView
       style={{
         flex: 1,
-        backgroundColor:
-          theme.colors.white,
+        backgroundColor: "#F6F8F7",
       }}
     >
 
-      {/* =================================================
-          STATUS BAR
-      ================================================= */}
+      {/* STATUS BAR */}
 
       <StatusBar
-        backgroundColor={
-          theme.colors.white
-        }
-
-        barStyle={
-          theme.statusBar.dark
-        }
+        backgroundColor="#F6F8F7"
+        barStyle={theme.statusBar.dark}
       />
 
-
-      {/* =================================================
-          KEYBOARD AVOIDING VIEW
-      ================================================= */}
+      {/* KEYBOARD AVOIDING VIEW */}
 
       <KeyboardAvoidingView
         style={{
           flex: 1,
         }}
-
         behavior={
           Platform.OS === "ios"
             ? "padding"
@@ -147,9 +165,7 @@ const VisitorProfileScreen = () => {
         }
       >
 
-        {/* =================================================
-            MAIN CONTAINER
-        ================================================= */}
+        {/* MAIN CONTAINER */}
 
         <View
           style={{
@@ -157,100 +173,66 @@ const VisitorProfileScreen = () => {
           }}
         >
 
-          {/* =================================================
-              HEADER + CONTENT
-          ================================================= */}
+          {/* HEADER + CONTENT */}
 
           <View
             style={{
               flex: 1,
-
-              paddingHorizontal:
-                theme.spacing.xxl,
+              paddingHorizontal: theme.spacing.xxl,
             }}
           >
 
-            {/* =================================================
-                HEADER
-            ================================================= */}
+            {/* HEADER */}
 
             <BackButton
               title="Settings"
             />
 
-
-            {/* =================================================
-                SCROLLABLE CONTENT
-            ================================================= */}
+            {/* SCROLLABLE CONTENT */}
 
             <ScrollView
-
               refreshControl={
-
                 <RefreshControl
-
-                  refreshing={
-                    refreshing
-                  }
-
-                  onRefresh={
-                    onRefresh
-                  }
-
+                  refreshing={refreshing}
+                  onRefresh={onRefresh}
                   colors={[
                     theme.colors.primary500,
                   ]}
-
-                  tintColor={
-                    theme.colors.primary500
-                  }
-
+                  tintColor={theme.colors.primary500}
                 />
-
               }
-
-              showsVerticalScrollIndicator={
-                false
-              }
-
+              showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
-
               contentContainerStyle={{
                 paddingBottom:
-                  theme.spacing.massive,
+                  bottomTabHeight +
+                  theme.spacing.screen +
+                  20,
               }}
-
             >
 
-              {/* =================================================
-                  PROFILE BANNER
-              ================================================= */}
 
-              <VisitorProfileBanner
 
-                user={
-                  user
-                }
 
-                loading={
-                  profileLoading
-                }
 
+              {/* PROFILE BANNER */}
+              <VisitorProfileSyncProgress
+                visible={refreshing}
               />
 
 
-              {/* =================================================
-                  SETTINGS
-              ================================================= */}
+              <VisitorProfileBanner
+                user={user}
+                loading={profileLoading}
+              />
+
+              {/* SETTINGS */}
 
               <VisitorSettingsSection />
 
+              {/* LOGOUT */}
 
-              {/* =================================================
-                  LOGOUT
-              ================================================= */}
-
-              <LogoutButton />
+              <VisitorLogoutButton />
 
             </ScrollView>
 
@@ -261,10 +243,7 @@ const VisitorProfileScreen = () => {
       </KeyboardAvoidingView>
 
     </SafeAreaView>
-
   );
-
 };
-
 
 export default VisitorProfileScreen;

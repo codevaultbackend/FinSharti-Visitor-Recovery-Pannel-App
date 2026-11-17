@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import {
@@ -14,158 +15,85 @@ import {
   theme,
 } from "../../../../theme/index.js";
 
-
 const VisitorSettingItem = ({
   title,
-
   icon: Icon,
-
   onPress,
-
   isLast = false,
 }) => {
-
   return (
-
     <TouchableOpacity
-      activeOpacity={0.8}
-
-      onPress={
-        onPress
-      }
-
+      activeOpacity={0.75}
+      onPress={onPress}
       style={{
-        flexDirection:
-          "row",
-
-        alignItems:
-          "center",
-
-        paddingHorizontal:
-          theme.spacing.lg,
-
-        paddingVertical:
-          theme.spacing.lg,
-
-        position:
-          "relative",
+        minHeight: 73,
+        flexDirection: "row",
+        alignItems: "center",
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+        position: "relative",
       }}
     >
-
-      {/* =================================================
-          ICON
-      ================================================= */}
+      {/* ICON */}
 
       <View
         style={{
-          width: 40,
-
-          height: 40,
-
-          borderRadius:
-            theme.radius.md,
-
-          backgroundColor:
-            theme.colors.navy900,
-
-          justifyContent:
-            "center",
-
-          alignItems:
-            "center",
+          width: 44,
+          height: 44,
+          borderRadius: 11,
+          backgroundColor: "#EF681F",
+          alignItems: "center",
+          justifyContent: "center",
         }}
       >
-
         <Icon
-          size={
-            theme.iconSize.md
-          }
-
-          color={
-            theme.colors.white
-          }
+          size={22}
+          color="#FFFFFF"
+          strokeWidth={1.8}
         />
-
       </View>
 
-
-      {/* =================================================
-          TITLE
-      ================================================= */}
+      {/* TITLE */}
 
       <Text
         numberOfLines={1}
-
+        ellipsizeMode="tail"
         style={{
           flex: 1,
-
-          marginLeft:
-            theme.spacing.lg,
-
-          color:
-            theme.colors.gray700,
-
-          fontSize:
-            theme.typography.b1,
-
-          fontFamily:
-            theme.fonts.regular,
+          marginLeft: 16,
+          color: "#617493",
+          fontSize: 15,
+          fontFamily: theme.fonts.medium,
         }}
       >
         {title}
       </Text>
 
-
-      {/* =================================================
-          ARROW
-      ================================================= */}
+      {/* ARROW */}
 
       <ChevronRight
-        size={
-          theme.iconSize.md
-        }
-
-        color={
-          theme.colors.textLight
-        }
+        size={21}
+        color="#657995"
+        strokeWidth={2}
       />
 
-
-      {/* =================================================
-          DIVIDER
-      ================================================= */}
+      {/* DIVIDER */}
 
       {!isLast && (
-
         <View
           style={{
-            position:
-              "absolute",
-
+            position: "absolute",
             left: 0,
-
             right: 0,
-
             bottom: 0,
-
-            borderBottomWidth:
-              1,
-
-            borderBottomColor:
-              theme.colors.border,
-
-            borderStyle:
-              "dashed",
+            borderBottomWidth: 1,
+            borderBottomColor: "#E5E5E5",
+            borderStyle: "dashed",
           }}
         />
-
       )}
-
     </TouchableOpacity>
-
   );
-
 };
-
 
 export default VisitorSettingItem;

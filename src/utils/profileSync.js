@@ -28,6 +28,8 @@ export const syncProfile = async () => {
 
     );
 
+
+      console.log('profile screen' ," profile updated in redux store" , profile);
     return profile;
 
   } catch (error) {

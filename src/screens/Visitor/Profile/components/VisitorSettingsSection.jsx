@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import {
@@ -6,12 +7,10 @@ import {
 } from "react-native";
 
 import {
-  User,
+  ContactRound,
   Bell,
   CircleHelp,
   FileText,
-  Shield,
-  KeyRound,
 } from "lucide-react-native";
 
 import {
@@ -20,65 +19,44 @@ import {
 
 import VisitorSettingItem from "./VisitorSettingItem";
 
-import {
-  theme,
-} from "../../../theme";
-
-
 const VisitorSettingsSection = () => {
+  const navigation = useNavigation();
 
-  const navigation =
-    useNavigation();
+  const headingStyle = {
+    marginBottom: 10,
+    marginTop: 16,
+    fontSize: 14,
+    color: "#171717",
+    fontWeight: "500",
+  };
 
+  const sectionStyle = {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#FFD0C0",
+    overflow: "hidden",
+  };
 
   return (
+    <View>
 
-    <>
+      {/* ACCOUNT */}
 
-      {/* =================================================
-          ACCOUNT
-      ================================================= */}
-
-      <Text
-        style={{
-          marginBottom: 12,
-
-          marginTop: 10,
-
-          fontSize: 14,
-
-          color: "#5F7395",
-
-          fontWeight: "600",
-        }}
-      >
-        ACCOUNT
+      <Text style={headingStyle}>
+        Account
       </Text>
 
-
-      <View
-        style={{
-          backgroundColor:
-            "#F6F6F7",
-
-          borderRadius:
-            20,
-
-          overflow:
-            "hidden",
-        }}
-      >
-
+      <View style={sectionStyle}>
         <VisitorSettingItem
           title="Personal Info"
-          icon={User}
+          icon={ContactRound}
           onPress={() =>
             navigation.navigate(
               "visitor-personal-info-screen"
             )
           }
         />
-
 
         <VisitorSettingItem
           title="Notification"
@@ -88,89 +66,50 @@ const VisitorSettingsSection = () => {
               "visitor-get-notification-screen"
             )
           }
-
           isLast
         />
-
       </View>
 
+      {/* TERMS & LEGAL */}
 
-      {/* =================================================
-          SECURITY
-      ================================================= */}
-
-      
-
-
- 
-
-
-      {/* =================================================
-          HELP & LEGAL
-      ================================================= */}
-
-      <Text
-        style={{
-          marginBottom: 12,
-
-          marginTop: 28,
-
-          fontSize: 14,
-
-          color: "#5F7395",
-
-          fontWeight: "600",
-        }}
-      >
-        HELP & LEGAL
+      <Text style={headingStyle}>
+        Terms & Legal
       </Text>
 
-
-      <View
-        style={{
-          backgroundColor:
-            "#F6F6F7",
-
-          borderRadius:
-            20,
-
-          overflow:
-            "hidden",
-        }}
-      >
-
+      <View style={sectionStyle}>
         <VisitorSettingItem
-          title="Help Center"
-          icon={CircleHelp}
-
-          onPress={() =>
-            navigation.navigate(
-              "visitor-help-center-screen"
-            )
-          }
-        />
-
-
-        <VisitorSettingItem
-          title="Terms of Services & Policy"
+          title="Terms of Services"
           icon={FileText}
-
           onPress={() =>
             navigation.navigate(
               "visitor-terms-policy-screen"
             )
           }
-
           isLast
         />
-
       </View>
 
-    </>
+      {/* SUPPORT ENGINE */}
 
+      <Text style={headingStyle}>
+        Support Engine
+      </Text>
+
+      <View style={sectionStyle}>
+        <VisitorSettingItem
+          title="Help & support"
+          icon={CircleHelp}
+          onPress={() =>
+            navigation.navigate(
+             "visitor-help-support-screen"
+            )
+          }
+          isLast
+        />
+      </View>
+
+    </View>
   );
-
 };
-
 
 export default VisitorSettingsSection;

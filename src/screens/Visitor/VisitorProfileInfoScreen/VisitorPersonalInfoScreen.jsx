@@ -1,15 +1,17 @@
 import React, {
   useCallback,
+  useEffect,
   useState,
 } from "react";
 
 import {
   View,
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
+  ScrollView,
   StatusBar,
+  Alert,
   RefreshControl,
+  ActivityIndicator,
+  Text,
 } from "react-native";
 
 import {
@@ -24,16 +26,6 @@ import {
   useSelector,
 } from "react-redux";
 
-import BackButton from "../../../components/common/BackButton/BackButton";
-
-import VisitorProfileInfoProfileImageCard from "./components/VisitorProfileInfoProfileImageCard";
-import VisitorProfileInfoBasicInformationCard from "./components/VisitorProfileInfoBasicInformationCard";
-import VisitorProfileInfoContactDetailsCard from "./components/VisitorProfileInfoContactDetailsCard";
-import VisitorProfileInfoAddressCard from "./components/VisitorProfileInfoAddressCard";
-
-import VisitorProfileInfoProfileSkeleton from "./components/VisitorProfileInfoProfileSkeleton";
-import VisitorProfileInfoProfileError from "./components/VisitorProfileInfoProfileError";
-
 import {
   syncVisitorProfile,
 } from "../../../utils/syncVisitorProfile";
@@ -41,6 +33,15 @@ import {
 import {
   theme,
 } from "../../../theme";
+
+import VisitorProfileHeader from "./components/VisitorProfileHeader";
+import VisitorBasicInformationCard from "./components/VisitorBasicInformationCard";
+import VisitorContactDetailsCard from "./components/VisitorContactDetailsCard";
+import VisitorCurrentAddressCard from "./components/VisitorCurrentAddressCard";
+import VisitorSaveChangesButton from "./components/VisitorSaveChangesButton";
+
+// NEW: Common sync progress component
+import VisitorProfileSyncProgress from "../VisitorCommonComponent/VisitorProfileSyncProgress/VisitorProfileSyncProgress";
 
 const VisitorPersonalInfoScreen = () => {
 
@@ -55,24 +56,52 @@ const VisitorPersonalInfoScreen = () => {
   );
 
   // =====================================================
-  // REFRESHING
+  // STATES
   // =====================================================
 
-  const [
-    refreshing,
-    setRefreshing,
-  ] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const [profileLoading, setProfileLoading] = useState(
+    !user
+  );
 
   // =====================================================
-  // LOADING
+  // INITIAL PROFILE SYNC
   // =====================================================
 
-  const profileLoading = !user;
+  useEffect(() => {
 
+    const fetchProfile = async () => {
 
-   console.log(user ,"user====")
+      try {
+
+        if (!user) {
+          setProfileLoading(true);
+        }
+
+        await syncVisitorProfile();
+
+      } catch (error) {
+
+        console.log(
+          "Profile Initial Sync Error:",
+          error
+        );
+
+      } finally {
+
+        setProfileLoading(false);
+
+      }
+
+    };
+
+    fetchProfile();
+
+  }, []);
+
   // =====================================================
-  // REFRESH
+  // REFRESH PROFILE
   // =====================================================
 
   const handleRefresh = useCallback(
@@ -87,10 +116,6 @@ const VisitorPersonalInfoScreen = () => {
         );
 
         await syncVisitorProfile();
-
-        console.log(
-          "✅ Visitor Profile Refresh Completed"
-        );
 
       } catch (error) {
 
@@ -110,147 +135,44 @@ const VisitorPersonalInfoScreen = () => {
   );
 
   // =====================================================
-  // RETRY
+  // SAVE CHANGES
   // =====================================================
 
-  const handleRetry = useCallback(
-    async () => {
+  const handleSave = useCallback(() => {
 
-      await handleRefresh();
-
-    },
-    [handleRefresh]
-  );
-
-  // =====================================================
-  // ADDRESS PRESS
-  // =====================================================
-
-  const handleAddressPress = useCallback(
-    () => {
-
-      console.log(
-        "Residential Address pressed"
-      );
-
-      // Later:
-      // navigation.navigate(
-      //   "VisitorEditPersonalInfo",
-      //   {
-      //     section: "address",
-      //   }
-      // );
-
-    },
-    []
-  );
-
-  // =====================================================
-  // LIST DATA
-  // =====================================================
-
-  const DATA = [
-    {
-      id: "profile",
-    },
-    {
-      id: "basic",
-    },
-    {
-      id: "contact",
-    },
-    {
-      id: "address",
-    },
-  ];
-
-  // =====================================================
-  // RENDER ITEM
-  // =====================================================
-
-  const renderItem = ({
-    item,
-  }) => {
-
-    switch (item.id) {
-
-      // ===============================================
-      // PROFILE
-      // ===============================================
-
-      case "profile":
-
-        return (
-          <VisitorProfileInfoProfileImageCard
-            profile={user}
-          />
-        );
-
-      // ===============================================
-      // BASIC INFORMATION
-      // ===============================================
-
-      case "basic":
-
-        return (
-          <VisitorProfileInfoBasicInformationCard
-            profile={
-              user?.basicInformation
-            }
-          />
-        );
-
-      // ===============================================
-      // CONTACT DETAILS
-      // ===============================================
-
-      case "contact":
-
-        return (
-          <VisitorProfileInfoContactDetailsCard
-            profile={
-              user?.contactDetails
-            }
-          />
-        );
-
-      // ===============================================
-      // RESIDENTIAL ADDRESS
-      // ===============================================
-
-      case "address":
-
-        return (
-          <VisitorProfileInfoAddressCard
-            profile={
-              user?.residentialAddress
-            }
-            onPress={
-              handleAddressPress
-            }
-          />
-        );
-
-      default:
-        return null;
-    }
-  };
-
-  // =====================================================
-  // FOOTER
-  // =====================================================
-
-  const renderFooter = () => {
-
-    return (
-      <View
-        style={{
-          height: 30,
-        }}
-      />
+    Alert.alert(
+      "Profile",
+      "Profile update API is not available yet."
     );
 
-  };
+  }, []);
+
+  // =====================================================
+  // CAMERA PRESS
+  // =====================================================
+
+  const handleCameraPress = useCallback(() => {
+
+    console.log(
+      "Profile image camera pressed"
+    );
+
+  }, []);
+
+  // =====================================================
+  // PROFILE DATA
+  // =====================================================
+
+  const profile = user || {};
+
+  const basicInformation =
+    profile?.basicInformation || {};
+
+  const contactDetails =
+    profile?.contactDetails || {};
+
+  const residentialAddress =
+    profile?.residentialAddress || {};
 
   // =====================================================
   // MAIN SCREEN
@@ -259,186 +181,131 @@ const VisitorPersonalInfoScreen = () => {
   return (
 
     <SafeAreaView
+   
       style={{
         flex: 1,
-        backgroundColor:
-          theme.colors.white,
+        backgroundColor: "#F5F7F7",
       }}
     >
 
-      {/* ================================================= */}
-      {/* STATUS BAR */}
-      {/* ================================================= */}
-
       <StatusBar
-        translucent={false}
-        backgroundColor={
-          theme.colors.white
-        }
+        backgroundColor="#F5F7F7"
         barStyle="dark-content"
       />
 
       {/* ================================================= */}
-      {/* KEYBOARD AVOIDING */}
+      {/* LOADING */}
       {/* ================================================= */}
 
-      <KeyboardAvoidingView
-        style={{
-          flex: 1,
-        }}
-        behavior={
-          Platform.OS === "ios"
-            ? "padding"
-            : undefined
-        }
-      >
-
-        {/* ================================================= */}
-        {/* HEADER */}
-        {/* ================================================= */}
+      {profileLoading && !user ? (
 
         <View
           style={{
-            paddingHorizontal:
-              theme.spacing.xxl,
-
-            backgroundColor:
-              theme.colors.white,
+            flex: 1,
+            justifyContent: "center",
+            alignItems: "center",
           }}
         >
 
-          <BackButton
-            title="Personal Info"
-
-            onPress={() =>
-              navigation.goBack()
-            }
-
-            titleStyle={{
-              fontSize: 21,
-
-              lineHeight: 21,
-
-              fontFamily:
-                theme.fonts.semiBold,
-
-              color:
-                theme.colors.black,
-            }}
+          <ActivityIndicator
+            size="large"
+            color={theme.colors.primary500}
           />
+
+          <Text
+            style={{
+              marginTop: 12,
+              fontSize: 14,
+              color: "#64748B",
+            }}
+          >
+            Loading profile...
+          </Text>
 
         </View>
 
-        {/* ================================================= */}
-        {/* BODY */}
-        {/* ================================================= */}
+      ) : (
 
-        {profileLoading ? (
+        <>
 
-          // ===============================================
-          // SKELETON
-          // ===============================================
+          {/* ================================================= */}
+          {/* PROFILE CONTENT */}
+          {/* ================================================= */}
 
-          <FlatList
-            data={[
-              {
-                id: "skeleton",
-              },
-            ]}
-
-            keyExtractor={(item) =>
-              item.id
-            }
-
-            renderItem={() => (
-              <VisitorProfileInfoProfileSkeleton />
-            )}
-
-            showsVerticalScrollIndicator={
-              false
-            }
-
-            contentContainerStyle={{
-              paddingHorizontal:
-                theme.spacing.xxl,
-
-              paddingTop: 20,
-
-              paddingBottom: 30,
-            }}
-          />
-
-        ) : (
-
-          // ===============================================
-          // PROFILE DATA
-          // ===============================================
-
-          <FlatList
-            data={DATA}
-
-            keyExtractor={(item) =>
-              item.id
-            }
-
-            renderItem={
-              renderItem
-            }
-
-            ListFooterComponent={
-              renderFooter
-            }
-
-            showsVerticalScrollIndicator={
-              false
-            }
-
+          <ScrollView
+            showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
-
             refreshControl={
               <RefreshControl
-                refreshing={
-                  refreshing
-                }
-
-                onRefresh={
-                  handleRefresh
-                }
-
+                refreshing={refreshing}
+                onRefresh={handleRefresh}
                 colors={[
                   theme.colors.primary500,
                 ]}
-
                 tintColor={
                   theme.colors.primary500
                 }
               />
             }
-
             contentContainerStyle={{
-              paddingHorizontal:
-                theme.spacing.xxl,
-
-              paddingBottom: 30,
+              paddingBottom: 20,
             }}
-          />
+          >
+<View style={{paddingHorizontal:theme.spacing.lg}}> 
 
-        )}
+    {/* PROFILE SYNC PROGRESS */}
 
-        {/* ================================================= */}
-        {/* ERROR */}
-        {/* ================================================= */}
+            <VisitorProfileSyncProgress
+              visible={refreshing}
+              title="Syncing Profile"
+              description="Updating your latest profile information..."
+            />
+</View>
+        
 
-        {!user && refreshing === false && (
-          <VisitorProfileInfoProfileError
-            onRetry={handleRetry}
-          />
-        )}
+            {/* PROFILE HEADER */}
 
-      </KeyboardAvoidingView>
+            <VisitorProfileHeader
+              profile={profile}
+              onBack={() => navigation.goBack()}
+              onCameraPress={handleCameraPress}
+            />
+
+            {/* PROFILE CARDS */}
+
+            <View
+              style={{
+                paddingHorizontal: 16,
+                marginTop: 16,
+              }}
+            >
+
+              <VisitorBasicInformationCard
+                profile={basicInformation}
+              />
+
+              <VisitorContactDetailsCard
+                profile={contactDetails}
+              />
+
+              <VisitorCurrentAddressCard
+                profile={residentialAddress}
+              />
+
+            </View>
+
+          </ScrollView>
+
+          {/* SAVE BUTTON */}
+
+        </>
+
+      )}
 
     </SafeAreaView>
+
   );
+
 };
 
 export default VisitorPersonalInfoScreen;

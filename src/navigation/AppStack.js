@@ -54,12 +54,16 @@ import LoanDisbursedDetails from '../screens/GetLoan/LoanApplicationTracking/Dis
 import EMIDetailsScreen from '../screens/GetLoan/LoanApplicationTracking/EMIDetailsScreen.jsx'
 import GetBankAccountScreen from '../screens/BankAccount/BankAccountScreen.jsx'
 import HelpSupportScreen from '../screens/HelpAndSuport/HelpAndSupport.jsx'
+import VisitorHelpAndSupportScreen from '../screens/Visitor/HelpAndSupport/VisitorHelpAndSupportScreen.jsx'
 import HelpSupportFaqQuestion from '../screens/HelpCenter/HelpSupportFaqQuestion.jsx'
 import RaiseSupportTicketScreen from '../screens/RaiseSupportTicket/RaiseSupportTicketScreen.jsx'
 import LoanEligibilityScreen from '../screens/LoanEligibility/LoanEligibilityScreen.jsx'
 import CustomerLoanDetailsScreen from '../screens/Visitor/VisitorInvestigation/CustomerLoanDetailsScreen.jsx'
 import VisitorTrackApplicationScreen from
   "../screens/Visitor/VisitorInvestigation/VisitorTrackApplicationScreen.jsx";
+
+import VisitorTechnicalSupportScreen from
+  "../screens/Visitor/VisitorTechnicalSupport/VisitorTechnicalSupportScreen.jsx";
 const Stack = createNativeStackNavigator();
 
 const AppStack = () => {
@@ -339,6 +343,21 @@ const AppStack = () => {
       <Stack.Screen
         name="visitor-track-application-screen"
         component={VisitorTrackApplicationScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="visitor-help-support-screen"
+        component={VisitorHelpAndSupportScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="visitor-technical-support-contact-screen"
+        component={VisitorTechnicalSupportScreen}
         options={{
           headerShown: false,
         }}

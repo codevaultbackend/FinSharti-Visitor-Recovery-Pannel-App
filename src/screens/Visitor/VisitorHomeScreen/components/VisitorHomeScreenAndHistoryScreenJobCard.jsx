@@ -42,7 +42,7 @@ const CARD_COLORS = {
 };
 
 // ==========================================
-// ONLY THREE BACKEND STATUSES
+// STATUS CONFIG
 // ==========================================
 
 const STATUS_CONFIG = {
@@ -79,7 +79,7 @@ const EMPTY_STATUS = {
 // REUSABLE DETAIL ITEM
 // ==========================================
 
-const   DetailItem = memo(({
+const DetailItem = memo(({
   icon: Icon,
   label,
   value,
@@ -153,30 +153,31 @@ const   DetailItem = memo(({
 });
 
 // ==========================================
-// VISITOR JOB CARD
+// COMMON JOB CARD
 // ==========================================
 
-const VisitorHomeScreenJobCard = ({
+const VisitorHomeScreenAndHistoryScreenJobCard = ({
   item,
+  cardData = {},
   onPress,
   onViewMore,
-  dateLabel,
+  marginHorizontal = 0,
 }) => {
 
-   console.log(item ,"item")
   // ========================================
-  // ONLY BACKEND OBJECTS
-  // ========================================
-
-  const customer = item?.customer;
-  const product = item?.product;
-
-  // ========================================
-  // CUSTOMER NAME
+  // DATA FROM PARENT COMPONENT
   // ========================================
 
-  const customerName =
-    customer?.name || "-";
+  const {
+    customerName = "-",
+    applicationId = "-",
+    verificationStatus = "",
+    city = "-",
+    productName = "-",
+    displayDate = "",
+    displayDateLabel = "APPLIED DATE",
+    contact = "-",
+  } = cardData;
 
   // ========================================
   // INITIALS
@@ -205,7 +206,7 @@ const VisitorHomeScreenJobCard = ({
   // ========================================
 
   const rawStatus = String(
-    item?.verificationStatus || ""
+    verificationStatus || ""
   )
     .trim()
     .toUpperCase()
@@ -213,9 +214,6 @@ const VisitorHomeScreenJobCard = ({
 
   const status =
     STATUS_CONFIG[rawStatus] || EMPTY_STATUS;
-
-  const isSubmitted =
-    rawStatus === "SUBMITTED";
 
   // ========================================
   // DATE
@@ -237,40 +235,6 @@ const VisitorHomeScreenJobCard = ({
     });
   };
 
-  // Only actual API fields
-  const displayDate = '-';
-
-  const displayDateLabel =
-   "APPLIED DATE"
-
-  // ========================================
-  // CITY
-  // ========================================
-
-  // City is not present in the shared API response.
-  const city = "-";
-
-  // ========================================
-  // PRODUCT
-  // ========================================
-
-  const productName =
-    product?.name || "-";
-
-  // ========================================
-  // CONTACT
-  // ========================================
-
-  const contact =
-    customer?.mobile || "-";
-
-  // ========================================
-  // APPLICATION ID
-  // ========================================
-
-  const applicationId =
-    item?.applicationId || "-";
-
   // ========================================
   // VIEW MORE
   // ========================================
@@ -291,7 +255,7 @@ const VisitorHomeScreenJobCard = ({
   return (
     <View
       style={{
-        marginHorizontal: 16,
+        marginHorizontal: marginHorizontal,
         marginBottom: 16,
         padding: 16,
         backgroundColor: CARD_COLORS.background,
@@ -451,18 +415,19 @@ const VisitorHomeScreenJobCard = ({
           marginBottom: 14,
         }}
       >
-{/* CITY */}
-<DetailItem
-  icon={MapPin}
-  label="CITY"
-  value={city}
-/>
 
-  <DetailItem
-  icon={House}
-  label="PRODUCT"
-  value={productName}
-/>
+        <DetailItem
+          icon={MapPin}
+          label="CITY"
+          value={city}
+        />
+
+        <DetailItem
+          icon={House}
+          label="PRODUCT"
+          value={productName}
+        />
+
       </View>
 
       {/* DETAILS ROW 2 */}
@@ -472,19 +437,19 @@ const VisitorHomeScreenJobCard = ({
           flexDirection: "row",
         }}
       >
-    {/* APPLIED DATE */}
-<DetailItem
-  icon={CalendarClock}
-  label={displayDateLabel}
-  value={formatDate(displayDate)}
-/>
 
-     {/* CONTACT */}
-<DetailItem
-  icon={Phone}
-  label="CONTACT"
-  value={contact}
-/>
+        <DetailItem
+          icon={CalendarClock}
+          label={displayDateLabel}
+          value={formatDate(displayDate)}
+        />
+
+        <DetailItem
+          icon={Phone}
+          label="CONTACT"
+          value={contact}
+        />
+
       </View>
 
       {/* VIEW MORE */}
@@ -530,4 +495,4 @@ const VisitorHomeScreenJobCard = ({
   );
 };
 
-export default memo(VisitorHomeScreenJobCard);
+export default memo(VisitorHomeScreenAndHistoryScreenJobCard);

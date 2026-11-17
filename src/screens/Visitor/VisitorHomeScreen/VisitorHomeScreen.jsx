@@ -1,3 +1,4 @@
+
 import React, {
   useCallback,
   useMemo,
@@ -19,9 +20,7 @@ import {
   SafeAreaView,
 } from "react-native-safe-area-context";
 
-import {
-  theme,
-} from "../../../theme";
+import { theme } from "../../../theme";
 
 import {
   useGetVisitorDashboardQuery,
@@ -33,469 +32,354 @@ import VisitorHomeScreenStats from "./components/VisitorHomeScreenStats";
 
 import JobTabs from "./components/VisitorHomeScreenJobTabs";
 
-import VisitorHomeScreenJobCard from "./components/VisitorHomeScreenJobCard";
+import VisitorHomeScreenAndHistoryScreenJobCard from "./components/VisitorHomeScreenAndHistoryScreenJobCard";
 
 import VisitorHomeScreenSkeleton from "./components/VisitorHomeScreenSkeleton";
 
 import DashboardEmpty from "./components/VisitorHomeScreenEmpty";
 
 import DashboardRetry from "./components/VisitorHomeScreenRetry";
+
 import { useBottomTabHeight } from "../../../navigation/BottomTabHeightContext";
 
+// ==========================================
+// DASHBOARD SCREEN
+// ==========================================
 
 const VisitorDashboardScreen = () => {
+
   const { height: bottomTabHeight } =
     useBottomTabHeight();
-  const navigation =
-    useNavigation();
 
+  const navigation = useNavigation();
 
-  // =====================================================
+  // ========================================
   // ACTIVE TAB
-  // =====================================================
+  // ========================================
 
   const [
     activeTab,
     setActiveTab,
-  ] =  useState("today");
+  ] = useState("today");
 
-
-  // =====================================================
+  // ========================================
   // DASHBOARD API
-  // =====================================================
+  // ========================================
 
   const {
-    data:
-      dashboardResponse,
+    data: dashboardResponse,
+    isLoading: isLoadingDashboard,
+    isFetching: isFetchingDashboard,
+    isError: dashboardError,
+    refetch: refetchDashboard,
+  } = useGetVisitorDashboardQuery();
 
-    isLoading:
-      isLoadingDashboard,
-
-    isFetching:
-      isFetchingDashboard,
-
-    isError:
-      dashboardError,
-
-    refetch:
-      refetchDashboard,
-
-  } =
-    useGetVisitorDashboardQuery();
-
-
-  // =====================================================
-  // COMMON LOADING
-  //
-  // Initial API loading +
-  // Pull to refresh / refetch
-  // =====================================================
+  // ========================================
+  // LOADING
+  // ========================================
 
   const loading =
     isLoadingDashboard ||
     isFetchingDashboard;
 
-
-  // =====================================================
+  // ========================================
   // REFRESHING
-  // =====================================================
+  // ========================================
 
   const [
     refreshing,
     setRefreshing,
   ] = useState(false);
 
+  const handleRefresh = useCallback(
+    async () => {
 
-  const handleRefresh =
-    useCallback(
-      async () => {
+      setRefreshing(true);
 
-        setRefreshing(true);
+      try {
+        await refetchDashboard();
+      } finally {
+        setRefreshing(false);
+      }
 
-        try {
+    },
+    [refetchDashboard]
+  );
 
-          await refetchDashboard();
-
-        } finally {
-
-          setRefreshing(false);
-
-        }
-
-      },
-      [
-        refetchDashboard,
-      ]
-    );
-
-
-  // =====================================================
+  // ========================================
   // DASHBOARD RESPONSE
-  // =====================================================
+  // ========================================
 
   const dashboard =
     dashboardResponse?.data ||
     dashboardResponse ||
     {};
 
-
-  // =====================================================
+  // ========================================
   // VISITOR
-  // =====================================================
+  // ========================================
 
   const visitor =
-    dashboard?.visitor ||
-    {};
+    dashboard?.visitor || {};
 
-
-  // =====================================================
+  // ========================================
   // SUMMARY
-  // =====================================================
+  // ========================================
 
   const summary =
-    dashboard?.summary ||
-    {};
+    dashboard?.summary || {};
 
-
-  // =====================================================
+  // ========================================
   // NOTIFICATION COUNT
-  // =====================================================
+  // ========================================
 
   const unreadCount =
-    dashboard?.notifications
-      ?.unread || 0;
+    dashboard?.notifications?.unread || 0;
 
-
-  // =====================================================
-  // current-job JOBS
-  //
-  // IMPORTANT:
-  //
-  // Backend currently sends today's jobs.
-  //
-  // UI will show these as
-  // "Current Jobs".
-  //
-  // Later backend can send the
-  // current/in-progress job inside
-  // this same todayJobs array.
-  // =====================================================
+  // ========================================
+  // TODAY JOBS
+  // ========================================
 
   const todayJobs =
-    Array.isArray(
-      dashboard?.todayJobs
-    )
-      ?dashboard.todayJobs
+    Array.isArray(dashboard?.todayJobs)
+      ? dashboard.todayJobs
       : [];
 
-
-  // =====================================================
+  // ========================================
   // UPCOMING TASKS
-  // =====================================================
+  // ========================================
 
   const upcomingTasks =
-    Array.isArray(
-      dashboard?.upcomingTasks
-    )
+    Array.isArray(dashboard?.upcomingTasks)
       ? dashboard.upcomingTasks
       : [];
 
-
-  // =====================================================
+  // ========================================
   // LIST DATA
-  // =====================================================
+  // ========================================
 
-  const listData =
-    useMemo(() => {
+  const listData = useMemo(() => {
 
-      if (
-        activeTab === "today"
-      ) {
+    if (activeTab === "today") {
+      return todayJobs;
+    }
 
-        return todayJobs;
+    return upcomingTasks;
 
-      }
+  }, [
+    activeTab,
+    todayJobs,
+    upcomingTasks,
+  ]);
 
-      return upcomingTasks;
-
-    }, [
-      activeTab,
-      todayJobs,
-      upcomingTasks,
-    ]);
-
-
-  // =====================================================
+  // ========================================
   // ERROR
-  // =====================================================
+  // ========================================
 
-  const hasError =
-    !!dashboardError;
+  const hasError = !!dashboardError;
 
-
-  // =====================================================
+  // ========================================
   // FETCHING
-  // =====================================================
+  // ========================================
 
-  const fetching =
-    isFetchingDashboard;
+  const fetching = isFetchingDashboard;
 
+  // ========================================
+  // CARD DATA MAPPING
+  // ========================================
 
-  // =====================================================
+  const getJobCardData = (item) => {
+
+    return {
+      customerName:
+        item?.customer?.name || "-",
+
+      applicationId:
+        item?.applicationId || "-",
+
+      verificationStatus:
+        item?.verificationStatus || "",
+
+      city:
+        "-",
+
+      productName:
+        item?.product?.name || "-",
+
+      displayDate:
+        item?.assignedAt || "",
+
+      displayDateLabel:
+        "ASSIGNED DATE",
+
+      contact:
+        item?.customer?.mobile || "-",
+    };
+  };
+
+  // ========================================
   // JOB PRESS
-  // =====================================================
+  // ========================================
 
-  const handleJobPress =
-    useCallback(
-      (item) => {
+  const handleJobPress = useCallback(
+    (item) => {
 
-        const loanId =
-          item?.loanId ||
-          item?.id;
+      const loanId =
+        item?.loanId ||
+        item?.id;
 
-
-        if (!loanId) {
-
-          return;
-
-        }
-
-
-        
+      if (!loanId) {
+        return;
+      }
 
       navigation.navigate(
-      "visitor-investingation-screen",
-      {
-        job: item,
-      }
-    );
+        "visitor-investingation-screen",
+        {
+          job: item,
+        }
+      );
 
-      },
-      [
-        navigation,
-      ]
-    );
+    },
+    [navigation]
+  );
 
-
-  // =====================================================
+  // ========================================
   // RETRY
-  // =====================================================
+  // ========================================
 
-  const handleRetry =
-    useCallback(
-      async () => {
+  const handleRetry = useCallback(
+    async () => {
 
-        await refetchDashboard();
+      await refetchDashboard();
 
-      },
-      [
-        refetchDashboard,
-      ]
-    );
+    },
+    [refetchDashboard]
+  );
 
-
-  // =====================================================
+  // ========================================
   // EMPTY TITLE
-  // =====================================================
+  // ========================================
 
   const emptyTitle =
     activeTab === "today"
-
       ? "No current jobs"
-
       : "No upcoming tasks";
 
-
-  // =====================================================
+  // ========================================
   // EMPTY DESCRIPTION
-  // =====================================================
+  // ========================================
 
   const emptyDescription =
     activeTab === "today"
-
       ? "You don't have any current verification jobs assigned."
-
       : "You don't have any upcoming verification tasks.";
 
-
-  // =====================================================
-  // SECTION TITLE
-  // =====================================================
-
-  
-
-
-  // =====================================================
+  // ========================================
   // SCREEN
-  // =====================================================
+  // ========================================
 
   return (
 
     <SafeAreaView
       style={{
         flex: 1,
-
-        backgroundColor:
-          "#F7F8F8",
+        backgroundColor: "#F7F8F8",
       }}
-
-      edges={[
-        "right",
-        "left",
-      ]}
+      edges={["right", "left"]}
     >
 
-      {/* =================================================
-          HEADER
-      ================================================= */}
+      {/* HEADER */}
 
       <VisitorHomeScreenHeader
-
-        visitor={
-          visitor
-        }
-
-        unreadCount={
-          unreadCount
-        }
-
+        visitor={visitor}
+        unreadCount={unreadCount}
         onNotificationPress={() => {
-
           navigation.navigate(
             "visitor-get-notification-screen"
           );
-
         }}
-
       />
 
-
-      {/* =================================================
-          MAIN LIST
-      ================================================= */}
+      {/* MAIN LIST */}
 
       <FlatList
 
         data={
-
-          hasError ||
-          loading
-
+          hasError || loading
             ? []
-
             : listData
-
         }
 
-
-        // =================================================
+        // ====================================
         // KEY
-        // =================================================
+        // ====================================
 
-        keyExtractor={(
-          item,
-          index
-        ) => (
+        keyExtractor={(item, index) => (
 
           String(
-
             item?.jobId ||
-
             item?.verificationId ||
-
             item?.loanId ||
-
             item?.applicationId ||
-
             item?._id ||
-
             item?.id ||
-
             index
-
           )
 
         )}
 
-
-        // =================================================
+        // ====================================
         // JOB CARD
-        // =================================================
+        // ====================================
 
-        renderItem={({
-          item,
-        }) => (
+        renderItem={({ item }) => (
 
-          <VisitorHomeScreenJobCard
+          <VisitorHomeScreenAndHistoryScreenJobCard
 
-            item={
-              item
-            }
+            item={item}
 
-            onPress={
-              handleJobPress
-            }
+            cardData={getJobCardData(item)}
+
+            onPress={handleJobPress}
+
+            marginHorizontal={16}
 
           />
 
         )}
 
-
-        // =================================================
+        // ====================================
         // HEADER
-        // =================================================
+        // ====================================
 
         ListHeaderComponent={
 
           <View>
 
-            {/* ===========================================
-                STATS
-            =========================================== */}
+            {/* STATS */}
 
             <VisitorHomeScreenStats
-
-              summary={
-                summary
-              }
-
-              loading={
-                loading
-              }
-
+              summary={summary}
+              loading={loading}
             />
 
-
-            {/* ===========================================
-                TABS
-            =========================================== */}
+            {/* TABS */}
 
             <View
               style={{
                 marginTop: 8,
-
                 marginBottom: 2,
               }}
             >
 
               <JobTabs
-
-                activeTab={
-                  activeTab
-                }
-
-                onChange={
-                  setActiveTab
-                }
-
+                activeTab={activeTab}
+                onChange={setActiveTab}
               />
 
             </View>
 
-
-            {/* ===========================================
-                JOB SKELETON
-            =========================================== */}
+            {/* SKELETON */}
 
             {loading && (
 
@@ -515,103 +399,58 @@ const VisitorDashboardScreen = () => {
 
             )}
 
+            {/* RETRY */}
 
-            {/* ===========================================
-                RETRY
-            =========================================== */}
+            {!loading && hasError && (
 
-            {!loading &&
-              hasError && (
+              <DashboardRetry
+                onRetry={handleRetry}
+                loading={fetching}
+              />
 
-                <DashboardRetry
-
-                  onRetry={
-                    handleRetry
-                  }
-
-                  loading={
-                    fetching
-                  }
-
-                />
-
-              )}
-
-
-            {/* ===========================================
-                SECTION TITLE
-            =========================================== */}
-
-        
+            )}
 
           </View>
 
         }
 
-
-        // =================================================
-        // NOT FOUND / EMPTY
-        //
-        // IMPORTANT:
-        //
-        // Loading ke time NULL.
-        //
-        // Error ke time NULL.
-        //
-        // Sirf API response ke baad
-        // empty data hone par show hoga.
-        // =================================================
+        // ====================================
+        // EMPTY
+        // ====================================
 
         ListEmptyComponent={
 
-          !loading &&
-          !hasError ? (
+          !loading && !hasError ? (
 
             <DashboardEmpty
-
-              title={
-                emptyTitle
-              }
-
-              description={
-                emptyDescription
-              }
-
+              title={emptyTitle}
+              description={emptyDescription}
             />
 
           ) : null
 
         }
 
-
-        // =================================================
+        // ====================================
         // FOOTER
-        // =================================================
+        // ====================================
 
         ListFooterComponent={
 
-          !loading &&
-          fetching ? (
+          !loading && fetching ? (
 
             <View
               style={{
                 paddingVertical: 20,
-
-                alignItems:
-                  "center",
+                alignItems: "center",
               }}
             >
 
               <Text
                 style={{
                   fontSize: 12,
-
-                  color:
-                    "#888888",
-
-                  fontFamily:
-                    theme.fonts
-                      .regular,
+                  color: "#888888",
+                  fontFamily: theme.fonts.regular,
                 }}
               >
                 Updating...
@@ -631,41 +470,27 @@ const VisitorDashboardScreen = () => {
 
         }
 
-
-        // =================================================
-        // PULL TO REFRESH
-        // =================================================
+        // ====================================
+        // REFRESH
+        // ====================================
 
         refreshControl={
 
           <RefreshControl
-
             refreshing={
-              refreshing ||
-              isFetchingDashboard
+              refreshing || isFetchingDashboard
             }
-
-            onRefresh={
-              handleRefresh
-            }
-
-            tintColor={
-              theme.colors
-                .primary500
-            }
-
+            onRefresh={handleRefresh}
+            tintColor={theme.colors.primary500}
           />
 
         }
 
-
-        showsVerticalScrollIndicator={
-          false
-        }
-
+        showsVerticalScrollIndicator={false}
 
         contentContainerStyle={{
-                paddingBottom: bottomTabHeight + theme.spacing.screen,
+          paddingBottom:
+            bottomTabHeight + theme.spacing.screen,
         }}
 
       />
@@ -675,6 +500,5 @@ const VisitorDashboardScreen = () => {
   );
 
 };
-
 
 export default VisitorDashboardScreen;

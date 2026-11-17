@@ -11,10 +11,13 @@ import LinearGradient from "react-native-linear-gradient";
 import {
   theme,
 } from "../../../../theme";
+import { useBottomTabHeight } from "../../../../navigation/BottomTabHeightContext";
 
 const VisitorProfileInfoProfileImageCard = ({
   profile,
 }) => {
+    const { height: bottomTabHeight } =
+      useBottomTabHeight();
 
   // =====================================================
   // PROFILE IMAGE

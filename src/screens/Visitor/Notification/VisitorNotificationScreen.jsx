@@ -1,3 +1,4 @@
+
 import React, {
   useCallback,
   useEffect,
@@ -12,1165 +13,677 @@ import {
   StatusBar,
   RefreshControl,
   ActivityIndicator,
+  TouchableOpacity,
 } from "react-native";
 
 import {
   SafeAreaView,
+  useSafeAreaInsets,
 } from "react-native-safe-area-context";
 
-import {
-  useNavigation,
-} from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
+
+import Ionicons from "@react-native-vector-icons/ionicons";
 
 import {
   useGetEmployeeNotificationsQuery,
 } from "../../../redux/features/visitor/visitorApi";
 
-import {
-  theme,
-} from "../../../theme";
+import { theme } from "../../../theme";
 
 import InlineRetry from "../../../components/common/RetryScreen/InlineRetry";
 
-import VisitorNotificationHeader from "./components/VisitorNotificationHeader";
 import VisitorNotificationTabFilter from "./components/VisitorNotificationTabFilter";
 import VisitorNotificationCard from "./components/VisitorNotificationCard";
 import VisitorNotificationSkeleton from "./components/VisitorNotificationSkeleton";
 import VisitorNotificationEmptyState from "./components/VisitorNotificationEmptyState";
 
-import LinearGradientCommonHeader from "../../../components/common/BackButton/LinearGradientCommonHeader";
-// =====================================================
-// CONSTANTS
-// =====================================================
-
 const LIMIT = 20;
-
 
 // =====================================================
 // DATE GROUP
 // =====================================================
 
-const getDateGroup = (
-  dateString
-) => {
+const getDateGroup = (dateString) => {
+  if (!dateString) return "THIS WEEK";
 
-  if (!dateString) {
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) {
     return "THIS WEEK";
   }
 
+  const now = new Date();
 
-  const date =
-    new Date(dateString);
+  const todayStart = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
 
+  const dateStart = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
 
-  if (
-    Number.isNaN(
-      date.getTime()
-    )
-  ) {
-    return "THIS WEEK";
-  }
-
-
-  const now =
-    new Date();
-
-
-  const todayStart =
-    new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate()
-    );
-
-
-  const dateStart =
-    new Date(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate()
-    );
-
-
-  const diffDays =
-    Math.floor(
-      (
-        todayStart.getTime() -
-        dateStart.getTime()
-      ) /
+  const diffDays = Math.floor(
+    (todayStart.getTime() - dateStart.getTime()) /
       (1000 * 60 * 60 * 24)
-    );
+  );
 
-
-  if (
-    diffDays === 0
-  ) {
-    return "TODAY";
-  }
-
-
-  if (
-    diffDays === 1
-  ) {
-    return "YESTERDAY";
-  }
-
-
-  if (
-    diffDays < 7
-  ) {
-    return "THIS WEEK";
-  }
-
+  if (diffDays <= 0) return "TODAY";
+  if (diffDays === 1) return "YESTERDAY";
+  if (diffDays < 7) return "THIS WEEK";
 
   return "OLDER";
 };
-
 
 // =====================================================
 // SCREEN
 // =====================================================
 
 const VisitorNotificationScreen = () => {
+  const inset = useSafeAreaInsets();
+  const navigation = useNavigation();
 
-  const navigation =
-    useNavigation();
+  // =====================================================
+  // STATES
+  // =====================================================
 
+  const [activeFilter, setActiveFilter] = useState("ALL");
 
-  // ===================================================
-  // ACTIVE FILTER
-  // ===================================================
+  const [page, setPage] = useState(1);
 
-  const [
-    activeFilter,
-    setActiveFilter,
-  ] = useState("ALL");
+  const [totalPages, setTotalPages] = useState(1);
 
+  const [notifications, setNotifications] = useState([]);
 
-  // ===================================================
-  // PAGE
-  // ===================================================
+  const [loadingMore, setLoadingMore] = useState(false);
 
-  const [
-    page,
-    setPage,
-  ] = useState(1);
+  const [refreshing, setRefreshing] = useState(false);
 
+  const [hasLoaded, setHasLoaded] = useState(false);
 
-  // ===================================================
-  // TOTAL PAGES
-  // ===================================================
-
-  const [
-    totalPages,
-    setTotalPages,
-  ] = useState(1);
-
-
-  // ===================================================
-  // NOTIFICATIONS
-  // ===================================================
-
-  const [
-    notifications,
-    setNotifications,
-  ] = useState([]);
-
-
-  // ===================================================
-  // PULL TO REFRESH
-  // ===================================================
-
-  const [
-    refreshing,
-    setRefreshing,
-  ] = useState(false);
-
-
-  // ===================================================
-  // LOAD MORE
-  // ===================================================
-
-  const [
-    loadingMore,
-    setLoadingMore,
-  ] = useState(false);
-
-
-  // ===================================================
+  // =====================================================
   // API
-  // ===================================================
+  // =====================================================
 
   const {
-    data,
+    currentData,
     isLoading,
     isFetching,
     isError,
+    error,
     refetch,
-  } =
-    useGetEmployeeNotificationsQuery(
-      {
-        page,
-        limit: LIMIT,
-        filter: activeFilter,
-      },
-      {
-        refetchOnMountOrArgChange:
-          true,
-      }
-    );
+  } = useGetEmployeeNotificationsQuery(
+    {
+      page,
+      limit: LIMIT,
+      filter: activeFilter,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    }
+  );
 
-
-  // ===================================================
+  // =====================================================
   // API RESPONSE
-  // ===================================================
+  // =====================================================
 
   useEffect(() => {
+    if (!currentData) return;
 
-    if (!data) {
-      return;
-    }
+    const apiList = Array.isArray(currentData?.data)
+      ? currentData.data
+      : [];
 
+    const responsePage = Number(
+      currentData?.pagination?.page ?? page
+    );
 
-    const apiList =
-      Array.isArray(
-        data?.data
-      )
-        ? data.data
-        : [];
-
-
-    const pagination =
-      data?.pagination ||
-      {};
-
-
-    const currentPage =
-      pagination?.page ??
-      page;
-
-
-    const pages =
-      pagination?.totalPages ??
-      1;
-
+    // Ignore previous page response
+    if (responsePage !== page) return;
 
     setTotalPages(
-      pages
+      Number(currentData?.pagination?.totalPages ?? 1)
     );
 
+    if (responsePage === 1) {
+      setNotifications(apiList);
+    } else {
+      setNotifications((previous) => {
+        const existingIds = new Set(
+          previous.map((item) => item?._id)
+        );
 
-    // =================================================
-    // FIRST PAGE
-    // =================================================
+        const newItems = apiList.filter(
+          (item) => !existingIds.has(item?._id)
+        );
 
-    if (
-      currentPage === 1
-    ) {
+        return [...previous, ...newItems];
+      });
+    }
 
-      setNotifications(
-        apiList
-      );
+    setHasLoaded(true);
+    setLoadingMore(false);
+    setRefreshing(false);
 
-      setLoadingMore(
-        false
-      );
+  }, [currentData, page]);
 
+  // =====================================================
+  // PAGINATION ERROR
+  // =====================================================
+
+  useEffect(() => {
+    if (isError && !isFetching) {
+      setLoadingMore(false);
+      setRefreshing(false);
+    }
+  }, [isError, isFetching]);
+
+  // =====================================================
+  // FILTER CHANGE
+  // =====================================================
+
+  const handleFilterChange = useCallback((filter) => {
+    if (filter === activeFilter) return;
+
+    setActiveFilter(filter);
+
+    setPage(1);
+    setTotalPages(1);
+
+    setNotifications([]);
+
+    setLoadingMore(false);
+    setRefreshing(false);
+
+    setHasLoaded(false);
+
+  }, [activeFilter]);
+
+  // =====================================================
+  // PULL TO REFRESH
+  // =====================================================
+
+  const handleRefresh = useCallback(async () => {
+    if (refreshing || loadingMore) return;
+
+    setRefreshing(true);
+
+    setNotifications([]);
+    setHasLoaded(false);
+
+    setLoadingMore(false);
+    setTotalPages(1);
+
+    // If current page is greater than 1,
+    // changing page to 1 will trigger API automatically.
+    if (page !== 1) {
+      setPage(1);
       return;
     }
 
+    try {
+      const response = await refetch().unwrap();
 
-    // =================================================
-    // NEXT PAGE
-    // =================================================
+      const apiList = Array.isArray(response?.data)
+        ? response.data
+        : [];
 
-    setNotifications(
-      (previous) => {
+      setNotifications(apiList);
 
-        const existingIds =
-          new Set(
-            previous.map(
-              (item) =>
-                item?._id ||
-                item?.id
-            )
-          );
+      setTotalPages(
+        Number(response?.pagination?.totalPages ?? 1)
+      );
 
+      setHasLoaded(true);
 
-        const newItems =
-          apiList.filter(
-            (item) =>
-              !existingIds.has(
-                item?._id ||
-                item?.id
-              )
-          );
+    } catch (error) {
+      console.log(
+        "Notification Refresh Error:",
+        error
+      );
 
+      setHasLoaded(true);
 
-        return [
-          ...previous,
-          ...newItems,
-        ];
+    } finally {
+      setRefreshing(false);
+    }
+
+  }, [
+    page,
+    refetch,
+    refreshing,
+    loadingMore,
+  ]);
+
+  // =====================================================
+  // RETRY
+  // =====================================================
+
+  const handleRetry = useCallback(async () => {
+    setNotifications([]);
+
+    setLoadingMore(false);
+    setRefreshing(false);
+
+    setTotalPages(1);
+    setHasLoaded(false);
+
+    if (page !== 1) {
+      setPage(1);
+      return;
+    }
+
+    try {
+      const response = await refetch().unwrap();
+
+      const apiList = Array.isArray(response?.data)
+        ? response.data
+        : [];
+
+      setNotifications(apiList);
+
+      setTotalPages(
+        Number(response?.pagination?.totalPages ?? 1)
+      );
+
+      setHasLoaded(true);
+
+    } catch (error) {
+      console.log(
+        "Notification Retry Error:",
+        error
+      );
+
+      setHasLoaded(true);
+    }
+
+  }, [page, refetch]);
+
+  // =====================================================
+  // LOAD MORE
+  // =====================================================
+
+  const handleLoadMore = useCallback(() => {
+    if (
+      !hasLoaded ||
+      isFetching ||
+      refreshing ||
+      loadingMore ||
+      page >= totalPages
+    ) {
+      return;
+    }
+
+    setLoadingMore(true);
+
+    setPage((previous) => previous + 1);
+
+  }, [
+    hasLoaded,
+    isFetching,
+    refreshing,
+    loadingMore,
+    page,
+    totalPages,
+  ]);
+
+  // =====================================================
+  // GROUP NOTIFICATIONS
+  // =====================================================
+
+  const groupedNotifications = useMemo(() => {
+    const result = [];
+
+    let currentGroup = null;
+
+    notifications.forEach((notification) => {
+      const group = getDateGroup(
+        notification?.createdAt
+      );
+
+      if (group !== currentGroup) {
+        currentGroup = group;
+
+        result.push({
+          id: `group-${group}`,
+          itemType: "GROUP",
+          title: group,
+        });
       }
+
+      result.push({
+        ...notification,
+        itemType: "NOTIFICATION",
+      });
+    });
+
+    return result;
+
+  }, [notifications]);
+
+  // =====================================================
+  // RENDER ITEM
+  // =====================================================
+
+  const renderItem = useCallback(({ item }) => {
+    if (item?.itemType === "GROUP") {
+      return (
+        <Text
+          style={{
+            marginTop: theme.spacing.md,
+            marginBottom: theme.spacing.md,
+            fontSize: theme.typography.b3,
+            lineHeight: theme.lineHeight.b3,
+            fontFamily: theme.fonts.semiBold,
+            color: theme.colors.gray500,
+          }}
+        >
+          {item.title}
+        </Text>
+      );
+    }
+
+    return (
+      <VisitorNotificationCard
+        notification={item}
+        onPress={(notification) => {
+          console.log(
+            "Notification pressed:",
+            notification
+          );
+        }}
+      />
     );
 
+  }, []);
 
-    setLoadingMore(
-      false
+  // =====================================================
+  // KEY EXTRACTOR
+  // =====================================================
+
+  const keyExtractor = useCallback((item, index) => {
+    return String(
+      item?.id ||
+      item?._id ||
+      `notification-${index}`
+    );
+  }, []);
+
+  // =====================================================
+  // FOOTER LOADING
+  // =====================================================
+
+  const renderFooter = useCallback(() => {
+    if (!loadingMore) return null;
+
+    return (
+      <View
+        style={{
+          paddingVertical: theme.spacing.xl,
+          alignItems: "center",
+        }}
+      >
+        <ActivityIndicator
+          size="small"
+          color={theme.colors.primary500}
+        />
+
+        <Text
+          style={{
+            marginTop: 8,
+            fontSize: theme.typography.caption,
+            fontFamily: theme.fonts.regular,
+            color: theme.colors.gray500,
+          }}
+        >
+          Loading more notifications...
+        </Text>
+      </View>
+    );
+
+  }, [loadingMore]);
+
+  // =====================================================
+  // EMPTY STATE
+  // =====================================================
+
+  const renderEmpty = useCallback(() => {
+    if (
+      !hasLoaded ||
+      isLoading ||
+      isFetching ||
+      refreshing ||
+      isError
+    ) {
+      return null;
+    }
+
+    return (
+      <VisitorNotificationEmptyState
+        activeFilter={activeFilter}
+      />
     );
 
   }, [
-    data,
-    page,
+    activeFilter,
+    hasLoaded,
+    isLoading,
+    isFetching,
+    refreshing,
+    isError,
   ]);
 
-
-  // ===================================================
-  // FILTER CHANGE
-  // ===================================================
-
-  const handleFilterChange =
-    useCallback(
-      (filter) => {
-
-        if (
-          filter ===
-          activeFilter
-        ) {
-          return;
-        }
-
-
-        console.log(
-          "🔎 Notification Filter:",
-          filter
-        );
-
-
-        setActiveFilter(
-          filter
-        );
-
-
-        setPage(
-          1
-        );
-
-
-        setNotifications(
-          []
-        );
-
-
-        setTotalPages(
-          1
-        );
-
-
-        setLoadingMore(
-          false
-        );
-
-      },
-      [
-        activeFilter,
-      ]
-    );
-
-
-  // ===================================================
-  // PULL TO REFRESH
-  // ===================================================
-
-  const handleRefresh =
-    useCallback(
-      async () => {
-
-        if (
-          refreshing
-        ) {
-          return;
-        }
-
-
-        try {
-
-          setRefreshing(
-            true
-          );
-
-
-          console.log(
-            "🔄 Refreshing Visitor Notifications..."
-          );
-
-
-          // Reset page
-          setPage(
-            1
-          );
-
-
-          setLoadingMore(
-            false
-          );
-
-
-          // Refetch current API
-          const result =
-            await refetch();
-
-
-          const apiList =
-            Array.isArray(
-              result?.data?.data
-            )
-              ? result.data.data
-              : [];
-
-
-          const pagination =
-            result?.data
-              ?.pagination ||
-            {};
-
-
-          setNotifications(
-            apiList
-          );
-
-
-          setTotalPages(
-            pagination?.totalPages ??
-            1
-          );
-
-
-          console.log(
-            "✅ Visitor Notifications Refreshed"
-          );
-
-        } catch (error) {
-
-          console.log(
-            "❌ Notification Refresh Error:",
-            error
-          );
-
-        } finally {
-
-          setRefreshing(
-            false
-          );
-
-        }
-
-      },
-      [
-        refreshing,
-        refetch,
-      ]
-    );
-
-
-  // ===================================================
-  // RETRY
-  // ===================================================
-
-  const handleRetry =
-    useCallback(
-      async () => {
-
-        try {
-
-          console.log(
-            "🔁 Retrying Visitor Notifications..."
-          );
-
-
-          setPage(
-            1
-          );
-
-
-          setNotifications(
-            []
-          );
-
-
-          setTotalPages(
-            1
-          );
-
-
-          setLoadingMore(
-            false
-          );
-
-
-          await refetch();
-
-        } catch (error) {
-
-          console.log(
-            "❌ Notification Retry Error:",
-            error
-          );
-
-        }
-
-      },
-      [
-        refetch,
-      ]
-    );
-
-
-  // ===================================================
-  // LOAD MORE
-  // ===================================================
-
-  const handleLoadMore =
-    useCallback(
-      () => {
-
-        // ---------------------------------------------
-        // Already fetching
-        // ---------------------------------------------
-
-        if (
-          isLoading ||
-          isFetching ||
-          loadingMore
-        ) {
-          return;
-        }
-
-
-        // ---------------------------------------------
-        // No more pages
-        // ---------------------------------------------
-
-        if (
-          page >=
-          totalPages
-        ) {
-          return;
-        }
-
-
-        console.log(
-          "📄 Loading Notification Page:",
-          page + 1
-        );
-
-
-        setLoadingMore(
-          true
-        );
-
-
-        setPage(
-          (previousPage) =>
-            previousPage + 1
-        );
-
-      },
-      [
-        isLoading,
-        isFetching,
-        loadingMore,
-        page,
-        totalPages,
-      ]
-    );
-
-
-  // ===================================================
-  // NOTIFICATION PRESS
-  // ===================================================
-
-  const handleNotificationPress =
-    useCallback(
-      (notification) => {
-
-        console.log(
-          "🔔 Visitor Notification Pressed:",
-          notification
-        );
-
-
-        /*
-        Future:
-
-        navigation.navigate(
-          "NotificationDetails",
-          {
-            notificationId:
-              notification?._id,
-          }
-        );
-        */
-
-      },
-      []
-    );
-
-
-  // ===================================================
-  // GROUP NOTIFICATIONS
-  // ===================================================
-
-  const groupedNotifications =
-    useMemo(() => {
-
-      const result = [];
-
-      let currentGroup =
-        null;
-
-
-      notifications.forEach(
-        (notification) => {
-
-          const group =
-            getDateGroup(
-              notification?.createdAt
-            );
-
-
-          // -------------------------------------------
-          // GROUP HEADER
-          // -------------------------------------------
-
-          if (
-            group !==
-            currentGroup
-          ) {
-
-            currentGroup =
-              group;
-
-
-            result.push({
-              id:
-                `group-${group}`,
-
-              itemType:
-                "GROUP",
-
-              title:
-                group,
-            });
-
-          }
-
-
-          // -------------------------------------------
-          // NOTIFICATION
-          // -------------------------------------------
-
-          result.push({
-            ...notification,
-
-            itemType:
-              "NOTIFICATION",
-          });
-
-        }
-      );
-
-
-      return result;
-
-    }, [
-      notifications,
-    ]);
-
-
-  // ===================================================
-  // RENDER ITEM
-  // ===================================================
-
-  const renderItem =
-    useCallback(
-      ({
-        item,
-      }) => {
-
-        // =============================================
-        // GROUP
-        // =============================================
-
-        if (
-          item?.itemType ===
-          "GROUP"
-        ) {
-
-          return (
-            <Text
-              style={{
-                marginTop:
-                  theme.spacing.md,
-
-                marginBottom:
-                  theme.spacing.md,
-
-                fontSize:
-                  theme.typography.b3,
-
-                lineHeight:
-                  theme.lineHeight.b3,
-
-                fontFamily:
-                  theme.fonts.semiBold,
-
-                color:
-                  theme.colors.gray500,
-              }}
-            >
-              {item.title}
-            </Text>
-          );
-
-        }
-
-
-        // =============================================
-        // NOTIFICATION CARD
-        // =============================================
-
-        return (
-          <VisitorNotificationCard
-            notification={
-              item
-            }
-            onPress={
-              handleNotificationPress
-            }
-          />
-        );
-
-      },
-      [
-        handleNotificationPress,
-      ]
-    );
-
-
-  // ===================================================
-  // KEY EXTRACTOR
-  // ===================================================
-
-  const keyExtractor =
-    useCallback(
-      (
-        item,
-        index
-      ) => {
-
-        return String(
-          item?._id ||
-          item?.id ||
-          `notification-${index}`
-        );
-
-      },
-      []
-    );
-
-
-  // ===================================================
-  // FOOTER
-  // ===================================================
-
-  const renderFooter =
-    useCallback(
-      () => {
-
-        if (
-          !loadingMore
-        ) {
-          return null;
-        }
-
-
-        return (
-          <View
-            style={{
-              paddingVertical:
-                theme.spacing.xl,
-
-              alignItems:
-                "center",
-
-              justifyContent:
-                "center",
-            }}
-          >
-
-            <ActivityIndicator
-              size="small"
-              color={
-                theme.colors.primary500
-              }
-            />
-
-          </View>
-        );
-
-      },
-      [
-        loadingMore,
-      ]
-    );
-
-
-  // ===================================================
-  // EMPTY STATE
-  // ===================================================
-
-  const renderEmpty =
-    useCallback(
-      () => {
-
-        // ---------------------------------------------
-        // Loading handled outside
-        // ---------------------------------------------
-
-        if (
-          isLoading ||
-          isFetching
-        ) {
-          return null;
-        }
-
-
-        // ---------------------------------------------
-        // Error handled outside
-        // ---------------------------------------------
-
-        if (
-          isError
-        ) {
-          return null;
-        }
-
-
-        return (
-          <VisitorNotificationEmptyState
-            activeFilter={
-              activeFilter
-            }
-          />
-        );
-
-      },
-      [
-        isLoading,
-        isFetching,
-        isError,
-        activeFilter,
-      ]
-    );
-
-
-  // ===================================================
-  // SKELETON
-  // ===================================================
-  //
-  // IMPORTANT:
-  // isLoading OR isFetching
-  // dono par same skeleton show hoga.
-  //
-  // ===================================================
-
+  // =====================================================
+  // LOADING STATES
+  // =====================================================
 
   const showSkeleton =
-    isLoading ||
-    isFetching;
-
-
-  // ===================================================
-  // ERROR
-  // ===================================================
+    refreshing ||
+    (
+      !hasLoaded &&
+      notifications.length === 0 &&
+      !isError
+    );
 
   const showError =
     isError &&
-    !isLoading &&
     !isFetching &&
+    !refreshing &&
     notifications.length === 0;
 
-
-  // ===================================================
+  // =====================================================
   // MAIN UI
-  // ===================================================
+  // =====================================================
 
   return (
     <SafeAreaView
-      edges={['left', 'right', 'bottom']}
+      edges={["left", "right", "bottom"]}
       style={{
-
         flex: 1,
-
-        backgroundColor:
-          theme.colors.white,
+        backgroundColor: "#F5F7F7",
       }}
     >
-
-      {/* ================================================= */}
-      {/* STATUS BAR */}
-      {/* ================================================= */}
       <StatusBar
-        translucent={true}
-        backgroundColor="transparent"
+        backgroundColor="#F5F7F7"
         barStyle="dark-content"
       />
 
-
-      {/* ================================================= */}
-      {/* MAIN CONTAINER */}
-      {/* ================================================= */}
+      {/* HEADER */}
 
       <View
         style={{
-          flex: 1,
-
-          backgroundColor:
-            theme.colors.white,
+          height: 68,
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingHorizontal: 16,
+          backgroundColor: "#F5F7F7",
+          marginTop: inset.top+theme.spacing.sm,
+          marginBottom: theme.spacing.sm, 
         }}
       >
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={() => navigation.goBack()}
+          style={{
+            position: "absolute",
+            left: 16,
+            width: 52,
+            height: 52,
+            borderRadius: 30,
+            backgroundColor: theme.colors.white,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Ionicons
+            name="arrow-back"
+            size={25}
+            color={theme.colors.black}
+          />
+        </TouchableOpacity>
 
-        {/* ================================================= */}
-        {/* HEADER */}
-        {/* ================================================= */}
+        <Text
+          style={{
+            fontSize: theme.typography.h3,
+            lineHeight: theme.lineHeight.h3,
+            fontFamily: theme.fonts.semiBold,
+            color: theme.colors.black,
+          }}
+        >
+          Notification
+        </Text>
 
-
-        <LinearGradientCommonHeader
-          title="Notification"
-          onBackPress={() =>
-            navigation.goBack()
-          }
-          // rightText="Mark all as read" 
-          onRightPress={() => {
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={() => {
             console.log(
-              "Mark all as read"
+              "Mark all as read API is not available yet."
             );
           }}
-        />
-
-        {/* ================================================= */}
-        {/* FILTER */}
-        {/* ================================================= */}
-
-        <VisitorNotificationTabFilter
-          activeFilter={
-            activeFilter
-          }
-          onSelectFilter={
-            handleFilterChange
-          }
-        />
-
-
-        {/* ================================================= */}
-        {/* SKELETON */}
-        {/* ================================================= */}
-
-        {showSkeleton ? (
-
-          <View
+          style={{
+            position: "absolute",
+            right: 16,
+          }}
+        >
+          <Text
             style={{
-              flex: 1,
-
-              paddingHorizontal:
-                theme.spacing.xxl,
+              fontSize: theme.typography.caption,
+              fontFamily: theme.fonts.medium,
+              color: theme.colors.primary500,
             }}
           >
-
-            <VisitorNotificationSkeleton />
-
-          </View>
-
-        ) : showError ? (
-
-          /* ================================================= */
-          /* ERROR / RETRY */
-          /* ================================================= */
-
-          <View
-            style={{
-              flex: 1,
-
-              paddingHorizontal:
-                theme.spacing.xxl,
-
-              justifyContent:
-                "center",
-            }}
-          >
-
-            <InlineRetry
-              title="Failed to load notifications"
-
-              description="Please check your connection and try again."
-
-              loading={
-                isFetching
-              }
-
-              onRetry={
-                handleRetry
-              }
-
-              containerStyle={{
-                borderRadius:
-                  theme.radius.lg,
-
-                alignItems:
-                  "center",
-
-                justifyContent:
-                  "center",
-              }}
-            />
-
-          </View>
-
-        ) : (
-
-          /* ================================================= */
-          /* NOTIFICATION LIST */
-          /* ================================================= */
-
-          <FlatList
-            data={
-              groupedNotifications
-            }
-
-            keyExtractor={
-              keyExtractor
-            }
-
-            renderItem={
-              renderItem
-            }
-
-            showsVerticalScrollIndicator={
-              false
-            }
-
-            keyboardShouldPersistTaps="handled"
-
-
-            // =================================================
-            // PULL TO REFRESH
-            // =================================================
-
-            refreshControl={
-              <RefreshControl
-                refreshing={
-                  refreshing
-                }
-
-                onRefresh={
-                  handleRefresh
-                }
-
-                colors={[
-                  theme.colors.primary500,
-                ]}
-
-                tintColor={
-                  theme.colors.primary500
-                }
-
-                progressBackgroundColor={
-                  theme.colors.white
-                }
-              />
-            }
-
-
-            // =================================================
-            // PAGINATION
-            // =================================================
-
-            onEndReached={
-              handleLoadMore
-            }
-
-            onEndReachedThreshold={
-              0.4
-            }
-
-
-            // =================================================
-            // FOOTER
-            // =================================================
-
-            ListFooterComponent={
-              renderFooter
-            }
-
-
-            // =================================================
-            // EMPTY STATE
-            // =================================================
-
-            ListEmptyComponent={
-              renderEmpty
-            }
-
-
-            // =================================================
-            // CONTENT
-            // =================================================
-
-            contentContainerStyle={{
-              paddingHorizontal:
-                theme.spacing.xxl,
-
-              paddingTop:
-                theme.spacing.sm,
-
-              paddingBottom:
-                theme.spacing.massive,
-
-              flexGrow:
-                groupedNotifications.length ===
-                  0
-                  ? 1
-                  : 0,
-            }}
-
-
-            // =================================================
-            // PERFORMANCE
-            // =================================================
-
-            initialNumToRender={
-              8
-            }
-
-            maxToRenderPerBatch={
-              8
-            }
-
-            windowSize={
-              7
-            }
-
-            removeClippedSubviews
-          />
-
-        )}
-
+            Mark all as read
+          </Text>
+        </TouchableOpacity>
       </View>
+
+      {/* FILTER */}
+
+      <VisitorNotificationTabFilter
+        activeFilter={activeFilter}
+        onSelectFilter={handleFilterChange}
+      />
+
+      {/* FIRST LOAD / REFRESH SKELETON */}
+
+      {showSkeleton ? (
+
+        <View
+          style={{
+            flex: 1,
+            paddingHorizontal: 16,
+          }}
+        >
+          <VisitorNotificationSkeleton />
+        </View>
+
+      ) : showError ? (
+
+        /* ERROR */
+
+        <View
+          style={{
+            flex: 1,
+            paddingHorizontal: 16,
+            justifyContent: "center",
+          }}
+        >
+          <InlineRetry
+            title="Failed to load notifications"
+            description={
+              error?.data?.message ||
+              error?.error ||
+              "Please check your connection and try again."
+            }
+            buttonText="Retry"
+            loading={isFetching}
+            onRetry={handleRetry}
+          />
+        </View>
+
+      ) : (
+
+        /* NOTIFICATION LIST */
+
+        <FlatList
+          data={groupedNotifications}
+          keyExtractor={keyExtractor}
+          renderItem={renderItem}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+
+          // PULL TO REFRESH
+
+          refreshControl={
+            <RefreshControl
+              refreshing={false}
+              onRefresh={handleRefresh}
+              colors={[
+                theme.colors.primary500,
+              ]}
+              tintColor={theme.colors.primary500}
+              progressBackgroundColor={theme.colors.white}
+            />
+          }
+
+          // SCROLL PAGINATION
+
+          onEndReached={handleLoadMore}
+          onEndReachedThreshold={0.4}
+
+          // FOOTER
+
+          ListFooterComponent={renderFooter}
+
+          // EMPTY STATE
+
+          ListEmptyComponent={renderEmpty}
+
+          contentContainerStyle={{
+            paddingHorizontal: 16,
+            paddingTop: 4,
+            paddingBottom: 40,
+            flexGrow:
+              groupedNotifications.length === 0
+                ? 1
+                : 0,
+          }}
+
+          initialNumToRender={8}
+          maxToRenderPerBatch={8}
+          windowSize={7}
+          removeClippedSubviews
+        />
+
+      )}
 
     </SafeAreaView>
   );
 };
-
 
 export default VisitorNotificationScreen;

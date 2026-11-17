@@ -1,128 +1,89 @@
+
 import React from "react";
 
-import {
-  View,
-} from "react-native";
+import { View } from "react-native";
 
-import ShimmerPlaceholder from "../../../../components/common/Loader/ShimmerPlaceholder";
+import { theme } from "../../../../theme";
 
-import {
-  theme,
-} from "../../../../theme";
+const SkeletonLine = ({
+  width,
+  height = 13,
+}) => (
+  <View
+    style={{
+      width,
+      height,
+      borderRadius: 6,
+      backgroundColor: "#E8EBEF",
+    }}
+  />
+);
 
-const VisitorNotificationSkeleton = () => {
-
-  const SkeletonCard = () => (
+const SkeletonCard = () => (
+  <View
+    style={{
+      flexDirection: "row",
+      alignItems: "flex-start",
+      backgroundColor: theme.colors.white,
+      borderRadius: 16,
+      padding: 16,
+      marginBottom: 10,
+      minHeight: 125,
+    }}
+  >
     <View
       style={{
-        minHeight: 125,
-
-        marginBottom:
-          theme.spacing.md,
-
-        padding:
-          theme.spacing.lg,
-
-        borderRadius:
-          theme.radius.lg,
-
-        backgroundColor:
-          theme.colors.gray100,
+        width: 48,
+        height: 48,
+        borderRadius: 24,
+        backgroundColor: "#E8EBEF",
+        marginRight: 14,
       }}
-    >
+    />
+
+    <View style={{ flex: 1 }}>
+      <SkeletonLine width="65%" height={16} />
+
+      <View style={{ height: 12 }} />
+
+      <SkeletonLine width="95%" />
+
+      <View style={{ height: 7 }} />
+
+      <SkeletonLine width="75%" />
+
       <View
         style={{
-          flexDirection:
-            "row",
-
-          alignItems:
-            "flex-start",
+          flexDirection: "row",
+          gap: 8,
+          marginTop: 13,
         }}
       >
-        {/* ICON */}
-
-        <ShimmerPlaceholder
-          width={48}
-          height={48}
-          borderRadius={
-            theme.radius.circle
-          }
+        <View
+          style={{
+            width: 48,
+            height: 21,
+            borderRadius: 20,
+            backgroundColor: "#E8EBEF",
+          }}
         />
-
-        {/* CONTENT */}
 
         <View
           style={{
-            flex: 1,
-
-            marginLeft:
-              theme.spacing.md,
+            width: 88,
+            height: 21,
+            borderRadius: 20,
+            backgroundColor: "#E8EBEF",
           }}
-        >
-          <ShimmerPlaceholder
-            width="65%"
-            height={16}
-            borderRadius={
-              theme.radius.sm
-            }
-          />
-
-          <View
-            style={{
-              height:
-                theme.spacing.sm,
-            }}
-          />
-
-          <ShimmerPlaceholder
-            width="92%"
-            height={13}
-            borderRadius={
-              theme.radius.sm
-            }
-          />
-
-          <View
-            style={{
-              height:
-                theme.spacing.xs,
-            }}
-          />
-
-          <ShimmerPlaceholder
-            width="72%"
-            height={13}
-            borderRadius={
-              theme.radius.sm
-            }
-          />
-
-          <View
-            style={{
-              height:
-                theme.spacing.sm,
-            }}
-          />
-
-          <ShimmerPlaceholder
-            width={80}
-            height={20}
-            borderRadius={
-              theme.radius.pill
-            }
-          />
-        </View>
+        />
       </View>
     </View>
-  );
+  </View>
+);
 
+const VisitorNotificationSkeleton = () => {
   return (
-    <View
-      style={{
-        paddingTop:
-          theme.spacing.lg,
-      }}
-    >
+    <View style={{ paddingTop: 16 }}>
       <SkeletonCard />
       <SkeletonCard />
       <SkeletonCard />

@@ -395,7 +395,7 @@ const LoanHistoryFilterSheet = ({
             showHeader
 
             heightPercent={
-                0.95
+                0.7
             }
 
             sheetBg={

@@ -21,6 +21,8 @@ export const syncVisitorProfile = async () => {
     const profile =
       result?.data?.data;
 
+       console.log(profile ,"visitor profile sync ====")
+
     if (!profile) {
 
       console.log(
