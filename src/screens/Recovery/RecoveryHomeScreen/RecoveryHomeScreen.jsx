@@ -29,6 +29,7 @@ import RecoveryScheduleCard from "./components/RecoveryScheduleCard";
 import RecoveryBottomTab from "./components/RecoveryBottomTab";
 import RecoveryHomeScreenRetry from "./components/RecoveryHomeScreenRetry";
 import RecoveryScheduleSkeleton from "./components/RecoveryScheduleSkeleton";
+import { useBottomTabHeight } from "../../../navigation/BottomTabHeightContext";
 
 const BACKGROUND_COLOR = "#F5F8F7";
 const PRIMARY_COLOR = "#FF571A";
@@ -46,7 +47,8 @@ const RecoveryHomeScreen = () => {
   const user = useSelector(
     (state) => state.auth.user
   );
-
+  const { height: bottomTabHeight } =
+    useBottomTabHeight();
   // =====================================================
   // DASHBOARD API
   // =====================================================
@@ -333,8 +335,9 @@ const RecoveryHomeScreen = () => {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             paddingHorizontal: 16,
-            paddingBottom: 20,
+            paddingBottom: bottomTabHeight+20,
             flexGrow: 1,
+
           }}
           ItemSeparatorComponent={() => (
             <View style={{ height: 0 }} />
@@ -351,18 +354,7 @@ const RecoveryHomeScreen = () => {
 
         {/* FIXED BOTTOM TAB */}
 
-        <View
-          style={{
-            backgroundColor: "#FFFFFF",
-            paddingTop: 2,
-            paddingBottom: 4,
-          }}
-        >
-          <RecoveryBottomTab
-            activeTab="home"
-            onTabPress={handleTabPress}
-          />
-        </View>
+        
       </View>
     </SafeAreaView>
   );

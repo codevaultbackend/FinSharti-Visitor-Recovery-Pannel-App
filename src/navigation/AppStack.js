@@ -64,6 +64,8 @@ import VisitorTrackApplicationScreen from
 
 import VisitorTechnicalSupportScreen from
   "../screens/Visitor/VisitorTechnicalSupport/VisitorTechnicalSupportScreen.jsx";
+import RecoveryNotificationScreen from
+  "../screens/Recovery/RecoveryNotification/RecoveryNotificationScreen.jsx";
 
 import RecoveryTaskDetail from '../screens/Recovery/RecoveryTaskDetail/RecoveryTaskDetail.jsx'
 
@@ -369,6 +371,10 @@ const AppStack = () => {
       <Stack.Screen
         name="recovery-task-detail-screen"
         component={RecoveryTaskDetail}
+      />
+      <Stack.Screen
+        name="recovery-notification-screen"
+        component={RecoveryNotificationScreen}
       />
 
 

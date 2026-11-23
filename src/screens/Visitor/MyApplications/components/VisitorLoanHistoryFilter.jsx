@@ -298,7 +298,7 @@ const VisitorLoanHistoryFilter = ({
             onClose={onClose}
             sheetheading="History Filter"
             showHeader
-            heightPercent={0.8}
+            heightPercent={0.7}
             sheetBg={theme.colors.white}
             enableDrag
             showDragHandle={false}

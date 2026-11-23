@@ -21,13 +21,16 @@ import ProfileScreen from "../screens/Profile/ProfileScreen.jsx";
 import VisitorHomeScreen from "../screens/Visitor/VisitorHomeScreen/VisitorHomeScreen.jsx";
 import MyApplicationsScreen from "../screens/Visitor/MyApplications/MyApplicationsScreen.jsx";
 import VisitorProfileScreen from "../screens/Visitor/Profile/VisitorProfileScreen.jsx";
+ 
 
 // Recovery Screen
-import RecoveryHomeScreen from "../screens/Recovery/RecoveryHomeScreen/RecoveryHomeScreen.jsx";
 
+import RecoveryHomeScreen from "../screens/Recovery/RecoveryHomeScreen/RecoveryHomeScreen.jsx";
+import RecoveryAssignedCases from '../screens/Recovery/RecoveryAssignedCases/RecoveryAssignedCases.jsx'
 import useUserRole from "../hooks/useUserRole.js";
 
 import FinsaarthiCustomTabBar from "./FinsaarthiCustomTabBar.jsx";
+import RecoveryProfileScreen from '../../src/screens/Recovery/RecoveryProfile/RecoveryProfileScreen.jsx'
 
 import {
   BottomTabHeightProvider,
@@ -39,21 +42,7 @@ const Tab = createBottomTabNavigator();
 // RECOVERY CASES PLACEHOLDER
 // =====================================================
 
-const RecoveryCasesPlaceholder = () => {
-  return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text>
-        Recovery Cases
-      </Text>
-    </View>
-  );
-};
+ 
 
 // =====================================================
 // FAKE LOAN APPLICATIONS
@@ -203,7 +192,7 @@ const BottomTabNavigator = ({
           name="History"
           component={
             isRecovery
-              ? RecoveryCasesPlaceholder
+              ? RecoveryAssignedCases
               : isVisitor
                 ? MyApplicationsScreen
                 : MyLoanScreen
@@ -216,10 +205,13 @@ const BottomTabNavigator = ({
 
         <Tab.Screen
           name="Profile"
-          component={
-            isVisitor
-              ? VisitorProfileScreen
-              : ProfileScreen
+      
+            component={
+            isRecovery
+              ? RecoveryProfileScreen
+              : isVisitor
+                ? VisitorProfileScreen
+                : ProfileScreen
           }
         />
 

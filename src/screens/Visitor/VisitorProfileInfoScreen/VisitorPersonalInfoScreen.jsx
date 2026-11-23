@@ -181,7 +181,7 @@ const VisitorPersonalInfoScreen = () => {
   return (
 
     <SafeAreaView
-   
+
       style={{
         flex: 1,
         backgroundColor: "#F5F7F7",
@@ -251,17 +251,17 @@ const VisitorPersonalInfoScreen = () => {
               paddingBottom: 20,
             }}
           >
-<View style={{paddingHorizontal:theme.spacing.lg}}> 
+            <View style={{ paddingHorizontal: theme.spacing.lg }}>
 
-    {/* PROFILE SYNC PROGRESS */}
+              {/* PROFILE SYNC PROGRESS */}
 
-            <VisitorProfileSyncProgress
-              visible={refreshing}
-              title="Syncing Profile"
-              description="Updating your latest profile information..."
-            />
-</View>
-        
+              <VisitorProfileSyncProgress
+                visible={refreshing}
+                title="Syncing Profile"
+                description="Updating your latest profile information..."
+              />
+            </View>
+
 
             {/* PROFILE HEADER */}
 

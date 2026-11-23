@@ -29,7 +29,7 @@ const RecoveryCommonBackHeader = ({
 
   return (
     <LinearGradient
-      colors={["#F6F8F7", "#FEF6EB", "#FFFFFF"]}
+      colors={["#FFFFFF", "#FEF6EB", "#F6F8F7"]}
       locations={[0, 0.5, 1]}
       start={{ x: 0.5, y: 0 }}
       end={{ x: 0.5, y: 1 }}

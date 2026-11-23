@@ -488,8 +488,8 @@ export const recoveryApi = baseApi.injectEndpoints({
             },
 
             // Demo tokens only - not valid backend credentials
-            accessToken: "demo-recovery-access-token",
-            refreshToken: "demo-recovery-refresh-token",
+            accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YTUwODdhNzJjOTMyNDU4YzEwYjAyYWUiLCJyb2xlIjoiVklTSVRPUiIsInRva2VuVmVyc2lvbiI6MCwiaWF0IjoxNzk1NDE5Nzk1LCJleHAiOjE3OTYyODM3OTUsImF1ZCI6ImZpbnNhcnRoaS1hcHAiLCJpc3MiOiJmaW5zYXJ0aGkifQ.KAyR28NwpwLxNHgyj0HMpnNSG7dFZEAdYy3V-x9cOJU",
+            refreshToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YTUwODdhNzJjOTMyNDU4YzEwYjAyYWUiLCJ0b2tlblZlcnNpb24iOjAsImZhbWlseUlkIjoiZjYzOGM4OWEtMDU0ZS00YTUxLTkwMDktNzg0NTA3MzkzMzgyIiwic2Vzc2lvbklkIjoiNDEwZjVlNDgtYjc4OS00MWQyLTllYzgtNjllZTYxYTc5NDUzIiwianRpIjoiNDhmMTdmMGMtNDUzZC00Njc5LWJiNzctNzZiZjc2OGI4MTI0IiwiaWF0IjoxNzk1NDE5Nzk1LCJleHAiOjE3OTgwMTE3OTUsImF1ZCI6ImZpbnNhcnRoaS1hcHAiLCJpc3MiOiJmaW5zYXJ0aGkifQ.UAxfNGlEPgj_tifjgLuaaqMly_gPCZId0djhH5LXrdg",
           },
         };
       },
