@@ -15,9 +15,9 @@ import { debugStorage } from "./src/utils/storageDebugger.js";
 const App = () => {
 
 
-//  useEffect(()=>{
-//   debugStorage()
-//  },[])
+ useEffect(()=>{
+  debugStorage()
+ },[])
   return (
     <Provider store={store}>
 

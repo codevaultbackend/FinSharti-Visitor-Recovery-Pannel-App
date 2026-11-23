@@ -21,7 +21,7 @@ export const visitorApi = baseApi.injectEndpoints({
     // =====================================================
     getVisitorDashboard: builder.query({
       query: () => ({
-        url: "/applyloan/dashboard",
+        url: "/applyloan/dashboard4444",
         method: "GET",
       }),
       providesTags: ["VisitorDashboard"],

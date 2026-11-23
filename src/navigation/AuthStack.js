@@ -14,6 +14,7 @@ import EnterOtpScreen from "../screens/Auth/Regester/CreateAccountEnterOtpScreen
 import CreatePinScreen from "../screens/Auth/Regester/CreatePinScreen.jsx";
 import LoginWithPin from "../screens/Auth/Login/LoginWithPin.jsx";
 import VisitorLoginScreen from "../screens/Auth/Visitor/VisitorLoginScreen.jsx";
+import RecoveryLoginScreen from "../screens/Recovery/RecoveryLogin/RecoveryLoginScreen.jsx";
 
 const Stack = createNativeStackNavigator();
 
@@ -55,6 +56,15 @@ const AuthStack = () => {
       <Stack.Screen
         name="visitor-login-pannel"
         component={VisitorLoginScreen}
+      />
+
+
+      <Stack.Screen
+        name="recovery-login-screen"
+        component={RecoveryLoginScreen}
+        options={{
+          headerShown: false,
+        }}
       />
 
 

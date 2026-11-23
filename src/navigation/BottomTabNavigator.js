@@ -1,4 +1,10 @@
+
 import React from "react";
+import {
+  View,
+  Text,
+} from "react-native";
+
 import {
   createBottomTabNavigator,
 } from "@react-navigation/bottom-tabs";
@@ -16,6 +22,9 @@ import VisitorHomeScreen from "../screens/Visitor/VisitorHomeScreen/VisitorHomeS
 import MyApplicationsScreen from "../screens/Visitor/MyApplications/MyApplicationsScreen.jsx";
 import VisitorProfileScreen from "../screens/Visitor/Profile/VisitorProfileScreen.jsx";
 
+// Recovery Screen
+import RecoveryHomeScreen from "../screens/Recovery/RecoveryHomeScreen/RecoveryHomeScreen.jsx";
+
 import useUserRole from "../hooks/useUserRole.js";
 
 import FinsaarthiCustomTabBar from "./FinsaarthiCustomTabBar.jsx";
@@ -25,6 +34,30 @@ import {
 } from "./BottomTabHeightContext.jsx";
 
 const Tab = createBottomTabNavigator();
+
+// =====================================================
+// RECOVERY CASES PLACEHOLDER
+// =====================================================
+
+const RecoveryCasesPlaceholder = () => {
+  return (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Text>
+        Recovery Cases
+      </Text>
+    </View>
+  );
+};
+
+// =====================================================
+// FAKE LOAN APPLICATIONS
+// =====================================================
 
 const FAKE_LOAN_APPLICATIONS = [
   {
@@ -71,7 +104,12 @@ const BottomTabNavigator = ({
 }) => {
   const navigation = useNavigation();
 
-  const { isVisitor } = useUserRole();
+  const {
+    isVisitor,
+    isRecovery,
+  } = useUserRole();
+
+ 
 
   const applications =
     loanApplications?.length
@@ -109,6 +147,7 @@ const BottomTabNavigator = ({
               {...props}
               isHomeScreen={isHomeScreen}
               isVisitor={isVisitor}
+              isRecovery={isRecovery}
               loanApplications={applications}
               onLoanApplicationPress={
                 onLoanApplicationPress ||
@@ -137,9 +176,11 @@ const BottomTabNavigator = ({
         <Tab.Screen
           name="Home"
           component={
-            isVisitor
-              ? VisitorHomeScreen
-              : HomeScreen
+            isRecovery
+              ? RecoveryHomeScreen
+              : isVisitor
+                ? VisitorHomeScreen
+                : HomeScreen
           }
         />
 
@@ -147,7 +188,7 @@ const BottomTabNavigator = ({
             LOAN
         ================================================= */}
 
-        {!isVisitor && (
+        {!isVisitor && !isRecovery && (
           <Tab.Screen
             name="Loan"
             component={LoanScreen}
@@ -161,9 +202,11 @@ const BottomTabNavigator = ({
         <Tab.Screen
           name="History"
           component={
-            isVisitor
-              ? MyApplicationsScreen
-              : MyLoanScreen
+            isRecovery
+              ? RecoveryCasesPlaceholder
+              : isVisitor
+                ? MyApplicationsScreen
+                : MyLoanScreen
           }
         />
 
@@ -179,6 +222,7 @@ const BottomTabNavigator = ({
               : ProfileScreen
           }
         />
+
       </Tab.Navigator>
     </BottomTabHeightProvider>
   );

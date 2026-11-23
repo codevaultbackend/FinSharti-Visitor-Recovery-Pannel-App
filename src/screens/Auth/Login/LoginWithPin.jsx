@@ -176,8 +176,8 @@ const LoginWithPin = ({
 
     };
 
-   const insets =
-     useSafeAreaInsets();
+    const insets =
+        useSafeAreaInsets();
 
     return (
 
@@ -194,8 +194,8 @@ const LoginWithPin = ({
             />
 
             <KeyboardAvoidingBottomView
-               
-               
+
+
             >
 
                 <View
@@ -387,6 +387,9 @@ const LoginWithPin = ({
 
                                 <TouchableOpacity onPress={() => { navigation.navigate("visitor-login-pannel") }}>
                                     <Text>Visitory Login</Text>
+                                </TouchableOpacity>
+                            <TouchableOpacity onPress={() => { navigation.navigate("recovery-login-screen") }}>
+                                    <Text>Recovery Login</Text>
                                 </TouchableOpacity>
 
                                 {/* ===================================== */}
@@ -597,14 +600,14 @@ const LoginWithPin = ({
                         onPress={handleLogin}
                         style={{
 
-                           
+
                             width: "100%",
 
                             height: theme.button.height,
 
                             marginTop: theme.spacing.sm,
-marginBottom:10,
-                           
+                            marginBottom: 10,
+
                             borderRadius:
                                 theme.button.borderRadius,
 

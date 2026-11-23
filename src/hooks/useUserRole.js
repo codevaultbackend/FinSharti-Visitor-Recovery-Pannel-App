@@ -1,38 +1,21 @@
-import {
-  useSelector,
-} from "react-redux";
-
+import { useSelector } from "react-redux";
 
 const useUserRole = () => {
+  const user = useSelector((state) => state.auth.user);
 
-  const user = useSelector(
-    (state) => state.auth.user
-  );
+  const role = user?.role?.toUpperCase() || null;
 
-
-  const role =
-    user?.role?.toUpperCase() || null;
-
-
-  const isVisitor =
-    role === "VISITOR";
-
-
-  const isCustomer =
-    role === "CUSTOMER";
-
+  const isVisitor = role === "VISITOR";
+  const isCustomer = role === "CUSTOMER";
+  const isRecovery = role === "RECOVERY";
 
   return {
     user,
-
     role,
-
     isVisitor,
-
     isCustomer,
+    isRecovery,
   };
-
 };
-
 
 export default useUserRole;

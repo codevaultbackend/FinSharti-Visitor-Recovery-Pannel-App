@@ -64,6 +64,10 @@ import VisitorTrackApplicationScreen from
 
 import VisitorTechnicalSupportScreen from
   "../screens/Visitor/VisitorTechnicalSupport/VisitorTechnicalSupportScreen.jsx";
+
+import RecoveryTaskDetail from '../screens/Recovery/RecoveryTaskDetail/RecoveryTaskDetail.jsx'
+
+
 const Stack = createNativeStackNavigator();
 
 const AppStack = () => {
@@ -362,6 +366,16 @@ const AppStack = () => {
           headerShown: false,
         }}
       />
+      <Stack.Screen
+        name="recovery-task-detail-screen"
+        component={RecoveryTaskDetail}
+      />
+
+
+
+
+
+      {/* // Recovery  Screen   //  */}
 
     </Stack.Navigator>
   );
