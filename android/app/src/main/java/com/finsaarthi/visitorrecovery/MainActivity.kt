@@ -1,4 +1,4 @@
-package com.finsaarthi
+package com.finsaarthi.visitorrecovery
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

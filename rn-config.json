@@ -1583,8 +1583,8 @@
     "android": {
       "sourceDir": "/Users/athratech/Documents/FinSharti/FinSaarthi/android",
       "appName": "app",
-      "packageName": "com.finsaarthi",
-      "applicationId": "com.finsaarthi",
+      "packageName": "com.finsaarthi.visitorrecovery",
+      "applicationId": "com.finsaarthi.visitorrecovery",
       "mainActivity": ".MainActivity",
       "assets": []
     }

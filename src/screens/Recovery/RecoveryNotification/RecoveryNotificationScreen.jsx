@@ -33,10 +33,10 @@ import { theme } from "../../../theme";
 
 import InlineRetry from "../../../components/common/RetryScreen/InlineRetry";
 
-import VisitorNotificationTabFilter from "./components/VisitorNotificationTabFilter";
-import VisitorNotificationCard from "./components/VisitorNotificationCard";
-import VisitorNotificationSkeleton from "./components/VisitorNotificationSkeleton";
-import VisitorNotificationEmptyState from "./components/VisitorNotificationEmptyState";
+import RecoveryNotificationTabFilter from "./components/RecoveryNotificationTabFilter";
+import RecoveryNotificationCard from "./components/RecoveryNotificationCard";
+import RecoveryNotificationSkeleton from "./components/RecoveryNotificationSkeleton";
+import RecoveryNotificationEmptyState from "./components/RecoveryNotificationEmptyState";
 
 const LIMIT = 20;
 
@@ -388,7 +388,7 @@ const RecoveryNotificationScreen = () => {
     }
 
     return (
-      <VisitorNotificationCard
+      <RecoveryNotificationCard
         notification={item}
         onPress={(notification) => {
           console.log(
@@ -463,7 +463,7 @@ const RecoveryNotificationScreen = () => {
     }
 
     return (
-      <VisitorNotificationEmptyState
+      <RecoveryNotificationEmptyState
         activeFilter={activeFilter}
       />
     );
@@ -584,7 +584,7 @@ const RecoveryNotificationScreen = () => {
 
       {/* FILTER */}
 
-      <VisitorNotificationTabFilter
+      <RecoveryNotificationTabFilter
         activeFilter={activeFilter}
         onSelectFilter={handleFilterChange}
       />
@@ -599,7 +599,7 @@ const RecoveryNotificationScreen = () => {
             paddingHorizontal: 16,
           }}
         >
-          <VisitorNotificationSkeleton />
+          <RecoveryNotificationSkeleton />
         </View>
 
       ) : showError ? (

@@ -80,10 +80,10 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.finsaarthi"
+    namespace "com.finsaarthi.visitorrecovery"
 
     defaultConfig {
-        applicationId "com.finsaarthi"
+        applicationId "com.finsaarthi.visitorrecovery"
 
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion

@@ -1,4 +1,4 @@
-package com.finsaarthi
+package com.finsaarthi.visitorrecovery
 
 import android.app.Application
 import com.facebook.react.PackageList
