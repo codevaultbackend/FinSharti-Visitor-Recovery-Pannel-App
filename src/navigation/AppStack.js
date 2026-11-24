@@ -69,7 +69,7 @@ import RecoveryNotificationScreen from
 
 import RecoveryTaskDetail from '../screens/Recovery/RecoveryTaskDetail/RecoveryTaskDetail.jsx'
 
-
+ 
 const Stack = createNativeStackNavigator();
 
 const AppStack = () => {
@@ -376,6 +376,7 @@ const AppStack = () => {
         name="recovery-notification-screen"
         component={RecoveryNotificationScreen}
       />
+    
 
 
 

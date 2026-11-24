@@ -15,13 +15,14 @@ import CreatePinScreen from "../screens/Auth/Regester/CreatePinScreen.jsx";
 import LoginWithPin from "../screens/Auth/Login/LoginWithPin.jsx";
 import VisitorLoginScreen from "../screens/Auth/Visitor/VisitorLoginScreen.jsx";
 import RecoveryLoginScreen from "../screens/Recovery/RecoveryLogin/RecoveryLoginScreen.jsx";
+import VisitorAndRecoveryOnboardingLogin from "../screens/Onboarding/VisitorAndRecoveryOnboardingLogin.jsx";
 
 const Stack = createNativeStackNavigator();
 
 const AuthStack = () => {
   return (
     <Stack.Navigator
-      initialRouteName="Onboarding"
+      initialRouteName="visitor-recovery-onboarding-login"
 
 
       screenOptions={{
@@ -65,6 +66,10 @@ const AuthStack = () => {
         options={{
           headerShown: false,
         }}
+      />
+        <Stack.Screen
+        name="visitor-recovery-onboarding-login"
+        component={VisitorAndRecoveryOnboardingLogin}
       />
 
 
