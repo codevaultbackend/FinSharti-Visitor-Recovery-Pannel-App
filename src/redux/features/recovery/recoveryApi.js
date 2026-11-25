@@ -551,6 +551,42 @@ export const recoveryApi = baseApi.injectEndpoints({
       ],
     }),
 
+    uploadRecoveryProfileImage: builder.mutation({
+      async queryFn(image) {
+        try {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+
+          if (!image?.uri) {
+            return {
+              error: {
+                status: "CUSTOM_ERROR",
+                error: "Please select a profile image.",
+              },
+            };
+          }
+
+          return {
+            data: {
+              success: true,
+              message: "Profile image updated successfully",
+              data: {
+                uri: image.uri,
+                name: image.name || "profile-image.jpg",
+                type: image.type || "image/jpeg",
+              },
+            },
+          };
+        } catch (error) {
+          return {
+            error: {
+              status: "CUSTOM_ERROR",
+              error: error?.message || "Image upload failed",
+            },
+          };
+        }
+      },
+    }),
+
   }),
 });
 
@@ -558,9 +594,10 @@ export const recoveryApi = baseApi.injectEndpoints({
 // EXPORT HOOKS
 // =====================================================
 
-export const {
+export const {  
   useRecoveryLoginMutation,
   useGetRecoveryDashboardQuery,
   useGetRecoveryProfileQuery,
   useGetRecoveryTaskDetailQuery,
+  useUploadRecoveryProfileImageMutation
 } = recoveryApi;

@@ -13,8 +13,9 @@ import {
 } from "lucide-react-native";
 
 import LinearGradient from "react-native-linear-gradient";
+import { theme } from "../../theme";
 
-import { theme } from "../../../../theme";
+ 
 
 const CommonInfoCard = ({
   variant = "standard",

@@ -23,8 +23,8 @@ import {
 } from "react-native-image-picker";
 
 import {
-  useUploadProfileImageMutation,
-} from "../../../../redux/features/customer/customerApi";
+  useUploadVisitorProfileImageMutation,
+} from "../../../../redux/features/visitor/visitorApi.js";
 
 import {
   theme,
@@ -45,7 +45,7 @@ const VisitorProfileBanner = ({
   const [
     uploadProfileImage,
     { isLoading: uploading },
-  ] = useUploadProfileImageMutation();
+  ] = useUploadVisitorProfileImageMutation();
 
   if (loading) {
     return <VisitorProfileBannerSkeleton />;

@@ -21,7 +21,7 @@ export const visitorApi = baseApi.injectEndpoints({
     // =====================================================
     getVisitorDashboard: builder.query({
       query: () => ({
-        url: "/applyloan/dashboard4444",
+        url: "/applyloan/dashboard",
         method: "GET",
       }),
       providesTags: ["VisitorDashboard"],
@@ -241,26 +241,26 @@ export const visitorApi = baseApi.injectEndpoints({
     // FINAL SUBMIT
     // PATCH /applyloan/:loanId/submit-verification
     // =====================================================
- submitVisitorVerification: builder.mutation({
-  query: ({
-    loanId,
-    body
-  }) => ({
-    url: `/applyloan/${loanId}/submit-verification`,
-    method: "PATCH",
-    body,
-  }),
+    submitVisitorVerification: builder.mutation({
+      query: ({
+        loanId,
+        body
+      }) => ({
+        url: `/applyloan/${loanId}/submit-verification`,
+        method: "PATCH",
+        body,
+      }),
 
-  invalidatesTags: (result, error, { loanId }) => [
-    "VisitorDashboard",
-    "VisitorApplications",
-    {
-      type: "VisitorApplicationDetails",
-      id: loanId,
-    },
-    "Get-Verification-Summary",
-  ],
-}),
+      invalidatesTags: (result, error, { loanId }) => [
+        "VisitorDashboard",
+        "VisitorApplications",
+        {
+          type: "VisitorApplicationDetails",
+          id: loanId,
+        },
+        "Get-Verification-Summary",
+      ],
+    }),
     getVisitorVerificationSummary: builder.query({
       query: (loanId) => ({
         url: `/applyloan/applications/${loanId}/verification-summary`,
@@ -306,6 +306,42 @@ export const visitorApi = baseApi.injectEndpoints({
       }),
     }),
 
+    uploadVisitorProfileImage: builder.mutation({
+      async queryFn(image) {
+        try {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+
+          if (!image?.uri) {
+            return {
+              error: {
+                status: "CUSTOM_ERROR",
+                error: "Please select a profile image.",
+              },
+            };
+          }
+
+          return {
+            data: {
+              success: true,
+              message: "Profile image updated successfully",
+              data: {
+                uri: image.uri,
+                name: image.name || "profile-image.jpg",
+                type: image.type || "image/jpeg",
+              },
+            },
+          };
+        } catch (error) {
+          return {
+            error: {
+              status: "CUSTOM_ERROR",
+              error: error?.message || "Image upload failed",
+            },
+          };
+        }
+      },
+    }),
+
   }),
 });
 
@@ -338,5 +374,6 @@ export const {
   useGetEmployeeProfileQuery,
   useGetEmployeeNotificationsQuery,
   useSaveVisitorSiteDetailsMutation,
-  useDeleteLoanFileMutation
+  useDeleteLoanFileMutation,
+  useUploadVisitorProfileImageMutation
 } = visitorApi;

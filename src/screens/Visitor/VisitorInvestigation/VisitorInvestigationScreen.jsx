@@ -30,9 +30,7 @@ import {
 
 import BackButtonLinerGradint from "../../../components/common/BackButton/BackButtonLinerGradint.jsx";
 
-import CommonInfoCard from "../../../screens/Loan/LoanApply/commonComponent/CommonInfoCard";
-
-import StepProgress from "../../../screens/Loan/LoanApply/commonComponent/StepProgress";
+import CommonInfoCard from "../../../components/common/CommonInfoCard.jsx";
 
 import InvestigationBottomBar from "./steps/InvestigationBottomBar.jsx";
 

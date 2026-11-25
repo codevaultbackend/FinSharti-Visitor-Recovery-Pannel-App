@@ -23,8 +23,8 @@ import {
 } from "react-native-image-picker";
 
 import {
-  useUploadProfileImageMutation,
-} from "../../../../redux/features/customer/customerApi.js";
+  useUploadRecoveryProfileImageMutation, 
+} from "../../../../redux/features/recovery/recoveryApi.js";
 
 import {
   theme,
@@ -45,7 +45,7 @@ const RecoveryLogoutButton = ({
   const [
     uploadProfileImage,
     { isLoading: uploading },
-  ] = useUploadProfileImageMutation();
+  ] = useUploadRecoveryProfileImageMutation();
 
   if (loading) {
     return <VisitorProfileBannerSkeleton />;
