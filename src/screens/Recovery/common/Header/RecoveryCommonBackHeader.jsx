@@ -82,7 +82,7 @@ const RecoveryCommonBackHeader = ({
             left: 65,
             right: 65,
             textAlign: "center",
-            fontSize: 19,
+            fontSize: 20,
             color: "#111827",
             fontFamily: theme.fonts.bold,
           }}

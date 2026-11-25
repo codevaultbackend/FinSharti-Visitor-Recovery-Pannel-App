@@ -32,8 +32,8 @@ const VisitorHelpSupportHeader = ({
         style={{
           position: "absolute",
           left: theme.spacing.xxl,
-          width: 52,
-          height: 52,
+          width: 45,
+          height: 45,
           borderRadius: 26,
           backgroundColor: theme.colors.white,
           alignItems: "center",

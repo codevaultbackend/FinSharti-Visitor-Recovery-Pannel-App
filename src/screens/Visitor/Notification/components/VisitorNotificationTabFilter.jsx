@@ -49,6 +49,7 @@ const VisitorNotificationTabFilter = ({
         contentContainerStyle={{
           paddingHorizontal: 16,
           gap: 10,
+          paddingBottom:8
         }}
       >
         {filters.map((filter) => {

@@ -28,77 +28,12 @@ const VisitorProfileHeader = ({
     <View
       style={{
         alignItems: "center",
-        // paddingTop: insets.top,
+ 
         
       }}
     >
 
-      {/* HEADER */}
-
-      <View
-        style={{
-          width: "100%",
-          flexDirection: "row",
-          alignItems: "center",
-          marginBottom: 22,
-          paddingHorizontal: 16,
-        }}
-      >
-        {/* BACK BUTTON */}
-
-        <TouchableOpacity
-          onPress={onBack}
-          style={{
-            width: 50,
-            height: 50,
-            borderRadius: 30,
-            backgroundColor: "#FFFFFF",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Ionicons
-            name="arrow-back"
-            size={25}
-            color="#111827"
-          />
-        </TouchableOpacity>
-
-        {/* CENTER TITLE */}
-
-        <View
-          style={{
-            flex: 1,
-            alignItems: "center",
-            justifyContent: "center",
-            marginRight: 10,
-            
-          }}
-        >
-          <Text
-            style={{
-              fontSize: 21,
-              fontFamily: theme.fonts.semiBold,
-              color: "#111827",
-              textAlign: "center",
-            }}
-          >
-            Personal Information
-          </Text>
-
-          <Text
-            style={{
-              fontSize: 14,
-              fontFamily: theme.fonts.regular,
-              color: "#667085",
-              marginTop: 3,
-              textAlign: "center",
-            }}
-          >
-            Your Profile Details
-          </Text>
-        </View>
-      </View>
+  
 
       {/* PROFILE IMAGE */}
 

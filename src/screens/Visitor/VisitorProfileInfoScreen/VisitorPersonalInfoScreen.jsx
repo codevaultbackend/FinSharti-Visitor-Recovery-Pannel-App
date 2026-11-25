@@ -12,6 +12,7 @@ import {
   RefreshControl,
   ActivityIndicator,
   Text,
+  TouchableOpacity,
 } from "react-native";
 
 import {
@@ -42,7 +43,7 @@ import VisitorSaveChangesButton from "./components/VisitorSaveChangesButton";
 
 // NEW: Common sync progress component
 import VisitorProfileSyncProgress from "../VisitorCommonComponent/VisitorProfileSyncProgress/VisitorProfileSyncProgress";
-
+import Ionicons from "@react-native-vector-icons/ionicons";
 const VisitorPersonalInfoScreen = () => {
 
   const navigation = useNavigation();
@@ -232,70 +233,145 @@ const VisitorPersonalInfoScreen = () => {
           {/* PROFILE CONTENT */}
           {/* ================================================= */}
 
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={handleRefresh}
-                colors={[
-                  theme.colors.primary500,
-                ]}
-                tintColor={
-                  theme.colors.primary500
-                }
-              />
-            }
-            contentContainerStyle={{
-              paddingBottom: 20,
+
+          <>
+
+    {/* HEADER */}
+
+      <View
+        style={{
+          width: "100%",
+          flexDirection: "row",
+          alignItems: "flex-start",
+          marginBottom: 10,
+          paddingTop:2,
+          paddingHorizontal: 16,
+
+        
+        }}
+      >
+        {/* BACK BUTTON */}
+
+        <TouchableOpacity
+          onPress={()=>{() => navigation.goBack()}}
+          style={{
+            width: 45,
+            height: 45,
+            borderRadius: 30,
+            backgroundColor: "#FFFFFF",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Ionicons
+            name="arrow-back"
+            size={25}
+            color="#111827"
+          />
+        </TouchableOpacity>
+
+        {/* CENTER TITLE */}
+
+        <View
+          style={{
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            marginRight: 10,
+            
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 21,
+              fontFamily: theme.fonts.semiBold,
+              color: "#111827",
+              textAlign: "center",
             }}
           >
-            <View style={{ paddingHorizontal: theme.spacing.lg }}>
+            Personal Information
+          </Text>
 
-              {/* PROFILE SYNC PROGRESS */}
+          <Text
+            style={{
+              fontSize: 14,
+              fontFamily: theme.fonts.regular,
+              color: "#667085",
+              marginTop: 3,
+              textAlign: "center",
+            }}
+          >
+            Your Profile Details
+          </Text>
+        </View>
+      </View>
 
-              <VisitorProfileSyncProgress
-                visible={refreshing}
-                title="Syncing Profile"
-                description="Updating your latest profile information..."
-              />
-            </View>
-
-
-            {/* PROFILE HEADER */}
-
-            <VisitorProfileHeader
-              profile={profile}
-              onBack={() => navigation.goBack()}
-              onCameraPress={handleCameraPress}
-            />
-
-            {/* PROFILE CARDS */}
-
-            <View
-              style={{
-                paddingHorizontal: 16,
-                marginTop: 16,
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={handleRefresh}
+                  colors={[
+                    theme.colors.primary500,
+                  ]}
+                  tintColor={
+                    theme.colors.primary500
+                  }
+                />
+              }
+              contentContainerStyle={{
+                paddingBottom: 20,
               }}
             >
+              <View style={{ paddingTop:10, paddingHorizontal: theme.spacing.lg }}>
 
-              <VisitorBasicInformationCard
-                profile={basicInformation}
+                {/* PROFILE SYNC PROGRESS */}
+
+                <VisitorProfileSyncProgress
+                  visible={refreshing}
+                  title="Syncing Profile"
+                  description="Updating your latest profile information..."
+                />
+              </View>
+
+
+
+
+              {/* PROFILE HEADER */}
+
+              <VisitorProfileHeader
+                profile={profile}
+                onBack={() => navigation.goBack()}
+                onCameraPress={handleCameraPress}
               />
 
-              <VisitorContactDetailsCard
-                profile={contactDetails}
-              />
+              {/* PROFILE CARDS */}
 
-              <VisitorCurrentAddressCard
-                profile={residentialAddress}
-              />
+              <View
+                style={{
+                  paddingHorizontal: 16,
+                  marginTop: 16,
+                }}
+              >
 
-            </View>
+                <VisitorBasicInformationCard
+                  profile={basicInformation}
+                />
 
-          </ScrollView>
+                <VisitorContactDetailsCard
+                  profile={contactDetails}
+                />
 
+                <VisitorCurrentAddressCard
+                  profile={residentialAddress}
+                />
+
+              </View>
+
+            </ScrollView>
+          </>
           {/* SAVE BUTTON */}
 
         </>

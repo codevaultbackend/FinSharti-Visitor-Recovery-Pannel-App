@@ -514,73 +514,82 @@ const VisitorNotificationScreen = () => {
 
       {/* HEADER */}
 
-      <View
-        style={{
-          height: 68,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          paddingHorizontal: 16,
-          backgroundColor: "#F5F7F7",
-          marginTop: inset.top+theme.spacing.sm,
-          marginBottom: theme.spacing.sm, 
-        }}
-      >
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => navigation.goBack()}
-          style={{
-            position: "absolute",
-            left: 16,
-            width: 52,
-            height: 52,
-            borderRadius: 30,
-            backgroundColor: theme.colors.white,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Ionicons
-            name="arrow-back"
-            size={25}
-            color={theme.colors.black}
-          />
-        </TouchableOpacity>
+     {/* HEADER */}
 
-        <Text
-          style={{
-            fontSize: theme.typography.h3,
-            lineHeight: theme.lineHeight.h3,
-            fontFamily: theme.fonts.semiBold,
-            color: theme.colors.black,
-          }}
-        >
-          Notification
-        </Text>
+<View
+  style={{
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    backgroundColor: "#F5F7F7",
+    marginTop: inset.top + theme.spacing.sm,
+    marginBottom: theme.spacing.lg,
+  }}
+>
+  {/* LEFT: BACK BUTTON */}
+  <TouchableOpacity
+    activeOpacity={0.8}
+    onPress={() => navigation.goBack()}
+    style={{
+      width: 45,
+      height: 45,
+      borderRadius: 30,
+      backgroundColor: theme.colors.white,
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <Ionicons
+      name="arrow-back"
+      size={25}
+      color={theme.colors.black}
+    />
+  </TouchableOpacity>
 
-        <TouchableOpacity
-          activeOpacity={0.7}
-          onPress={() => {
-            console.log(
-              "Mark all as read API is not available yet."
-            );
-          }}
-          style={{
-            position: "absolute",
-            right: 16,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: theme.typography.caption,
-              fontFamily: theme.fonts.medium,
-              color: theme.colors.primary500,
-            }}
-          >
-            Mark all as read
-          </Text>
-        </TouchableOpacity>
-      </View>
+  {/* CENTER: TITLE */}
+  <View
+    style={{
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <Text
+      style={{
+        fontSize: theme.typography.h3,
+        lineHeight: theme.lineHeight.h3,
+        fontFamily: theme.fonts.semiBold,
+        color: theme.colors.black,
+      }}
+    >
+      Notification
+    </Text>
+  </View>
+
+  {/* RIGHT: MARK ALL READ */}
+  <TouchableOpacity
+    activeOpacity={0.7}
+    onPress={() => {
+      console.log(
+        "Mark all as read API is not available yet."
+      );
+    }}
+    style={{
+      alignItems: "flex-end",
+      justifyContent: "center",
+    }}
+  >
+    <Text
+      style={{
+        fontSize: theme.typography.caption,
+        fontFamily: theme.fonts.medium,
+        color: theme.colors.primary500,
+      }}
+    >
+      Mark all as read
+    </Text>
+  </TouchableOpacity>
+</View>
 
       {/* FILTER */}
 
@@ -666,7 +675,7 @@ const VisitorNotificationScreen = () => {
 
           contentContainerStyle={{
             paddingHorizontal: 16,
-            paddingTop: 4,
+             
             paddingBottom: 40,
             flexGrow:
               groupedNotifications.length === 0

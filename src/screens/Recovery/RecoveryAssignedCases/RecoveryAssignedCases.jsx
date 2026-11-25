@@ -159,11 +159,8 @@ const RecoveryAssignedCases = () => {
   // ===================================================
 
   const handleBack = useCallback(() => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      navigation.navigate("Home");
-    }
+    
+     
   }, [navigation]);
 
   // ===================================================
@@ -401,7 +398,7 @@ const RecoveryAssignedCases = () => {
       <View style={{ marginBottom: 5 }}>
         <RecoveryCommonBackHeader
           title="Assigned Cases"
-          onBack={handleBack}
+          onBackPress={()=>{navigation.goBack()}}
           onNotificationPress={handleNotificationPress}
           unreadCount={0}
         />

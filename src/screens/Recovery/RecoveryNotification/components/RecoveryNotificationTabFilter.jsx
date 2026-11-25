@@ -48,6 +48,7 @@ const RecoveryNotificationTabFilter = ({
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{
           paddingHorizontal: 16,
+          paddingBottom:8,
           gap: 10,
         }}
       >

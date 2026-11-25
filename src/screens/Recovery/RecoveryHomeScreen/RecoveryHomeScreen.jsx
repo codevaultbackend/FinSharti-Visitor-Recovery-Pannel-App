@@ -157,7 +157,7 @@ const RecoveryHomeScreen = () => {
   // =====================================================
 
   const handleSeeAll = useCallback(() => {
-    navigation.navigate("recovery-cases-screen");
+    navigation.navigate("History");
   }, [navigation]);
 
   // =====================================================

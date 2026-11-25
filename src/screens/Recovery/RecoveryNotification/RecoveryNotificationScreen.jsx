@@ -37,6 +37,7 @@ import RecoveryNotificationTabFilter from "./components/RecoveryNotificationTabF
 import RecoveryNotificationCard from "./components/RecoveryNotificationCard";
 import RecoveryNotificationSkeleton from "./components/RecoveryNotificationSkeleton";
 import RecoveryNotificationEmptyState from "./components/RecoveryNotificationEmptyState";
+import RecoveryCommonBackHeader from "../common/Header/RecoveryCommonBackHeader";
 
 const LIMIT = 20;
 
@@ -69,7 +70,7 @@ const getDateGroup = (dateString) => {
 
   const diffDays = Math.floor(
     (todayStart.getTime() - dateStart.getTime()) /
-      (1000 * 60 * 60 * 24)
+    (1000 * 60 * 60 * 24)
   );
 
   if (diffDays <= 0) return "TODAY";
@@ -514,72 +515,17 @@ const RecoveryNotificationScreen = () => {
 
       {/* HEADER */}
 
-      <View
-        style={{
-          height: 68,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          paddingHorizontal: 16,
-          backgroundColor: "#F5F7F7",
-          marginTop: inset.top+theme.spacing.sm,
-          marginBottom: theme.spacing.sm, 
-        }}
-      >
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => navigation.goBack()}
-          style={{
-            position: "absolute",
-            left: 16,
-            width: 52,
-            height: 52,
-            borderRadius: 30,
-            backgroundColor: theme.colors.white,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Ionicons
-            name="arrow-back"
-            size={25}
-            color={theme.colors.black}
-          />
-        </TouchableOpacity>
 
-        <Text
-          style={{
-            fontSize: theme.typography.h3,
-            lineHeight: theme.lineHeight.h3,
-            fontFamily: theme.fonts.semiBold,
-            color: theme.colors.black,
-          }}
-        >
-          Notification
-        </Text>
 
-        <TouchableOpacity
-          activeOpacity={0.7}
-          onPress={() => {
-            console.log(
-              "Mark all as read API is not available yet."
-            );
+      <View style={{ paddingBottom: theme.spacing.lg }}>
+        {/* HEADER + CONTENT */}
+        <RecoveryCommonBackHeader
+          showNotification={false}
+          title="Notification"
+          onBackPress={() => {
+            navigation.goBack();
           }}
-          style={{
-            position: "absolute",
-            right: 16,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: theme.typography.caption,
-              fontFamily: theme.fonts.medium,
-              color: theme.colors.primary500,
-            }}
-          >
-            Mark all as read
-          </Text>
-        </TouchableOpacity>
+        />
       </View>
 
       {/* FILTER */}
@@ -666,7 +612,7 @@ const RecoveryNotificationScreen = () => {
 
           contentContainerStyle={{
             paddingHorizontal: 16,
-            paddingTop: 4,
+            
             paddingBottom: 40,
             flexGrow:
               groupedNotifications.length === 0
@@ -689,6 +635,5 @@ const RecoveryNotificationScreen = () => {
 export default RecoveryNotificationScreen;
 
 
- 
- 
- 
+
+

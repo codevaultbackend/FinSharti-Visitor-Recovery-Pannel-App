@@ -3,13 +3,14 @@ import React, {
   useCallback,
   useRef,
 } from "react";
+
 import {
   Image,
   Pressable,
   Text,
   View,
 } from "react-native";
-import MaterialIcons from "@react-native-vector-icons/material-icons";
+
 import LinearGradient from "react-native-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -18,40 +19,50 @@ import FloatingLoanApplicationCarousel from "./FloatingLoanApplicationCarousel.j
 
 import { useBottomTabHeight } from "./BottomTabHeightContext.jsx";
 
+// =====================================================
+// PNG TAB ICONS
+// =====================================================
+
 const ICON_BY_ROUTE = {
-  Home: "home",
-  Loan: "donut-large",
-  History: "credit-card",
-  Profile: "person-outline",
-  "G.scheme": "account-balance-wallet",
-  "Government Scheme": "account-balance-wallet",
-  "Government Schemes": "account-balance-wallet",
+  Home: require("../navigation/assets/hometab.png"),
+  History: require("../navigation/assets/historytab.png"),
+  Profile: require("../navigation/assets/profiletab.png"),
 };
 
-const getIconName = routeName => {
+const getIconSource = (routeName) => {
   if (ICON_BY_ROUTE[routeName]) {
     return ICON_BY_ROUTE[routeName];
   }
 
   const normalized = String(routeName || "").toLowerCase();
 
-  if (normalized.includes("home")) return "home";
-  if (normalized.includes("loan")) return "donut-large";
-  if (normalized.includes("history")) return "credit-card";
-  if (normalized.includes("scheme")) return "account-balance-wallet";
-  if (normalized.includes("profile")) return "person-outline";
+  if (normalized.includes("home")) {
+    return ICON_BY_ROUTE.Home;
+  }
 
-  return "circle";
+  if (normalized.includes("history")) {
+    return ICON_BY_ROUTE.History;
+  }
+
+  if (normalized.includes("profile")) {
+    return ICON_BY_ROUTE.Profile;
+  }
+
+  return ICON_BY_ROUTE.Home;
 };
 
+// =====================================================
+// CUSTOM TAB BAR
+// =====================================================
+
 export default function FinsaarthiCustomTabBar({
-   state,
+  state,
   navigation,
   loanApplications = [],
   onLoanApplicationPress,
   isHomeScreen = false,
-    isVisitor = false,
-    isRecovery =false
+  isVisitor = false,
+  isRecovery = false,
 }) {
   const insets = useSafeAreaInsets();
 
@@ -61,14 +72,22 @@ export default function FinsaarthiCustomTabBar({
 
   const lastHeightRef = useRef(0);
 
+  // ===================================================
+  // TAB WIDTH
+  // ===================================================
+
   const tabWidth = useMemo(() => {
     const count = Math.max(routes.length, 1);
 
     return `${100 / count}%`;
   }, [routes.length]);
 
+  // ===================================================
+  // TAB BAR HEIGHT
+  // ===================================================
+
   const handleTabBarLayout = useCallback(
-    event => {
+    (event) => {
       const measuredHeight = Math.ceil(
         event.nativeEvent.layout.height,
       );
@@ -85,9 +104,13 @@ export default function FinsaarthiCustomTabBar({
     [setHeight],
   );
 
-  const handleTabPress = route => {
+  // ===================================================
+  // TAB PRESS
+  // ===================================================
+
+  const handleTabPress = (route) => {
     const index = routes.findIndex(
-      item => item.key === route.key,
+      (item) => item.key === route.key,
     );
 
     const event = navigation.emit({
@@ -104,6 +127,10 @@ export default function FinsaarthiCustomTabBar({
     }
   };
 
+  // ===================================================
+  // UI
+  // ===================================================
+
   return (
     <View
       pointerEvents="box-none"
@@ -114,18 +141,19 @@ export default function FinsaarthiCustomTabBar({
         right: 0,
         bottom: 0,
         width: "100%",
-        
       }}
     >
-{/* Floating carousel: Customer Home only */}
-{isHomeScreen && (!isVisitor && !isRecovery) && (
-  <FloatingLoanApplicationCarousel
-    items={loanApplications}
-    onContinue={onLoanApplicationPress}
-  />
-)}
+      {/* FLOATING CAROUSEL: CUSTOMER HOME ONLY */}
 
-      {/* White bottom area behind the floating black tab */}
+      {isHomeScreen && (!isVisitor && !isRecovery) && (
+        <FloatingLoanApplicationCarousel
+          items={loanApplications}
+          onContinue={onLoanApplicationPress}
+        />
+      )}
+
+      {/* WHITE BOTTOM AREA */}
+
       <View
         style={{
           width: "100%",
@@ -136,6 +164,7 @@ export default function FinsaarthiCustomTabBar({
         }}
       >
         {/* BLACK FLOATING TAB */}
+
         <LinearGradient
           colors={[
             "#101010cf",
@@ -143,12 +172,7 @@ export default function FinsaarthiCustomTabBar({
             "#1f1f1fcd",
             "#242424c5",
           ]}
-          locations={[
-            0,
-            0.35,
-            0.70,
-            1,
-          ]}
+          locations={[0, 0.35, 0.70, 1]}
           start={{
             x: 0.5,
             y: 0,
@@ -169,6 +193,8 @@ export default function FinsaarthiCustomTabBar({
             position: "relative",
           }}
         >
+          {/* NOISE TEXTURE */}
+
           <Image
             source={require("./assets/bottom-tab-noise.png")}
             resizeMode="cover"
@@ -196,11 +222,7 @@ export default function FinsaarthiCustomTabBar({
               "rgba(208,208,208,0.10)",
               "rgba(255,255,255,0)",
             ]}
-            locations={[
-              0,
-              0.45,
-              1,
-            ]}
+            locations={[0, 0.45, 1]}
             start={{
               x: 1,
               y: 1,
@@ -229,8 +251,7 @@ export default function FinsaarthiCustomTabBar({
               left: 0,
               right: 0,
               height: 1,
-              backgroundColor:
-                "rgba(255,255,255,0.60)",
+              backgroundColor: "rgba(255,255,255,0.60)",
             }}
           />
 
@@ -244,26 +265,21 @@ export default function FinsaarthiCustomTabBar({
               left: 0,
               right: 0,
               height: 1,
-              backgroundColor:
-                "rgba(255,255,255,0.30)",
+              backgroundColor: "rgba(255,255,255,0.30)",
             }}
           />
 
-          {/* TABS */}
+          {/* TABS - ONLY HOME, HISTORY, PROFILE */}
 
           {routes.map((route, index) => {
-            const isFocused =
-              state.index === index;
+            const isFocused = state.index === index;
 
-            const iconName =
-              getIconName(route.name);
+            const iconSource = getIconSource(route.name);
 
             return (
               <Pressable
                 key={route.key}
-                onPress={() =>
-                  handleTabPress(route)
-                }
+                onPress={() => handleTabPress(route)}
                 accessibilityRole="tab"
                 accessibilityState={{
                   selected: isFocused,
@@ -289,11 +305,7 @@ export default function FinsaarthiCustomTabBar({
                       "rgba(255,128,8,0.16)",
                       "rgba(255,128,8,0)",
                     ]}
-                    locations={[
-                      0,
-                      0.48,
-                      1,
-                    ]}
+                    locations={[0, 0.48, 1]}
                     start={{
                       x: 0.5,
                       y: 0,
@@ -313,16 +325,18 @@ export default function FinsaarthiCustomTabBar({
                   />
                 )}
 
-                {/* ICON */}
+                {/* PNG ICON */}
 
-                <MaterialIcons
-                  name={iconName}
-                  size={24}
-                  color={
-                    isFocused
+                <Image
+                  source={iconSource}
+                  resizeMode="contain"
+                  style={{
+                    width: 24,
+                    height: 24,
+                    tintColor: isFocused
                       ? theme.colors.white
-                      : "#7D8794"
-                  }
+                      : "#7D8794",
+                  }}
                 />
 
                 {/* LABEL */}
@@ -331,27 +345,18 @@ export default function FinsaarthiCustomTabBar({
                   numberOfLines={1}
                   style={{
                     marginTop: 5,
-                    fontSize:
-                      theme.typography.nav,
+                    fontSize: theme.typography.nav,
                     lineHeight: 16,
                     textAlign: "center",
-                    color:
-                      isFocused
-                        ? theme.colors.white
-                        : "#7D8794",
-                    fontFamily:
-                      isFocused
-                        ? theme.fonts.semiBold
-                        : theme.fonts.medium,
+                    color: isFocused
+                      ? theme.colors.white
+                      : "#7D8794",
+                    fontFamily: isFocused
+                      ? theme.fonts.semiBold
+                      : theme.fonts.medium,
                   }}
                 >
-                  {route.name ===
-                  "Government Scheme"
-                    ? "G.scheme"
-                    : route.name ===
-                      "Government Schemes"
-                      ? "G.scheme"
-                      : route.name}
+                  {route.name}
                 </Text>
               </Pressable>
             );

@@ -1,4 +1,3 @@
-
 import React, {
   useState,
   useEffect,
@@ -7,77 +6,71 @@ import React, {
 
 import {
   View,
-  Text,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   StatusBar,
   RefreshControl,
   Animated,
+  ScrollView,
 } from "react-native";
 
-import {
-  SafeAreaView,
-} from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import {
-  useSelector,
-} from "react-redux";
+import { useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
 
-import {
-  theme,
-} from "../../../theme/index.js";
-
-import BackButton from "../../../components/common/BackButton/BackButton.jsx";
+import { theme } from "../../../theme/index.js";
 
 import RecoveryProfileBanner from "./components/RecoveryProfileBanner.jsx";
 
 import VisitorSettingsSection from "./components/RecoverySettingsSection.jsx";
 
 import VisitorLogoutButton from "./components/RecoveryLogoutButton.jsx";
-import RecoveryProfileSyncProgress from "../RecoveryCommonComponent/RecoveryProfileSyncProgress/RecoveryProfileSyncProgress.jsx";
 
-// ===============================================
-// VISITOR PROFILE SYNC
-// ===============================================
+import RecoveryProfileSyncProgress from "../RecoveryCommonComponent/RecoveryProfileSyncProgress/RecoveryProfileSyncProgress.jsx";
 
 import {
   syncVisitorProfile,
 } from "../../../utils/syncVisitorProfile.js";
 
- //  if add api  in this screen  then  chagne this syncvistiorprifle to syncrecoveryprifofile
-
 import {
   useBottomTabHeight,
 } from "../../../navigation/BottomTabHeightContext.jsx";
 
-const RecoveryProfileScreen = () => {
-  const { height: bottomTabHeight } =
-    useBottomTabHeight();
+import RecoveryCommonBackHeader from "../common/Header/RecoveryCommonBackHeader.jsx";
 
-  // =====================================================
-  // VISITOR USER
-  // =====================================================
+// ===============================================
+// RECOVERY PROFILE SCREEN
+// ===============================================
+
+const RecoveryProfileScreen = () => {
+  const navigation = useNavigation();
+
+  const { height: bottomTabHeight } = useBottomTabHeight();
+
+  // ===============================================
+  // RECOVERY USER
+  // ===============================================
 
   const user = useSelector(
     (state) => state.auth?.user
   );
 
-  // =====================================================
+  // ===============================================
   // PROFILE LOADING
-  // =====================================================
+  // ===============================================
 
   const profileLoading = !user;
 
-  // =====================================================
+  // ===============================================
   // REFRESH STATE
-  // =====================================================
+  // ===============================================
 
   const [refreshing, setRefreshing] = useState(false);
 
-  // =====================================================
-  // ANIMATED PROGRESS BAR
-  // =====================================================
+  // ===============================================
+  // ANIMATED PROGRESS
+  // ===============================================
 
   const [progressWidth, setProgressWidth] = useState(0);
 
@@ -108,26 +101,26 @@ const RecoveryProfileScreen = () => {
       animation.stop();
       translateX.stopAnimation();
     };
-  }, [refreshing, progressWidth, translateX]);
+  }, [
+    refreshing,
+    progressWidth,
+    translateX,
+  ]);
 
-  // =====================================================
+  // ===============================================
   // PULL TO REFRESH
-  // =====================================================
+  // ===============================================
 
   const onRefresh = async () => {
     try {
       setRefreshing(true);
 
-      // =========================================
-      // SYNC VISITOR PROFILE
-      // GET /User/my-profile
-      // =========================================
-
+      // SYNC RECOVERY PROFILE
       await syncVisitorProfile();
 
     } catch (error) {
       console.log(
-        "Visitor Profile Refresh Error:",
+        "Recovery Profile Refresh Error:",
         error
       );
     } finally {
@@ -135,18 +128,26 @@ const RecoveryProfileScreen = () => {
     }
   };
 
-  // =====================================================
+  // ===============================================
+  // BACK
+  // ===============================================
+
+  const handleBack = () => {
+    navigation.goBack();
+  };
+
+  // ===============================================
   // SCREEN
-  // =====================================================
+  // ===============================================
 
   return (
     <SafeAreaView
+      edges={['bottom', 'left', 'right']}
       style={{
         flex: 1,
         backgroundColor: "#F6F8F7",
       }}
     >
-
       {/* STATUS BAR */}
 
       <StatusBar
@@ -166,7 +167,6 @@ const RecoveryProfileScreen = () => {
             : "height"
         }
       >
-
         {/* MAIN CONTAINER */}
 
         <View
@@ -175,7 +175,17 @@ const RecoveryProfileScreen = () => {
           }}
         >
 
-          {/* HEADER + CONTENT */}
+          <View style={{ paddingBottom: theme.spacing.lg }}>
+            {/* HEADER + CONTENT */}
+
+            <RecoveryCommonBackHeader
+              showNotification={false}
+              title="Settings"
+              onBackPress={() => {
+                navigation.goBack();
+              }}
+            />
+          </View>
 
           <View
             style={{
@@ -183,12 +193,9 @@ const RecoveryProfileScreen = () => {
               paddingHorizontal: theme.spacing.xxl,
             }}
           >
+            {/* HEADER - NO NOTIFICATION ICON */}
 
-            {/* HEADER */}
 
-            <BackButton
-              title="Settings"
-            />
 
             {/* SCROLLABLE CONTENT */}
 
@@ -212,16 +219,13 @@ const RecoveryProfileScreen = () => {
                   20,
               }}
             >
+              {/* SYNC PROGRESS */}
 
-
-
-
-
-              {/* PROFILE BANNER */}
               <RecoveryProfileSyncProgress
                 visible={refreshing}
               />
 
+              {/* PROFILE BANNER */}
 
               <RecoveryProfileBanner
                 user={user}
@@ -237,21 +241,11 @@ const RecoveryProfileScreen = () => {
               <VisitorLogoutButton />
 
             </ScrollView>
-
           </View>
-
         </View>
-
       </KeyboardAvoidingView>
-
     </SafeAreaView>
   );
 };
 
 export default RecoveryProfileScreen;
-
- 
-
- 
-
- 
