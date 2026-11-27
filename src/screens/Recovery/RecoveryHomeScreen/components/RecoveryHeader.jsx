@@ -179,10 +179,11 @@ const RecoveryHeader = ({
               position: "relative",
             }}
           >
-            <Bell
+    
+               <Bell
               size={23}
-              color="#F04416"
-              fill="#F04416"
+              color="#EA580C"
+              fill="#EA580C"
               strokeWidth={1.8}
             />
 

@@ -648,8 +648,8 @@ const DetailRow = ({
   >
     <View
       style={{
-        width: 42,
-        height: 42,
+        width: 37 ,
+        height:  37,
         borderRadius: 12,
         backgroundColor: "#F6F8FB",
         borderWidth: 1,
@@ -658,7 +658,7 @@ const DetailRow = ({
         justifyContent: "center",
       }}
     >
-      <Icon size={18} color="#52647D" strokeWidth={1.7} />
+      <Icon size={16} color="#52647D" strokeWidth={1.7} />
     </View>
 
     <View style={{ flex: 1, marginLeft: 12 }}>
@@ -666,7 +666,7 @@ const DetailRow = ({
         style={{
           fontSize: 12,
           color: "#8A9DB8",
-          fontFamily: theme.fonts.medium,
+          fontFamily: theme.fonts.bold,
           letterSpacing: 0.2,
         }}
       >
@@ -675,7 +675,7 @@ const DetailRow = ({
 
       <Text
         style={{
-          marginTop: 3,
+    
           fontSize: 15,
           lineHeight: 22,
           color: "#243047",
@@ -994,8 +994,8 @@ const VerificationDetails = ({
 
     );
 
-  } 
-   console.log(loanId, "loanIdloanIdloanIdloanId Investigtaion Detail" )
+  }
+  console.log(loanId, "loanIdloanIdloanIdloanId Investigtaion Detail")
 
   // =====================================================
   // NO LOAN ID
@@ -1027,23 +1027,27 @@ const VerificationDetails = ({
       <View
         style={{
           flexDirection: "row",
-          backgroundColor: "#FFFCFA",
+          alignItems: "center",
+          backgroundColor: "#FFFCF8",
           borderWidth: 1,
-          borderColor: "#FFD0AA",
+          borderColor: "#F1F5F9",
           borderRadius: 17,
           paddingHorizontal: 15,
           paddingVertical: 17,
           marginBottom: 16,
-          marginTop: 15
+          marginTop: 15,
+          justifyContent:"space-between"
         }}
       >
-        <View style={{ flex: 1, minWidth: 0 }}>
+        {/* LEFT SECTION */}
+        <View style={{  minWidth: 0  }}>
           <Text
             style={{
               fontSize: 12,
-              color: "#FF571A",
+              color: "#020202",
               fontFamily: theme.fonts.semiBold,
               marginBottom: 9,
+              
             }}
           >
             VERIFICATION STATUS
@@ -1071,6 +1075,7 @@ const VerificationDetails = ({
                 marginRight: 8,
               }}
             />
+
             <Text
               numberOfLines={1}
               style={{
@@ -1084,21 +1089,25 @@ const VerificationDetails = ({
           </View>
         </View>
 
+        {/* CENTER DIVIDER */}
         <View
           style={{
             width: 1,
+            height: 42,
             borderLeftWidth: 1,
             borderStyle: "dashed",
             borderColor: "#FFD0AA",
-            marginHorizontal: 13,
+            marginHorizontal: 14,
+            alignSelf: "center",
           }}
         />
 
-        <View style={{ flex: 1, minWidth: 0 }}>
+        {/* RIGHT SECTION */}
+        <View style={{    minWidth: 0 }}>
           <Text
             style={{
               fontSize: 12,
-              color: "#FF571A",
+              color: "#000000",
               fontFamily: theme.fonts.semiBold,
               marginBottom: 9,
             }}
@@ -1107,10 +1116,7 @@ const VerificationDetails = ({
           </Text>
 
           <Pressable
-            activeOpacity={0.8}
-            onPress={() => {
-              navigation.navigate("customer-loan-details");
-            }}
+            onPress={() => navigation.navigate("customer-loan-details")}
             style={{
               height: 36,
               borderWidth: 1,
@@ -1121,6 +1127,9 @@ const VerificationDetails = ({
               justifyContent: "center",
               alignItems: "center",
               paddingHorizontal: 8,
+              borderWidth: 1 ,
+             borderColor:"#F1F5F9"
+          
             }}
           >
             <Eye size={15} color="#52647D" />
@@ -1196,7 +1205,7 @@ const VerificationDetails = ({
               navigation.navigate(
                 "visitor-track-application-screen",
                 {
-                    job:  job,
+                  job: job,
                   loanId: loanId,
                 }
               );
@@ -1244,7 +1253,7 @@ const VerificationDetails = ({
           style={{
             fontSize: 13,
             color: "#8A9DB8",
-            fontFamily: theme.fonts.semiBold,
+            fontFamily: theme.fonts.extraBold,
             letterSpacing: 0.3,
           }}
         >
@@ -1255,12 +1264,12 @@ const VerificationDetails = ({
           style={{
             fontSize: 20,
             color: "#151D30",
-            fontFamily: theme.fonts.headingSemiBold,
-            marginTop: 3,
-            marginBottom: 19,
+            fontFamily: theme.fonts.extraBold,
+            
+            marginBottom: 16,
           }}
         >
-          {customerName}
+          {customerName} 
         </Text>
 
         <DetailRow

@@ -367,7 +367,7 @@ const VisitorDashboardScreen = () => {
 
             <View
               style={{
-                marginTop: 8,
+                marginTop: 4,
                 marginBottom: 2,
               }}
             >

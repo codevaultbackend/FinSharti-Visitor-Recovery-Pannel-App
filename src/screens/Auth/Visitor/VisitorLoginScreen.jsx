@@ -1303,26 +1303,7 @@ const VisitorLoginScreen = () => {
 
                         >
 
-                            <Text
-
-                                style={{
-
-                                    fontSize:
-                                        14,
-
-                                    fontFamily:
-                                        theme.fonts.medium,
-
-                                    color:
-                                        "#999999",
-
-                                }}
-
-                            >
-
-                                Need Help ?
-
-                            </Text>
+                           
 
                         </TouchableOpacity>
 

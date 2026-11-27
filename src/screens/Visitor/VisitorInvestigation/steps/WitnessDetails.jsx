@@ -23,6 +23,9 @@ import {
   Plus,
   Trash2,
   Users,
+  UserRound,
+  PhoneCall,
+  UsersRound,
 } from "lucide-react-native";
 
 import {
@@ -2142,6 +2145,8 @@ const WitnessDetails = ({
 
           required
 
+          leftIcon={<UserRound size={16} color="#94A3B8" strokeWidth={1.8} />}
+
           placeholder="Enter witness full name"
 
           value={
@@ -2167,7 +2172,21 @@ const WitnessDetails = ({
           }}
 
           inputContainerStyle={{
-            ...theme.input.inputBorder
+            minHeight: 46,
+            height: 46,
+            backgroundColor: "#FBFCFE",
+            borderWidth: 1,
+            borderColor: "#DCE5F0",
+            borderRadius: 12,
+            paddingHorizontal: 12,
+          }}
+
+          inputStyle={{
+            minHeight: 46,
+            height: 46,
+            fontSize: 14,
+            color: "#1E293B",
+            fontFamily: theme.fonts.medium,
           }}
 
         />
@@ -2182,6 +2201,8 @@ const WitnessDetails = ({
           label="Mobile Number"
 
           required
+
+          leftIcon={<PhoneCall size={16} color="#94A3B8" strokeWidth={1.8} />}
 
           placeholder="Enter 10-digit mobile number"
 
@@ -2215,7 +2236,21 @@ const WitnessDetails = ({
           }}
 
           inputContainerStyle={{
-            ...theme.input.inputBorder
+            minHeight: 46,
+            height: 46,
+            backgroundColor: "#FBFCFE",
+            borderWidth: 1,
+            borderColor: "#DCE5F0",
+            borderRadius: 12,
+            paddingHorizontal: 12,
+          }}
+
+          inputStyle={{
+            minHeight: 46,
+            height: 46,
+            fontSize: 14,
+            color: "#1E293B",
+            fontFamily: theme.fonts.medium,
           }}
 
         />
@@ -2231,7 +2266,9 @@ const WitnessDetails = ({
 
           required
 
-          placeholder="Enter relation"
+          leftIcon={<UsersRound size={16} color="#94A3B8" strokeWidth={1.8} />}
+
+          placeholder="Enter your relation with applicant"
 
           value={
             relation
@@ -2256,7 +2293,21 @@ const WitnessDetails = ({
           }}
 
           inputContainerStyle={{
-            ...theme.input.inputBorder
+            minHeight: 46,
+            height: 46,
+            backgroundColor: "#FBFCFE",
+            borderWidth: 1,
+            borderColor: "#DCE5F0",
+            borderRadius: 12,
+            paddingHorizontal: 12,
+          }}
+
+          inputStyle={{
+            minHeight: 46,
+            height: 46,
+            fontSize: 14,
+            color: "#1E293B",
+            fontFamily: theme.fonts.medium,
           }}
 
         />

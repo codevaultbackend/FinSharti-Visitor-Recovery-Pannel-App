@@ -35,7 +35,10 @@ const RecoveryScheduleCard = ({
   const Icon = ICONS[item?.type] || MapPin;
   const dotColor = COLORS[item?.type] || "#3B82F6";
 
+ 
   return (
+
+
     <TouchableOpacity
       activeOpacity={0.8}
       onPress={() => onPress?.(item)}
@@ -50,6 +53,8 @@ const RecoveryScheduleCard = ({
         flexDirection: "row",
         alignItems: "center",
         marginBottom: 10,
+        borderWidth:1
+       
       }}
     >
       <View
@@ -122,12 +127,14 @@ const RecoveryScheduleCard = ({
 
       <View
         style={{
-          paddingHorizontal: 10,
-          paddingVertical: 7,
+        
+          paddingHorizontal: 11,
+          paddingVertical: 4,
           borderRadius: 9,
           backgroundColor: "#F8FAFC",
           borderWidth: 1,
           borderColor: "#EDF1F5",
+       
         }}
       >
         <Text

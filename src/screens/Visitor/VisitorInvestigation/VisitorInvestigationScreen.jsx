@@ -65,7 +65,7 @@ import KeyboardAvoidingBottomView from "../../../components/common/KeyBoard/Keyb
 
 import WitnessVerificationHero from './components/WitnessVerificationHero.jsx'
 
-
+import WitnessImage from './assets/witnessimage.png'
 // =====================================================
 // CONSTANTS
 // =====================================================
@@ -1973,7 +1973,7 @@ const VisitorInvestigationScreen = ({
                 }
                 imageUri={
                   currentStep === 4
-                    ? "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80"
+                    ?  WitnessImage
                     : undefined
                 }
               />

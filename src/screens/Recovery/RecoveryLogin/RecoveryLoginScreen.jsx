@@ -614,28 +614,7 @@ const RecoveryLoginScreen = () => {
 
             {/* NEED HELP */}
 
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => {
-                // TODO: Recovery Help Flow
-              }}
-              style={{
-                alignItems: "center",
-                justifyContent: "center",
-                paddingVertical: 10,
-                marginTop: 2,
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: 14,
-                  fontFamily: theme.fonts.medium,
-                  color: "#999999",
-                }}
-              >
-                Need Help ?
-              </Text>
-            </TouchableOpacity>
+        
 
           </View>
         </View>

@@ -12,12 +12,12 @@ import {
 } from "react-native";
 
 import LinearGradient from "react-native-linear-gradient";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {useSafeAreaInsets} from "react-native-safe-area-context";
 
-import { theme } from "../theme";
+import {theme} from "../theme";
 import FloatingLoanApplicationCarousel from "./FloatingLoanApplicationCarousel.jsx";
 
-import { useBottomTabHeight } from "./BottomTabHeightContext.jsx";
+import {useBottomTabHeight} from "./BottomTabHeightContext.jsx";
 
 // =====================================================
 // PNG TAB ICONS
@@ -26,10 +26,20 @@ import { useBottomTabHeight } from "./BottomTabHeightContext.jsx";
 const ICON_BY_ROUTE = {
   Home: require("../navigation/assets/hometab.png"),
   History: require("../navigation/assets/historytab.png"),
+  Cases: require("../navigation/assets/historcasestab.png"),
   Profile: require("../navigation/assets/profiletab.png"),
 };
 
-const getIconSource = (routeName) => {
+// =====================================================
+// GET TAB ICON
+// =====================================================
+
+const getIconSource = (routeName, isRecovery = false) => {
+  // Recovery History tab uses Cases icon
+  if (isRecovery && routeName === "History") {
+    return ICON_BY_ROUTE.Cases;
+  }
+
   if (ICON_BY_ROUTE[routeName]) {
     return ICON_BY_ROUTE[routeName];
   }
@@ -41,7 +51,9 @@ const getIconSource = (routeName) => {
   }
 
   if (normalized.includes("history")) {
-    return ICON_BY_ROUTE.History;
+    return isRecovery
+      ? ICON_BY_ROUTE.Cases
+      : ICON_BY_ROUTE.History;
   }
 
   if (normalized.includes("profile")) {
@@ -68,7 +80,7 @@ export default function FinsaarthiCustomTabBar({
 
   const routes = state?.routes ?? [];
 
-  const { setHeight } = useBottomTabHeight();
+  const {setHeight} = useBottomTabHeight();
 
   const lastHeightRef = useRef(0);
 
@@ -78,7 +90,6 @@ export default function FinsaarthiCustomTabBar({
 
   const tabWidth = useMemo(() => {
     const count = Math.max(routes.length, 1);
-
     return `${100 / count}%`;
   }, [routes.length]);
 
@@ -87,7 +98,7 @@ export default function FinsaarthiCustomTabBar({
   // ===================================================
 
   const handleTabBarLayout = useCallback(
-    (event) => {
+    event => {
       const measuredHeight = Math.ceil(
         event.nativeEvent.layout.height,
       );
@@ -97,7 +108,6 @@ export default function FinsaarthiCustomTabBar({
         measuredHeight !== lastHeightRef.current
       ) {
         lastHeightRef.current = measuredHeight;
-
         setHeight(measuredHeight);
       }
     },
@@ -108,9 +118,9 @@ export default function FinsaarthiCustomTabBar({
   // TAB PRESS
   // ===================================================
 
-  const handleTabPress = (route) => {
+  const handleTabPress = route => {
     const index = routes.findIndex(
-      (item) => item.key === route.key,
+      item => item.key === route.key,
     );
 
     const event = navigation.emit({
@@ -119,10 +129,7 @@ export default function FinsaarthiCustomTabBar({
       canPreventDefault: true,
     });
 
-    if (
-      !event.defaultPrevented &&
-      state.index !== index
-    ) {
+    if (!event.defaultPrevented && state.index !== index) {
       navigation.navigate(route.name);
     }
   };
@@ -143,16 +150,21 @@ export default function FinsaarthiCustomTabBar({
         width: "100%",
       }}
     >
-      {/* FLOATING CAROUSEL: CUSTOMER HOME ONLY */}
+      {/* =========================================
+          FLOATING CAROUSEL
+          CUSTOMER HOME ONLY
+      ========================================= */}
 
-      {isHomeScreen && (!isVisitor && !isRecovery) && (
+      {isHomeScreen && !isVisitor && !isRecovery && (
         <FloatingLoanApplicationCarousel
           items={loanApplications}
           onContinue={onLoanApplicationPress}
         />
       )}
 
-      {/* WHITE BOTTOM AREA */}
+      {/* =========================================
+          WHITE BOTTOM AREA
+      ========================================= */}
 
       <View
         style={{
@@ -161,9 +173,12 @@ export default function FinsaarthiCustomTabBar({
           paddingTop: 10,
           paddingHorizontal: 16,
           paddingBottom: Math.max(insets.bottom, 8),
+          alignItems: "center",
         }}
       >
-        {/* BLACK FLOATING TAB */}
+        {/* =========================================
+            FLOATING TAB - BOTH 75%
+        ========================================= */}
 
         <LinearGradient
           colors={[
@@ -173,16 +188,11 @@ export default function FinsaarthiCustomTabBar({
             "#242424c5",
           ]}
           locations={[0, 0.35, 0.70, 1]}
-          start={{
-            x: 0.5,
-            y: 0,
-          }}
-          end={{
-            x: 0.5,
-            y: 1,
-          }}
+          start={{x: 0.5, y: 0}}
+          end={{x: 0.5, y: 1}}
           style={{
-            width: "100%",
+            width: "75%",
+            alignSelf: "center",
             height: 80,
             borderRadius: 24,
             flexDirection: "row",
@@ -193,14 +203,15 @@ export default function FinsaarthiCustomTabBar({
             position: "relative",
           }}
         >
-          {/* NOISE TEXTURE */}
+          {/* =====================================
+              NOISE TEXTURE
+          ===================================== */}
 
           <Image
             source={require("./assets/bottom-tab-noise.png")}
             resizeMode="cover"
             pointerEvents="none"
             style={{
-              borderWidth: 1,
               zIndex: -1,
               position: "absolute",
               top: 0,
@@ -213,7 +224,9 @@ export default function FinsaarthiCustomTabBar({
             }}
           />
 
-          {/* SECOND FIGMA GRADIENT */}
+          {/* =====================================
+              SECOND FIGMA GRADIENT
+          ===================================== */}
 
           <LinearGradient
             pointerEvents="none"
@@ -223,14 +236,8 @@ export default function FinsaarthiCustomTabBar({
               "rgba(255,255,255,0)",
             ]}
             locations={[0, 0.45, 1]}
-            start={{
-              x: 1,
-              y: 1,
-            }}
-            end={{
-              x: 0,
-              y: 0,
-            }}
+            start={{x: 1, y: 1}}
+            end={{x: 0, y: 0}}
             style={{
               position: "absolute",
               left: 0,
@@ -241,7 +248,9 @@ export default function FinsaarthiCustomTabBar({
             }}
           />
 
-          {/* SUBTLE TOP INSET HIGHLIGHT */}
+          {/* =====================================
+              SUBTLE TOP INSET HIGHLIGHT
+          ===================================== */}
 
           <View
             pointerEvents="none"
@@ -255,7 +264,9 @@ export default function FinsaarthiCustomTabBar({
             }}
           />
 
-          {/* SECOND INSET HIGHLIGHT */}
+          {/* =====================================
+              SECOND INSET HIGHLIGHT
+          ===================================== */}
 
           <View
             pointerEvents="none"
@@ -269,12 +280,23 @@ export default function FinsaarthiCustomTabBar({
             }}
           />
 
-          {/* TABS - ONLY HOME, HISTORY, PROFILE */}
+          {/* =====================================
+              TABS
+          ===================================== */}
 
           {routes.map((route, index) => {
             const isFocused = state.index === index;
 
-            const iconSource = getIconSource(route.name);
+            const iconSource = getIconSource(
+              route.name,
+              isRecovery,
+            );
+
+            // Recovery: History tab label = Cases
+            const tabLabel =
+              isRecovery && route.name === "History"
+                ? "Cases"
+                : route.name;
 
             return (
               <Pressable
@@ -295,7 +317,9 @@ export default function FinsaarthiCustomTabBar({
                   paddingBottom: 3,
                 }}
               >
-                {/* SELECTED TAB ORANGE GLOW */}
+                {/* =================================
+                    SELECTED TAB ORANGE GLOW
+                ================================= */}
 
                 {isFocused && (
                   <LinearGradient
@@ -306,14 +330,8 @@ export default function FinsaarthiCustomTabBar({
                       "rgba(255,128,8,0)",
                     ]}
                     locations={[0, 0.48, 1]}
-                    start={{
-                      x: 0.5,
-                      y: 0,
-                    }}
-                    end={{
-                      x: 0.5,
-                      y: 1,
-                    }}
+                    start={{x: 0.5, y: 0}}
+                    end={{x: 0.5, y: 1}}
                     style={{
                       position: "absolute",
                       left: 4,
@@ -325,7 +343,9 @@ export default function FinsaarthiCustomTabBar({
                   />
                 )}
 
-                {/* PNG ICON */}
+                {/* =================================
+                    PNG ICON
+                ================================= */}
 
                 <Image
                   source={iconSource}
@@ -339,10 +359,13 @@ export default function FinsaarthiCustomTabBar({
                   }}
                 />
 
-                {/* LABEL */}
+                {/* =================================
+                    LABEL
+                ================================= */}
 
                 <Text
                   numberOfLines={1}
+                  allowFontScaling={false}
                   style={{
                     marginTop: 5,
                     fontSize: theme.typography.nav,
@@ -356,7 +379,7 @@ export default function FinsaarthiCustomTabBar({
                       : theme.fonts.medium,
                   }}
                 >
-                  {route.name}
+                  {tabLabel}
                 </Text>
               </Pressable>
             );

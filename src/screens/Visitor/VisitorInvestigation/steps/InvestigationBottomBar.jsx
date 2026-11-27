@@ -7,6 +7,7 @@ import {
 import {
   ChevronRight,
   Check,
+    SquarePlay,
 } from "lucide-react-native";
 
 import {
@@ -55,6 +56,10 @@ const InvestigationBottomBar = ({
       return "Save & Continue";
     }
 
+    if (currentStep === 1) {
+      return "Start Investigation";
+    }
+
     return "Next";
   };
 
@@ -64,35 +69,38 @@ const InvestigationBottomBar = ({
   // =====================================================
 
   const getButtonIcon = () => {
+  if (loading) {
+    return null;
+  }
 
-    // Loading ke time icon nahi dikhega
-    if (loading) {
-      return null;
-    }
-
-    // Submit icon
-    if (isLastStep) {
-
-      return (
-        <Check
-          size={18}
-          color={theme.colors.white}
-          strokeWidth={2.3}
-        />
-      );
-
-    }
-
-    // Next icon
+  if (isLastStep) {
     return (
-      <ChevronRight
+      <Check
         size={18}
         color={theme.colors.white}
-        strokeWidth={2.2}
+        strokeWidth={2.3}
       />
     );
+  }
 
-  };
+  if (currentStep === 1) {
+    return (
+      <SquarePlay
+        size={17}
+        color={theme.colors.white}
+        strokeWidth={1.8}
+      />
+    );
+  }
+
+  return (
+    <ChevronRight
+      size={18}
+      color={theme.colors.white}
+      strokeWidth={2.2}
+    />
+  );
+};
 
 
   // =====================================================
@@ -126,7 +134,6 @@ const InvestigationBottomBar = ({
   // SUBMIT VERIFICATION
   // =====================================================
 
-  // Step 6 par sirf Submit button
   if (isLastStep) {
 
     return (
@@ -179,9 +186,11 @@ const InvestigationBottomBar = ({
             height: 50,
           }}
 
-          icon={
+          leftIcon={
             getButtonIcon()
           }
+
+          gradient={true}
 
         />
 
@@ -230,9 +239,7 @@ const InvestigationBottomBar = ({
       }}
     >
 
-      {/* =================================================
-          SAVE DRAFT
-      ================================================= */}
+      {/* SAVE DRAFT */}
 
       {!isFirstStep && (
 
@@ -279,9 +286,7 @@ const InvestigationBottomBar = ({
       )}
 
 
-      {/* =================================================
-          NEXT / SAVE & CONTINUE
-      ================================================= */}
+      {/* NEXT / SAVE & CONTINUE */}
 
       <View
         style={{
@@ -318,9 +323,11 @@ const InvestigationBottomBar = ({
             height: 50,
           }}
 
-          icon={
+          leftIcon={
             getButtonIcon()
           }
+
+          gradient={true}
 
         />
 

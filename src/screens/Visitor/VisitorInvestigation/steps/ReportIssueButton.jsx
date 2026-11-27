@@ -14,7 +14,7 @@ import {
 } from "react-native";
 
 import LinearGradient from "react-native-linear-gradient";
-
+import { ArrowRight } from "lucide-react-native";
 import {
   MessageSquarePlus,
   FileText,
@@ -501,30 +501,30 @@ const ReportIssueButton = ({
   return (
     <>
       {/* REPORT BUTTON */}
-  <TouchableOpacity
-  activeOpacity={0.75}
-  onPress={() => setVisible(true)}
-  accessibilityRole="button"
-  accessibilityLabel="Report an issue"
-  style={[
-    {
-      width: buttonSize,
-      height: buttonSize,
-      borderRadius: buttonSize / 2,
-      backgroundColor: buttonBackgroundColor || colors.white,
-      alignItems: "center",
-      justifyContent: "center",
-      elevation: 3,
-    },
-    buttonStyle,
-  ]}
->
-  <MessageSquarePlus
-    size={iconSize}
-    color={iconColor || orange}
-    strokeWidth={ICON_STROKE_WIDTH}
-  />
-</TouchableOpacity>
+      <TouchableOpacity
+        activeOpacity={0.75}
+        onPress={() => setVisible(true)}
+        accessibilityRole="button"
+        accessibilityLabel="Report an issue"
+        style={[
+          {
+            width: buttonSize,
+            height: buttonSize,
+            borderRadius: buttonSize / 2,
+            backgroundColor: buttonBackgroundColor || colors.white,
+            alignItems: "center",
+            justifyContent: "center",
+            elevation: 3,
+          },
+          buttonStyle,
+        ]}
+      >
+        <MessageSquarePlus
+          size={iconSize}
+          color={iconColor || orange}
+          strokeWidth={ICON_STROKE_WIDTH}
+        />
+      </TouchableOpacity>
 
       {/* REPORT FORM */}
       <NewCustomBottomSheet
@@ -568,7 +568,7 @@ const ReportIssueButton = ({
         }}
         closeButtonStyle={{
           position: "absolute",
-          top: -50,
+          top: -60,
           left: "50%",
           marginLeft: -22,
           width: 44,
@@ -867,62 +867,65 @@ const ReportIssueButton = ({
           </View>
 
           {/* SUBMIT BUTTON */}
-   
-{/* SUBMIT BUTTON */}
-<TouchableOpacity
-  activeOpacity={0.85}
-  onPress={handleSubmit}
-  disabled={submitting}
+
+          {/* SUBMIT BUTTON */}
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={handleSubmit}
+            disabled={submitting}
+            style={{
+              alignSelf: "flex-end",
+              width: 165,
+              height: 41,
+              borderRadius: 9,
+              overflow: "hidden",
+              opacity: submitting ? 0.7 : 1,
+              elevation: 2,
+
+
+            }}
+          >
+        <LinearGradient
+  colors={["#FF7540", "#FF6428"]}
+  start={{ x: 0, y: 0 }}
+  end={{ x: 1, y: 0 }}
   style={{
-    alignSelf: "flex-end",
-    width: 159,
-    height: 41,
-    borderRadius: 9,
-    overflow: "hidden",
-    opacity: submitting ? 0.7 : 1,
-    elevation: 2,
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
   }}
 >
-  <LinearGradient
-    colors={["#FF7540", "#FF6428"]}
-    start={{ x: 0, y: 0 }}
-    end={{ x: 1, y: 0 }}
-    style={{
-      flex: 1,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-    }}
-  >
-    {submitting ? (
-      <ActivityIndicator color="#FFFFFF" size="small" />
-    ) : (
-      <>
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontFamily: theme.fonts.bold,
-            fontSize: 12,
-          }}
-        >
-          Submit Your Report
-        </Text>
+  {submitting ? (
+    <ActivityIndicator color="#FFFFFF" size="small" />
+  ) : (
+    <>
+      <Text
+        style={{
+          color: "#FFFFFF",
+          fontFamily: theme.fonts.bold,
+          fontSize: 12,
+         
+          
+        }}
+      >
+        Submit Your Report
+      </Text>
 
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontSize: 16,
-            fontWeight: "600",
-            marginLeft: 5,
-            marginTop: -1,
-          }}
-        >
-          →
-        </Text>
-      </>
-    )}
-  </LinearGradient>
-</TouchableOpacity>
+   <ArrowRight
+  size={16}
+  color="#FFFFFF"
+  strokeWidth={2}
+  style={{
+    position: "relative",
+    left: 4,
+    top:2,
+  }}
+/>
+    </>
+  )}
+</LinearGradient>
+          </TouchableOpacity>
 
         </ScrollView>
       </NewCustomBottomSheet>

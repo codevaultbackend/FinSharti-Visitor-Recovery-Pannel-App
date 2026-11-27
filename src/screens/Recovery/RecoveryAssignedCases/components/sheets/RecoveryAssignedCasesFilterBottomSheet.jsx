@@ -10,6 +10,8 @@ import {
   TouchableOpacity,
 } from "react-native";
 
+import LinearGradient from "react-native-linear-gradient";
+
 import {
   ClipboardList,
   FileText,
@@ -19,7 +21,7 @@ import {
 import NewCustomBottomSheet
   from "../../../../../components/common/Modal/NewCustomBottomSheet";
 
-import {theme} from "../../../../../theme";
+import { theme } from "../../../../../theme";
 
 // =====================================================
 // CONSTANTS
@@ -28,40 +30,29 @@ import {theme} from "../../../../../theme";
 const PRIMARY = "#FF571A";
 
 const STATUS_OPTIONS = [
-  "Pending PTP",
-  "Overdue",
-  "Active",
-  "Follow-up",
-  "Closed",
-  "Visit Due",
+  { label: "All", value: "All" },
+  { label: "Pending PTP", value: "Pending PTP" },
+  { label: "Overdue", value: "Overdue" },
+  { label: "Active", value: "Active" },
+  { label: "Follow-up", value: "Follow-up" },
+  { label: "Closed", value: "Closed" },
+  { label: "Visit Due", value: "Visit Due" },
 ];
 
 const LOAN_TYPE_OPTIONS = [
-  "Instant loan",
-  "Gold loan",
-  "Personal loan",
-  "Educational loan",
-  "Agriculture loan",
-  "Vehicle loan",
+  { label: "Instant loan", value: "Instant loan" },
+  { label: "Gold loan", value: "Gold loan" },
+  { label: "Personal loan", value: "Personal loan" },
+  { label: "Educational loan", value: "Educational loan" },
+  { label: "Agriculture loan", value: "Agriculture loan" },
+  { label: "Vehicle loan", value: "Vehicle loan" },
 ];
 
 const OVERDUE_OPTIONS = [
-  {
-    label: "0 - 30 Days",
-    value: "0-30",
-  },
-  {
-    label: "31 - 60 Days",
-    value: "31-60",
-  },
-  {
-    label: "61 - 90 Days",
-    value: "61-90",
-  },
-  {
-    label: "90+ Days",
-    value: "90+",
-  },
+  { label: "0 – 30", value: "0-30" },
+  { label: "31 – 60", value: "31-60" },
+  { label: "61 – 90", value: "61-90" },
+  { label: "90+", value: "90+" },
 ];
 
 const INITIAL_FILTERS = {
@@ -85,28 +76,30 @@ const FilterChip = ({
       onPress={onPress}
       style={{
         paddingHorizontal: 15,
-        paddingVertical: 11,
-        borderRadius: 12,
+        paddingVertical: 8,
+        borderRadius: 30,
         borderWidth: 1,
         borderColor: selected
           ? PRIMARY
-          : "#E5EAF0",
+          : "transparent",
         backgroundColor: selected
-          ? "#FFF1E9"
-          : "#FFFFFF",
-        marginRight: 9,
-        marginBottom: 10,
+          ? "#FFF0E6"
+          : "#EFF2F6",
+        marginRight: 6,
+        marginBottom: 8,
+        alignItems: "center",
+        justifyContent: "center",
       }}
     >
       <Text
+        allowFontScaling={false}
         style={{
           fontSize: 13,
-          fontFamily: selected
-            ? theme.fonts.semiBold
-            : theme.fonts.medium,
+          lineHeight: 18,
+          fontFamily: theme.fonts.medium,
           color: selected
             ? PRIMARY
-            : "#475569",
+            : "#344054",
         }}
       >
         {label}
@@ -126,12 +119,13 @@ const FilterSection = ({
   options,
   selectedValues,
   onToggle,
-})  => {
+  allSelected = false,
+}) => {
   return (
     <View
       style={{
         backgroundColor: "#FFFFFF",
-        borderRadius: 20,
+        borderRadius: 22,
         padding: 16,
         marginBottom: 14,
       }}
@@ -144,6 +138,8 @@ const FilterSection = ({
           alignItems: "center",
         }}
       >
+        {/* ICON */}
+
         <View
           style={{
             width: 38,
@@ -156,16 +152,20 @@ const FilterSection = ({
           }}
         >
           <Icon
-            size={18}
+            size={19}
             color={PRIMARY}
             strokeWidth={1.8}
           />
         </View>
 
-        <View style={{flex: 1}}>
+        {/* TITLE */}
+
+        <View style={{ flex: 1 }}>
           <Text
+            allowFontScaling={false}
             style={{
               fontSize: 15,
+              lineHeight: 20,
               color: "#172033",
               fontFamily: theme.fonts.semiBold,
             }}
@@ -174,9 +174,11 @@ const FilterSection = ({
           </Text>
 
           <Text
+            allowFontScaling={false}
             style={{
               marginTop: 3,
               fontSize: 12,
+              lineHeight: 17,
               color: "#718096",
               fontFamily: theme.fonts.regular,
             }}
@@ -193,11 +195,14 @@ const FilterSection = ({
           flexDirection: "row",
           flexWrap: "wrap",
           marginTop: 14,
+          alignItems: "center",
         }}
       >
         {options.map(option => {
           const selected =
-            selectedValues.includes(option.value);
+            option.value === "All"
+              ? allSelected
+              : selectedValues.includes(option.value);
 
           return (
             <FilterChip
@@ -233,11 +238,28 @@ const FilterButton = ({
         backgroundColor: primary
           ? PRIMARY
           : "#FCEDE5",
+        overflow: "hidden",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
+      {primary && (
+        <LinearGradient
+          colors={["#FF995D", "#FF571A"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+          }}
+        />
+      )}
+
       <Text
+        allowFontScaling={false}
         style={{
           fontSize: 14,
           color: primary
@@ -287,7 +309,7 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
     setDraft(previous => {
       const current = previous[key] || [];
 
-      // All status selected
+      // ALL STATUS
       if (key === "statuses" && value === "All") {
         return {
           ...previous,
@@ -320,7 +342,6 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
     };
 
     setDraft(emptyFilters);
-
     onReset?.();
   }, [onReset]);
 
@@ -353,14 +374,24 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
         backgroundColor: "#FFFFFF",
       }}
     >
-      <View style={{flex: 1, marginRight: 8}}>
+      <View
+        style={{
+          flex: 1,
+          marginRight: 8,
+        }}
+      >
         <FilterButton
           title="Reset"
           onPress={handleReset}
         />
       </View>
 
-      <View style={{flex: 1, marginLeft: 8}}>
+      <View
+        style={{
+          flex: 1,
+          marginLeft: 8,
+        }}
+      >
         <FilterButton
           title="Apply Filters"
           primary
@@ -378,7 +409,7 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
     <NewCustomBottomSheet
       visible={visible}
       onClose={onClose}
-      sheetheading="Filter Cases"
+      sheetheading=""
       showHeader
       showDragHandle={false}
       heightPercent={0.69}
@@ -393,7 +424,7 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
         overflow: "visible",
       }}
       headerStyle={{
-        height: 60,
+        height: 0,
         paddingTop: 20,
         paddingBottom: 4,
       }}
@@ -405,9 +436,9 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
         width: 44,
         height: 44,
         borderRadius: 22,
-        backgroundColor: "#000",
+        backgroundColor: "#000000",
         borderWidth: 1,
-        borderColor: "#FFF",
+        borderColor: "#FFFFFF",
         alignItems: "center",
         justifyContent: "center",
         zIndex: 999,
@@ -420,39 +451,56 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
         paddingHorizontal: 16,
         paddingTop: 0,
         paddingBottom: 100,
-       
       }}
       footer={fixedFooter}
     >
       {/* SCROLL CONTENT */}
+
       <View
         style={{
-          paddingTop: 12  ,
+          paddingTop: 12,
           paddingBottom: 20,
         }}
       >
-        <Text
-          style={{
-            color: "#718096",
-            fontSize: 13,
-            fontFamily: theme.fonts.regular,
-            paddingBottom: 13,
-          }}
-        >
-          Refine your search to find the right cases
-        </Text>
+        {/* SUBTITLE */}
+     <View>
+  <Text
+    allowFontScaling={false}
+    style={{
+      color: "#111827",
+      fontFamily: "Manrope-SemiBold",
+      fontSize: 16,
+      lineHeight: 24,
+      letterSpacing: -0.7,
+    }}
+  >
+    Filter Cases
+  </Text>
+
+  <Text
+    allowFontScaling={false}
+    style={{
+      color: "#718096",
+      fontFamily: "Manrope-Regular",
+      fontSize: 14,
+      lineHeight: 20,
+      paddingBottom: 13,
+    }}
+  >
+    Refine your search to find the right cases
+  </Text>
+</View>
+
 
         {/* CASE STATUS */}
 
         <FilterSection
           icon={ClipboardList}
           title="Case Status"
-          subtitle="Filter cases based on their current status"
-          options={STATUS_OPTIONS.map(value => ({
-            label: value,
-            value,
-          }))}
+          subtitle="Filter cases by their current status"
+          options={STATUS_OPTIONS}
           selectedValues={draft.statuses}
+          allSelected={draft.statuses.length === 0}
           onToggle={value =>
             toggleFilter("statuses", value)
           }
@@ -463,11 +511,8 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
         <FilterSection
           icon={FileText}
           title="Loan Type"
-          subtitle="Select the loan category"
-          options={LOAN_TYPE_OPTIONS.map(value => ({
-            label: value,
-            value,
-          }))}
+          subtitle="Filter cases by their loan product type"
+          options={LOAN_TYPE_OPTIONS}
           selectedValues={draft.loanTypes}
           onToggle={value =>
             toggleFilter("loanTypes", value)
@@ -479,7 +524,7 @@ const RecoveryAssignedCasesFilterBottomSheet = ({
         <FilterSection
           icon={CalendarDays}
           title="Overdue Days"
-          subtitle="Filter cases by overdue duration"
+          subtitle="Filter cases by number of overdue days"
           options={OVERDUE_OPTIONS}
           selectedValues={draft.overdueRanges}
           onToggle={value =>

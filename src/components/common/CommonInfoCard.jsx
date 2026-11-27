@@ -1,4 +1,3 @@
-
 import React from "react";
 
 import {
@@ -13,9 +12,7 @@ import {
 } from "lucide-react-native";
 
 import LinearGradient from "react-native-linear-gradient";
-import { theme } from "../../theme";
-
- 
+import {theme} from "../../theme";
 
 const CommonInfoCard = ({
   variant = "standard",
@@ -26,17 +23,18 @@ const CommonInfoCard = ({
 
   title = "Get Ready for Verification",
 
-  description =
-    "Keep your details and documents ready for quick verification.",
+  description = "Keep your details and documents ready for quick verification.",
 
   imageUri,
+
+  imagePositionY = 0,
 }) => {
   const currentProgress =
     progress ?? Math.round((step / totalSteps) * 100);
 
   const safeProgress = Math.max(
     0,
-    Math.min(100, currentProgress)
+    Math.min(100, currentProgress),
   );
 
   // =========================================
@@ -46,12 +44,13 @@ const CommonInfoCard = ({
   const renderProgress = () => (
     <View>
       <Text
+        allowFontScaling={false}
         style={{
           color: "#FFFFFF",
           fontSize: 14,
           fontFamily: theme.fonts.bold,
-        }}
-      >
+          includeFontPadding: false,
+        }}>
         Verification Progress
       </Text>
 
@@ -62,28 +61,31 @@ const CommonInfoCard = ({
           justifyContent: "space-between",
           marginTop: 7,
           marginBottom: 6,
-        }}
-      >
+        }}>
         <Text
+          allowFontScaling={false}
           style={{
             color: "rgba(255,255,255,0.72)",
             fontSize: 12,
             fontFamily: theme.fonts.regular,
-          }}
-        >
+            includeFontPadding: false,
+          }}>
           Step {step} of {totalSteps}
         </Text>
 
         <Text
+          allowFontScaling={false}
           style={{
             color: "rgba(255,255,255,0.78)",
             fontSize: 12,
             fontFamily: theme.fonts.semiBold,
-          }}
-        >
+            includeFontPadding: false,
+          }}>
           {safeProgress}%
         </Text>
       </View>
+
+      {/* PROGRESS TRACK */}
 
       <View
         style={{
@@ -91,8 +93,7 @@ const CommonInfoCard = ({
           borderRadius: 10,
           backgroundColor: "#FFFFFF",
           overflow: "hidden",
-        }}
-      >
+        }}>
         <View
           style={{
             width: `${safeProgress}%`,
@@ -114,22 +115,20 @@ const CommonInfoCard = ({
       <LinearGradient
         colors={["#1D333C", "#14262D"]}
         locations={[0, 1]}
-        start={{ x: 0.5, y: 0 }}
-        end={{ x: 0.5, y: 1 }}
+        start={{x: 0.5, y: 0}}
+        end={{x: 0.5, y: 1}}
         style={{
           borderRadius: 18,
           padding: 16,
           ...theme.shadows.card,
-        }}
-      >
+        }}>
         {/* HEADER */}
 
         <View
           style={{
             flexDirection: "row",
             alignItems: "flex-start",
-          }}
-        >
+          }}>
           {/* ICON */}
 
           <View
@@ -143,9 +142,8 @@ const CommonInfoCard = ({
               alignItems: "center",
               justifyContent: "center",
               marginRight: 16,
-            }}
-          >
-            <View style={{ position: "relative" }}>
+            }}>
+            <View style={{position: "relative"}}>
               <FileText
                 size={27}
                 color="#FF762F"
@@ -159,8 +157,7 @@ const CommonInfoCard = ({
                   top: -3,
                   backgroundColor: "#1D333C",
                   borderRadius: 10,
-                }}
-              >
+                }}>
                 <CircleCheck
                   size={15}
                   color="#FF762F"
@@ -172,27 +169,29 @@ const CommonInfoCard = ({
 
           {/* TITLE */}
 
-          <View style={{ flex: 1 }}>
+          <View style={{flex: 1}}>
             <Text
+              allowFontScaling={false}
               style={{
                 color: "#FFFFFF",
                 fontSize: 16,
                 lineHeight: 21,
                 fontFamily: theme.fonts.bold,
-              }}
-            >
+                includeFontPadding: false,
+              }}>
               {title}
             </Text>
 
             <Text
+              allowFontScaling={false}
               style={{
                 marginTop: 5,
                 color: "rgba(255,255,255,0.70)",
                 fontSize: 12,
                 lineHeight: 17,
                 fontFamily: theme.fonts.medium,
-              }}
-            >
+                includeFontPadding: false,
+              }}>
               {description}
             </Text>
           </View>
@@ -209,7 +208,6 @@ const CommonInfoCard = ({
         />
 
         {renderProgress()}
-
       </LinearGradient>
     );
   }
@@ -226,17 +224,19 @@ const CommonInfoCard = ({
           overflow: "hidden",
           backgroundColor: "#14262D",
           ...theme.shadows.card,
-        }}
-      >
+        }}>
         {/* HERO IMAGE */}
 
         <ImageBackground
-          source={
-            imageUri
-              ? { uri: imageUri }
-              : undefined
-          }
+          source={imageUri}
           resizeMode="cover"
+          imageStyle={{
+            transform: [
+              {
+                translateY: imagePositionY,
+              },
+            ],
+          }}
           style={{
             height: 135,
             justifyContent: "flex-end",
@@ -249,8 +249,7 @@ const CommonInfoCard = ({
           style={{
             backgroundColor: "#14262D",
             padding: 16,
-          }}
-        >
+          }}>
           {renderProgress()}
         </View>
       </View>
@@ -265,14 +264,13 @@ const CommonInfoCard = ({
     return (
       <LinearGradient
         colors={["#1D333C", "#14262D"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+        start={{x: 0, y: 0}}
+        end={{x: 1, y: 1}}
         style={{
           borderRadius: 16,
           padding: 16,
           ...theme.shadows.card,
-        }}
-      >
+        }}>
         {renderProgress()}
       </LinearGradient>
     );

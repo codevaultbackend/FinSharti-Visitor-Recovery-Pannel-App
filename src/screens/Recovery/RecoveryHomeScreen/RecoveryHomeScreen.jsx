@@ -241,6 +241,8 @@ const RecoveryHomeScreen = () => {
   // =====================================================
 
   const renderEmptySchedule = useCallback(() => {
+
+  
     if (isError) {
       return null;
     }

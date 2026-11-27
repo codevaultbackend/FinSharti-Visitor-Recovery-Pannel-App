@@ -62,9 +62,9 @@ const STATUS_CONFIG = {
 
   SUBMITTED: {
     label: "SUBMITTED",
-    background: "#F0F3FF",
-    border: "#D9E0FF",
-    text: "#5145FF",
+    background: "#E7F8EF",
+    border: "#059669",
+    text: "#059669",
   },
 };
 
@@ -460,7 +460,7 @@ const VisitorHomeScreenAndHistoryScreenJobCard = ({
         accessibilityRole="button"
         accessibilityLabel={`View details for ${customerName}`}
         style={{
-          minHeight: 60,
+          minHeight: 53,
           marginTop: 18,
           borderRadius: 15,
           borderWidth: 1,
@@ -479,7 +479,7 @@ const VisitorHomeScreenAndHistoryScreenJobCard = ({
             fontFamily: theme.fonts.medium,
           }}
         >
-          View More
+          View More 
         </Text>
 
         <ArrowRight

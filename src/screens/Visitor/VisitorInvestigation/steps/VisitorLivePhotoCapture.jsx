@@ -582,57 +582,57 @@ const VisitorLivePhotoCapture = ({
   // CORNER FRAME
   // ===================================================
 
-  const CornerFrame = ({ position }) => {
-
-    const base = {
-      position: "absolute",
-      width: 33,
-      height: 33,
-      borderColor: orange,
-    };
-
-    const positions = {
-
-      topLeft: {
-        top: 20,
-        left: 20,
-        borderTopWidth: 4,
-        borderLeftWidth: 4,
-      },
-
-      topRight: {
-        top: 20,
-        right: 20,
-        borderTopWidth: 4,
-        borderRightWidth: 4,
-      },
-
-      bottomLeft: {
-        bottom: 20,
-        left: 20,
-        borderBottomWidth: 4,
-        borderLeftWidth: 4,
-      },
-
-      bottomRight: {
-        bottom: 20,
-        right: 20,
-        borderBottomWidth: 4,
-        borderRightWidth: 4,
-      },
-
-    };
-
-    return (
-      <View
-        style={[
-          base,
-          positions[position],
-        ]}
-      />
-    );
-
+const CornerFrame = ({ position }) => {
+  const base = {
+    position: "absolute",
+    width: 33,
+    height: 33,
+    borderColor: orange,
   };
+
+  const positions = {
+    topLeft: {
+      top: 20,
+      left: 20,
+      borderTopWidth: 4,
+      borderLeftWidth: 4,
+      borderTopLeftRadius: 10,
+    },
+
+    topRight: {
+      top: 20,
+      right: 20,
+      borderTopWidth: 4,
+      borderRightWidth: 4,
+      borderTopRightRadius: 10,
+    },
+
+    bottomLeft: {
+      bottom: 20,
+      left: 20,
+      borderBottomWidth: 4,
+      borderLeftWidth: 4,
+      borderBottomLeftRadius: 10,
+    },
+
+    bottomRight: {
+      bottom: 20,
+      right: 20,
+      borderBottomWidth: 4,
+      borderRightWidth: 4,
+      borderBottomRightRadius: 10,
+    },
+  };
+
+  return (
+    <View
+      style={[
+        base,
+        positions[position],
+      ]}
+    />
+  );
+};
 
   // ===================================================
   // RENDER
@@ -678,7 +678,7 @@ const VisitorLivePhotoCapture = ({
           <Text
             style={{
               flex: 1,
-              color: orange,
+              color: '#E16524',
               fontFamily: theme.fonts.extraBold,
               fontSize: theme.typography.b1,
               marginRight: theme.spacing.sm,
@@ -899,6 +899,8 @@ const VisitorLivePhotoCapture = ({
             justifyContent: "space-between",
             paddingHorizontal: theme.spacing.lg,
             marginTop: theme.spacing.sm,
+      
+          
           }}
         >
 
@@ -914,6 +916,7 @@ const VisitorLivePhotoCapture = ({
                 borderWidth: 2,
                 borderColor: colors.white,
                 backgroundColor: navy,
+               
               }}
             >
               <Image
@@ -946,7 +949,7 @@ const VisitorLivePhotoCapture = ({
             activeOpacity={0.8}
             style={{
               position: "absolute",
-              left: "50%",
+              left: "56%",
               transform: [{ translateX: -39 }],
               width: 79,
               height: 79,
@@ -960,6 +963,8 @@ const VisitorLivePhotoCapture = ({
                 cameraReady && !isCapturing
                   ? 1
                   : 0.65,
+
+                  
             }}
           >
 

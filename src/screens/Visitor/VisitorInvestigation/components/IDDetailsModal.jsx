@@ -52,10 +52,7 @@ const IDDetailsModal = ({
         setIdType,
     ] = useState("");
 
-    const [
-        idNumber,
-        setIdNumber,
-    ] = useState("");
+     
 
     const [
         dropdownVisible,
@@ -75,9 +72,7 @@ const IDDetailsModal = ({
                 initialValues?.idType || ""
             );
 
-            setIdNumber(
-                initialValues?.idNumber || ""
-            );
+             
 
         }
 
@@ -96,8 +91,7 @@ const IDDetailsModal = ({
         const type =
             idType?.trim();
 
-        const number =
-            idNumber?.trim();
+        
 
 
         if (!type) {
@@ -105,9 +99,7 @@ const IDDetailsModal = ({
         }
 
 
-        if (!number) {
-            return;
-        }
+        
 
 
         onContinue?.({
@@ -115,8 +107,7 @@ const IDDetailsModal = ({
             idType:
                 type,
 
-            idNumber:
-                number,
+           
 
         });
 
@@ -124,8 +115,8 @@ const IDDetailsModal = ({
 
 
     const disabled =
-        !idType?.trim() ||
-        !idNumber?.trim();
+        !idType?.trim()  
+        
 
 
     // =====================================================
@@ -369,7 +360,7 @@ const IDDetailsModal = ({
 
 
                     <CommonInput
-                        label="ID Type"
+                        label="Document Type"
                         required
                         placeholder="Enter ID type"
                         value={idType}
@@ -391,32 +382,7 @@ const IDDetailsModal = ({
               ID NUMBER
           ================================================= */}
 
-                    <CommonInput
-                        label="ID Number"
-
-                        required
-
-                        placeholder="Enter ID number"
-
-                        value={
-                            idNumber
-                        }
-
-                        onChangeText={
-                            setIdNumber
-                        }
-
-                        editable={
-                            true
-                        }
-inputContainerStyle={{
-                            ...theme.input.inputBorder
-                        }}
-                        containerStyle={{
-                            marginBottom:
-                                theme.spacing.xl,
-                        }}
-                    />
+                   
 
 
                     {/* =================================================

@@ -25,12 +25,13 @@ const StatCard = ({
   return (
     <View
       style={{
+        
         width: "48.5%",
         minHeight: 156,
         backgroundColor: "#FFFFFF",
         borderRadius: 17,
         padding: 16,
-        marginBottom: 16,
+        marginBottom: 8,
         borderWidth: 0.4,
         borderColor: "#F0F0F0",
         ...theme.shadows.card,
@@ -128,6 +129,7 @@ const VisitorHomeScreenStats = ({
       style={{
         paddingHorizontal: 16,
         paddingTop: 4,
+        
       }}
     >
       <View
@@ -135,6 +137,7 @@ const VisitorHomeScreenStats = ({
           flexDirection: "row",
           flexWrap: "wrap",
           justifyContent: "space-between",
+           
         }}
       >
         {stats.map((item ,index) => (

@@ -116,7 +116,7 @@ const VisitorHomeScreenJobTabs = ({
               adjustsFontSizeToFit
               minimumFontScale={0.9}
               style={{
-                fontSize: 14,
+                fontSize: 16,
                 lineHeight: 20,
                 fontFamily: isActive
                   ? theme.fonts.semiBold

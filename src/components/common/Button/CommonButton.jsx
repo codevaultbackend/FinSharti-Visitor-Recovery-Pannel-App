@@ -7,41 +7,29 @@ import {
   ActivityIndicator,
 } from "react-native";
 
+import LinearGradient from "react-native-linear-gradient";
+
 import { theme } from "../../../theme";
 
 const CommonButton = ({
   title,
-
   onPress,
-
   loading = false,
-
   disabled = false,
-
   variant = "primary",
-
   leftIcon,
-
   rightIcon,
-
   fullWidth = true,
-
   activeOpacity = 0.9,
-
   containerStyle,
-
   textStyle,
-
   loaderColor,
-
+  gradient = false,
 }) => {
-
   const isDisabled = disabled || loading;
 
   const getButtonStyle = () => {
-
     switch (variant) {
-
       case "secondary":
         return {
           backgroundColor: theme.button.secondary.backgroundColor,
@@ -64,9 +52,11 @@ const CommonButton = ({
 
       default:
         return {
-          backgroundColor: isDisabled
-            ? theme.button.disabled.backgroundColor
-            : theme.button.primary.backgroundColor,
+          backgroundColor: gradient
+            ? "transparent"
+            : isDisabled
+              ? theme.button.disabled.backgroundColor
+              : theme.button.primary.backgroundColor,
 
           borderColor: isDisabled
             ? theme.button.disabled.borderColor
@@ -75,13 +65,10 @@ const CommonButton = ({
           borderWidth: 0,
         };
     }
-
   };
 
   const getTextColor = () => {
-
     switch (variant) {
-
       case "secondary":
         return theme.button.secondary.textColor;
 
@@ -92,15 +79,13 @@ const CommonButton = ({
         return theme.colors.primary500;
 
       default:
-        return isDisabled
+        return isDisabled && !gradient
           ? theme.button.disabled.textColor
           : theme.button.primary.textColor;
     }
-
   };
 
   return (
-
     <TouchableOpacity
       activeOpacity={activeOpacity}
       disabled={isDisabled}
@@ -108,60 +93,56 @@ const CommonButton = ({
       style={[
         {
           height: theme.button.height,
-
-          width: fullWidth
-            ? "100%"
-            : undefined,
-
-          borderRadius: theme.button.borderRadius,
-
+          width: fullWidth ? "100%" : undefined,
+          borderRadius: 12,
           justifyContent: "center",
-
           alignItems: "center",
-
           flexDirection: "row",
-
+          overflow: "hidden",
           ...getButtonStyle(),
         },
         containerStyle,
       ]}
     >
+      {/* Gradient Background */}
+      {gradient && variant === "primary" && (
+        <LinearGradient
+          colors={["#FF9B63", "#FF621F"]}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+          }}
+        />
+      )}
 
+      {/* Button Content */}
       {loading ? (
-
         <>
           <ActivityIndicator
             size={theme.button.loaderSize}
-            color={
-              loaderColor ||
-              getTextColor()
-            }
+            color={loaderColor || getTextColor()}
           />
 
           <Text
             style={{
               marginLeft: 10,
-
               fontSize: theme.button.fontSize,
-
               fontFamily: theme.fonts.semiBold,
-
               color: getTextColor(),
             }}
           >
             {title || "Loading..."}
           </Text>
         </>
-
       ) : (
-
         <>
           {!!leftIcon && (
-            <View
-              style={{
-                marginRight: 8,
-              }}
-            >
+            <View style={{ marginRight: 8 }}>
               {leftIcon}
             </View>
           )}
@@ -170,9 +151,7 @@ const CommonButton = ({
             style={[
               {
                 fontSize: theme.button.fontSize,
-
                 fontFamily: theme.fonts.semiBold,
-
                 color: getTextColor(),
               },
               textStyle,
@@ -182,22 +161,14 @@ const CommonButton = ({
           </Text>
 
           {!!rightIcon && (
-            <View
-              style={{
-                marginLeft: 8,
-              }}
-            >
+            <View style={{ marginLeft: 8 }}>
               {rightIcon}
             </View>
           )}
         </>
-
       )}
-
     </TouchableOpacity>
-
   );
-
 };
 
 export default CommonButton;
