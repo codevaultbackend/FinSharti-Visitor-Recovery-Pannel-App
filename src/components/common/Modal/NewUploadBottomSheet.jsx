@@ -10,7 +10,7 @@ import {
     Camera,
     FileText,
     Image as ImageIcon,
-} from "lucide-react-native";
+} from '../HugeiconsCompat.jsx';
 
 import NewCustomBottomSheet from "./NewCustomBottomSheet";
 

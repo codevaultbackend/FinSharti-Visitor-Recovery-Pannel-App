@@ -1,7 +1,7 @@
 
 import React, { memo } from "react";
 import { TouchableOpacity, Text } from "react-native";
-import { Zap, Plus } from "lucide-react-native";
+import { Zap, Plus } from '../../../../../components/common/HugeiconsCompat.jsx';
 import { theme } from "../../../../../theme";
  
 

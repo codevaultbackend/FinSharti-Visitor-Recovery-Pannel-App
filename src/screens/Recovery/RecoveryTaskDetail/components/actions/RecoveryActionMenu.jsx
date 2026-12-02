@@ -7,7 +7,7 @@ import {
   Handshake,
   ClipboardList,
   ChevronRight,
-} from "lucide-react-native";
+} from '../../../../../components/common/HugeiconsCompat.jsx';
 
  
 import NewCustomBottomSheet from "../../../../../components/common/Modal/NewCustomBottomSheet";

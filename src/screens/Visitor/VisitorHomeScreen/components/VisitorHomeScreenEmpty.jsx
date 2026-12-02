@@ -9,7 +9,7 @@ import {
 
 import {
   ClipboardList,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 
 const VisitorHomeScreenEmpty = ({

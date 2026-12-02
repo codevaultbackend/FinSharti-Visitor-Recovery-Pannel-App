@@ -14,14 +14,14 @@ import {
 } from "react-native";
 
 import LinearGradient from "react-native-linear-gradient";
-import { ArrowRight } from "lucide-react-native";
+import { ArrowRight } from '../../../../components/common/HugeiconsCompat.jsx';
 import {
   MessageSquarePlus,
   FileText,
   CloudUpload,
   X,
   Send,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import {
   launchCamera,

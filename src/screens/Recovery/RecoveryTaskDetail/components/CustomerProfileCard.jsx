@@ -14,7 +14,7 @@ import {
   MessageCircle,
   Mail,
   MoreHorizontal,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 

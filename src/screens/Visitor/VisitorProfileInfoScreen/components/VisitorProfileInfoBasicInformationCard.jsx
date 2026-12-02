@@ -9,7 +9,7 @@ import {
   User,
   CalendarDays,
   Users,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 

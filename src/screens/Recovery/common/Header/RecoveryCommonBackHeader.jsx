@@ -15,7 +15,7 @@ import LinearGradient from "react-native-linear-gradient";
 import {
   ArrowLeft,
   Bell,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 

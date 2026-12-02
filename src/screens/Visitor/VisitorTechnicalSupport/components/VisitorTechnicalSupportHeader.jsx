@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 
-import { ArrowLeft } from "lucide-react-native";
+import { ArrowLeft } from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { useNavigation } from "@react-navigation/native";
 

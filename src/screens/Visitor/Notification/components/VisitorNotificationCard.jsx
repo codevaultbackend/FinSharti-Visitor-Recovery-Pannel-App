@@ -12,7 +12,7 @@ import {
   Clock3,
   FileWarning,
   Megaphone,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 

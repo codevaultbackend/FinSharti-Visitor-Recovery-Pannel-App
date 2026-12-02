@@ -7,7 +7,7 @@ import {
   MapPin,
   Bell,
   ClipboardList,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 import { theme } from "../../../../theme";
 
 const HISTORY_ICONS = {

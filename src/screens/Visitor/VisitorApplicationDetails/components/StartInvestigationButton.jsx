@@ -8,7 +8,7 @@ import {
 
 import {
   PlayCircle,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import {
   useNavigation,

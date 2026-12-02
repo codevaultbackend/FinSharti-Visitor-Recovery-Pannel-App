@@ -1,7 +1,7 @@
 
 import React, { memo } from "react";
 import { View, Text } from "react-native";
-import { MapPin, AlertCircle } from "lucide-react-native";
+import { MapPin, AlertCircle } from '../../../../components/common/HugeiconsCompat.jsx';
 import { theme } from "../../../../theme";
 
 const ORANGE = "#FF571A";

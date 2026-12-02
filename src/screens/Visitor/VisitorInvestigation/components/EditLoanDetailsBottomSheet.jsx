@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import     NewCustomBottomSheet  from "../../../../components/common/Modal/NewCustomBottomSheet";
 import { theme } from "../../../../theme";
-import { Check } from "lucide-react-native";
+import { Check } from '../../../../components/common/HugeiconsCompat.jsx';
 
 const EditLoanDetailsBottomSheet = ({
   visible,

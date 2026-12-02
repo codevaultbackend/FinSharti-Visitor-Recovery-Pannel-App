@@ -31,7 +31,7 @@ import {
   RotateCcw,
   Navigation,
   Camera as CameraIcon,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import {
   Image as ImageCompressor,

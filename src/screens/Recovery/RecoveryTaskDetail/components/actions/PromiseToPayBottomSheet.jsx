@@ -10,7 +10,7 @@ import {
   Handshake,
   ArrowRight,
   CalendarDays,
-} from "lucide-react-native";
+} from '../../../../../components/common/HugeiconsCompat.jsx';
 
 import NewCustomBottomSheet from "../../../../../components/common/Modal/NewCustomBottomSheet";
 import { theme } from "../../../../../theme";

@@ -4,7 +4,7 @@ import {
   Text,
 } from "react-native";
 
-import { RotateCw } from "lucide-react-native";
+import { RotateCw } from '../HugeiconsCompat.jsx';
 
 import { theme } from "../../../theme";
 import CommonButton from "../../../components/common/Button/CommonButton";

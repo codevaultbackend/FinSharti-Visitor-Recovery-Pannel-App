@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 
-import { RefreshCw } from "lucide-react-native";
+import { RefreshCw } from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 

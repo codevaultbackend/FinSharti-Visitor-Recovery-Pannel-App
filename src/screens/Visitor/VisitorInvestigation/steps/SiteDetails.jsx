@@ -16,7 +16,7 @@ import {
   FileText,
   Trash2,
   Upload,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import LinearGradient from "react-native-linear-gradient";
 

@@ -18,7 +18,7 @@ import {
   FileText,
   ExternalLink,
   Image as ImageIcon,
-} from "lucide-react-native";
+} from '../HugeiconsCompat.jsx';
 
 import Video
   from "react-native-video";

@@ -19,7 +19,7 @@ import Svg, {
 } from "react-native-svg";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRight } from '../../components/common/HugeiconsCompat.jsx';
 import { theme } from "../../theme";
 import LinearGradient from "react-native-linear-gradient";
 

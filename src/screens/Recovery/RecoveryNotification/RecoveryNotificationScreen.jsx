@@ -23,7 +23,7 @@ import {
 
 import { useNavigation } from "@react-navigation/native";
 
-import Ionicons from "@react-native-vector-icons/ionicons";
+import { Ionicons } from '../../../components/common/HugeiconsCompat.jsx';
 
 import {
   useGetEmployeeNotificationsQuery,

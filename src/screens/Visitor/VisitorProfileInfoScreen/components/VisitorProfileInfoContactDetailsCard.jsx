@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
-import { Mail, Phone, BadgeCheck } from "lucide-react-native";
+import { Mail, Phone, BadgeCheck } from '../../../../components/common/HugeiconsCompat.jsx';
 import { theme } from "../../../../theme";
 
 const VisitorProfileInfoContactDetailsCard = ({ profile }) => {

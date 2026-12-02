@@ -6,7 +6,7 @@ import {
   StyleSheet,
 } from "react-native";
 
-import { ArrowLeft } from "lucide-react-native";
+import { ArrowLeft } from '../../../../components/common/HugeiconsCompat.jsx';
 
 const PersonalInfoHeader = ({ onBack }) => {
   return (

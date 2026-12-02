@@ -7,7 +7,7 @@ import {
 import {
   WifiOff,
   ServerCrash,
-} from "lucide-react-native";
+} from '../HugeiconsCompat.jsx';
 
 import { SafeAreaView } from "react-native-safe-area-context";
 

@@ -9,7 +9,7 @@ import {
   House,
   History,
   CircleUserRound,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 const TABS = [
   { key: "home", label: "Home", icon: House },

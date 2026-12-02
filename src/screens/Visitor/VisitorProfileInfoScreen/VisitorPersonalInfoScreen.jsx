@@ -43,7 +43,7 @@ import VisitorSaveChangesButton from "./components/VisitorSaveChangesButton";
 
 // NEW: Common sync progress component
 import VisitorProfileSyncProgress from "../VisitorCommonComponent/VisitorProfileSyncProgress/VisitorProfileSyncProgress";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import { Ionicons } from '../../../components/common/HugeiconsCompat.jsx';
 const VisitorPersonalInfoScreen = () => {
 
   const navigation = useNavigation();

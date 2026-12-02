@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { MapPin, ShieldCheck, Settings, RefreshCw } from "lucide-react-native";
+import { MapPin, ShieldCheck, Settings, RefreshCw } from '../../../../components/common/HugeiconsCompat.jsx';
 import { theme } from "../../../../theme";
 
 const VisitorLocationPermissionModal = ({

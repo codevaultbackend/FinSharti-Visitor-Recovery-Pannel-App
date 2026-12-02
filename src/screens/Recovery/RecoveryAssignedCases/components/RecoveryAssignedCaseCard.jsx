@@ -13,7 +13,7 @@ import {
   Wallet,
   Clock,
   UserRound,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 

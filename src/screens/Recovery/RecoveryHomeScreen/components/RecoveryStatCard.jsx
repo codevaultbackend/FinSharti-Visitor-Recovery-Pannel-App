@@ -7,7 +7,7 @@ import {
   FileWarning,
   ClipboardList,
   ContactRound,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 import ShimmerPlaceholder from "../../../../components/common/Loader/ShimmerPlaceholder";

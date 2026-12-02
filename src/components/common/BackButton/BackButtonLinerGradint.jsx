@@ -10,7 +10,7 @@ import LinearGradient from "react-native-linear-gradient";
 
 import {
   ArrowLeft,
-} from "lucide-react-native";
+} from '../HugeiconsCompat.jsx';
 
 import {
   theme,

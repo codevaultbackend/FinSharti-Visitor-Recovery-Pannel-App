@@ -13,8 +13,7 @@ import {
     StatusBar,
 } from "react-native";
 
-import MaterialIcons
-    from "@react-native-vector-icons/material-icons";
+import { MaterialIcons } from '../HugeiconsCompat.jsx';
 
 import ImageViewer
     from "react-native-image-zoom-viewer";

@@ -28,7 +28,7 @@ import {
   FlatList,
 } from 'react-native';
 
-import { X } from 'lucide-react-native';
+import { X } from '../HugeiconsCompat.jsx';
 
 import {
   PanGestureHandler,

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList, Modal, Pressable } from 'react-native';
  
 import { theme } from '../../../theme';
-import { ChevronDown } from 'lucide-react-native';
+import { ChevronDown } from '../HugeiconsCompat.jsx';
 import CommonInput from "../Input/CommonInput";
 
 const CustomDropdown = ({ 

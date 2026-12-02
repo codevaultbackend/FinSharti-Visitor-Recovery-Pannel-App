@@ -9,7 +9,7 @@ import {
 import {
   FileText,
   CircleCheck,
-} from "lucide-react-native";
+} from './HugeiconsCompat.jsx';
 
 import LinearGradient from "react-native-linear-gradient";
 import {theme} from "../../theme";

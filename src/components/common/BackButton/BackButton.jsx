@@ -10,7 +10,7 @@ import {
   useNavigation,
 } from "@react-navigation/native";
 
-import { ArrowLeft } from "lucide-react-native";
+import { ArrowLeft } from '../HugeiconsCompat.jsx';
 
 import { theme } from "../../../theme";
 

@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
-import { Camera, ShieldCheck } from "lucide-react-native";
+import { Camera, ShieldCheck } from '../../../../components/common/HugeiconsCompat.jsx';
 import { theme } from "../../../../theme/index";
 
 const VisitorCameraPermissionModal = ({

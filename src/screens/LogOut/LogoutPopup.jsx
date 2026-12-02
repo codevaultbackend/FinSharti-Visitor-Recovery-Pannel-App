@@ -9,7 +9,7 @@ import {
 
 import {
   LogOut,
-} from "lucide-react-native";
+} from '../../components/common/HugeiconsCompat.jsx';
 
  
 import CommonButton from "../../components/common/Button/CommonButton";

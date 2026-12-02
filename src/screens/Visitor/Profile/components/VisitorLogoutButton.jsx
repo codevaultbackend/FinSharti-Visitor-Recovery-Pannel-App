@@ -7,7 +7,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 
-import { LogOut } from "lucide-react-native";
+import { LogOut } from '../../../../components/common/HugeiconsCompat.jsx';
 import { useDispatch } from "react-redux";
 
 import LogoutPopup from "../../../LogOut/LogoutPopup.jsx";

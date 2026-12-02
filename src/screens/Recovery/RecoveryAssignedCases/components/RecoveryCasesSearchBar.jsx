@@ -5,7 +5,7 @@ import {
   TextInput,
 } from "react-native";
 
-import { Search } from "lucide-react-native";
+import { Search } from '../../../../components/common/HugeiconsCompat.jsx';
 
 const RecoveryCasesSearchBar = ({
   value,

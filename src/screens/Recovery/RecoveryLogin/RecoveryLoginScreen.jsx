@@ -24,7 +24,7 @@ import {
   EyeOff,
   UserRound,
   ArrowRight,
-} from "lucide-react-native";
+} from '../../../components/common/HugeiconsCompat.jsx';
 
 import { SafeAreaView } from "react-native-safe-area-context";
 

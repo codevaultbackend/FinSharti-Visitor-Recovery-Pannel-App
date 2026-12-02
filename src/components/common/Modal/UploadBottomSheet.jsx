@@ -14,7 +14,7 @@ import {
   Images,
   FileText,
   X,
-} from "lucide-react-native";
+} from '../HugeiconsCompat.jsx';
 
 import { theme } from "../../../theme";
 import {

@@ -19,7 +19,7 @@ import {
   X,
   FileText,
   Upload,
-} from "lucide-react-native";
+} from '../../../../components/common/HugeiconsCompat.jsx';
 
 import DocumentPicker, {
   types,

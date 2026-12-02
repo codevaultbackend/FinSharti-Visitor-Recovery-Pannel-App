@@ -10,7 +10,7 @@ import {
 
 import LinearGradient from "react-native-linear-gradient";
 
-import { Bell } from "lucide-react-native";
+import { Bell } from '../../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../../theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

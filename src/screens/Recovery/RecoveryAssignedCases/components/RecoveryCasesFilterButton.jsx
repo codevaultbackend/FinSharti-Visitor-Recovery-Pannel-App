@@ -6,7 +6,7 @@ import {
   Text,
 } from "react-native";
 
-import { SlidersHorizontal } from "lucide-react-native";
+import { SlidersHorizontal } from '../../../../components/common/HugeiconsCompat.jsx';
 
 const RecoveryCasesFilterButton = ({
   onPress,

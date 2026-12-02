@@ -12,7 +12,7 @@ import {
   AlertTriangle,
   Info,
   X,
-} from "lucide-react-native";
+} from '../HugeiconsCompat.jsx';
 
 import { theme } from "../../../theme";
 

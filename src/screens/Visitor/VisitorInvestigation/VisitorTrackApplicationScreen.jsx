@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
   Play,
-} from "lucide-react-native";
+} from '../../../components/common/HugeiconsCompat.jsx';
 
 import { theme } from "../../../theme";
 
