@@ -1,4 +1,6 @@
-import React, { memo } from "react";
+
+import React, { memo, useState } from "react";
+
 import {
   View,
   Text,
@@ -14,15 +16,15 @@ import Svg, {
   Circle,
   Ellipse,
   Rect,
- 
 } from "react-native-svg";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChevronRight } from "lucide-react-native";
 import { theme } from "../../theme";
 import LinearGradient from "react-native-linear-gradient";
-import RecoveryOnboardingImage from './assets/recovery-onboarding-login.png'
-import VisitorOnboardingImage from './assets/visitor-onboarding-login.png'
+
+import RecoveryOnboardingImage from "./assets/recovery-onboarding-login.png";
+import VisitorOnboardingImage from "./assets/visitor-onboarding-login.png";
 
 // ======================================================
 // VISITOR ILLUSTRATION
@@ -337,24 +339,29 @@ const RecoveryIllustration = memo(() => {
   );
 });
 
- // ======================================================
+// ======================================================
 // ROLE CARD
 // ======================================================
 
 const RoleCard = memo(({ role, title, onPress }) => {
   const isVisitor = role === "visitor";
 
+  // Temporary press state
+  const [isPressed, setIsPressed] = useState(false);
+
   return (
     <TouchableOpacity
-      activeOpacity={0.82}
+      activeOpacity={1}
+      onPressIn={() => setIsPressed(true)}
+      onPressOut={() => setIsPressed(false)}
       onPress={onPress}
       style={{
         height: 116,
         width: "100%",
         borderRadius: 23,
         borderWidth: 1,
-        borderColor: isVisitor ? "#FFD8C4" : "#EBEBEB",
-        backgroundColor: isVisitor ? "#FFF9F6" : "#F4F4F4",
+        borderColor: isPressed ? "#FBD9C4" : "#EEEEEE",
+        backgroundColor: isPressed ? "#FFF9F4" : "#F5F5F5",
         flexDirection: "row",
         alignItems: "center",
         overflow: "hidden",
@@ -363,29 +370,27 @@ const RoleCard = memo(({ role, title, onPress }) => {
       }}
     >
       {/* Onboarding Image */}
-      <View
-        style={{
-          width: 150,
-          height: 'auto',
-          alignItems: "center",
-          justifyContent: "flex-end",
-          overflow: "hidden",
-        }}
-      >
-        <Image
-          source={
-            isVisitor
-              ? VisitorOnboardingImage
-              : RecoveryOnboardingImage
-          }
-          resizeMode="contain"
-          style={{
-            width: 150,
-            height: '100%',
-          
-          }}
-        />
-      </View>
+<View
+  style={{
+    width: 130,
+    height: "90%",
+    overflow: "hidden",
+    justifyContent: "flex-start",
+  }}
+>
+  <Image
+    source={
+      isVisitor
+        ? RecoveryOnboardingImage
+        : VisitorOnboardingImage
+    }
+    resizeMode="stretch"
+    style={{
+      width: "100%",
+      height: "100%",
+    }}
+  />
+</View>
 
       {/* Card Title */}
       <View
@@ -455,9 +460,6 @@ const VisitorAndRecoveryOnboardingLogin = ({ navigation }) => {
 
   const handleVisitorPress = () => {
     navigation.navigate("visitor-login-pannel");
-   
-
-
   };
 
   const handleRecoveryPress = () => {
@@ -488,10 +490,7 @@ const VisitorAndRecoveryOnboardingLogin = ({ navigation }) => {
           backgroundColor: "#FFFDFD",
         }}
       >
-        {/* =========================================
-          ORANGE GRADIENT BACKGROUND
-          Gradient colors unchanged
-      ========================================= */}
+        {/* ORANGE GRADIENT BACKGROUND */}
 
         <LinearGradient
           colors={[
@@ -544,48 +543,42 @@ const VisitorAndRecoveryOnboardingLogin = ({ navigation }) => {
           >
             <Path
               d={`
-              M 0 63
-              C ${width * 0.08} 53,
-                ${width * 0.16} 43,
-                ${width * 0.25} 43
+                M 0 63
+                C ${width * 0.08} 53,
+                  ${width * 0.16} 43,
+                  ${width * 0.25} 43
 
-              C ${width * 0.35} 43,
-                ${width * 0.42} 62,
-                ${width * 0.50} 78
+                C ${width * 0.35} 43,
+                  ${width * 0.42} 62,
+                  ${width * 0.50} 78
 
-              C ${width * 0.58} 95,
-                ${width * 0.67} 106,
-                ${width * 0.77} 105
+                C ${width * 0.58} 95,
+                  ${width * 0.67} 106,
+                  ${width * 0.77} 105
 
-              C ${width * 0.86} 105,
-                ${width * 0.94} 98,
-                ${width} 83
+                C ${width * 0.86} 105,
+                  ${width * 0.94} 98,
+                  ${width} 83
 
-              L ${width} 125
-              L 0 125
-              Z
-            `}
+                L ${width} 125
+                L 0 125
+                Z
+              `}
               fill="#FFFDFD"
             />
           </Svg>
         </LinearGradient>
 
-        {/* =========================================
-          WHITE CONTENT AREA
-          FIX: Correct top positioning
-      ========================================= */}
+        {/* WHITE CONTENT AREA */}
 
         <View
           style={{
             flex: 1,
             marginTop: topHeight - 42,
-
-
             borderTopLeftRadius: 65,
             paddingHorizontal: horizontalPadding,
             paddingTop: 10,
             paddingBottom: 12,
-         
           }}
         >
           {/* Heading */}
@@ -597,7 +590,6 @@ const VisitorAndRecoveryOnboardingLogin = ({ navigation }) => {
             <Text
               style={{
                 fontSize: isTablet ? 30 : 24,
-            
                 fontFamily: theme.fonts.headingSemiBold,
                 color: "#454545",
               }}
@@ -608,8 +600,6 @@ const VisitorAndRecoveryOnboardingLogin = ({ navigation }) => {
             <Text
               style={{
                 fontSize: 14,
-                 
-         
                 fontFamily: theme.fonts.semiBold,
                 color: "#777777",
               }}
@@ -617,7 +607,7 @@ const VisitorAndRecoveryOnboardingLogin = ({ navigation }) => {
               Select your role to proceed
             </Text>
           </View>
- 
+
           {/* Visitor Card */}
           <RoleCard
             role="visitor"
@@ -638,7 +628,6 @@ const VisitorAndRecoveryOnboardingLogin = ({ navigation }) => {
               marginTop: "auto",
               alignItems: "center",
               paddingVertical: 12,
-            
             }}
           >
             <Text
