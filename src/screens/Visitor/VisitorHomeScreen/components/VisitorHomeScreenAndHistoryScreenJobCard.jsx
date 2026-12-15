@@ -214,6 +214,7 @@ const VisitorHomeScreenAndHistoryScreenJobCard = ({
 
   const status =
     STATUS_CONFIG[rawStatus] || EMPTY_STATUS;
+    const isSubmitted = rawStatus === "SUBMITTED";
 
   // ========================================
   // DATE
@@ -239,14 +240,16 @@ const VisitorHomeScreenAndHistoryScreenJobCard = ({
   // VIEW MORE
   // ========================================
 
-  const handlePress = () => {
-    if (onViewMore) {
-      onViewMore(item);
-      return;
-    }
+const handlePress = () => {
+  if (isSubmitted) return;
 
-    onPress?.(item);
-  };
+  if (onViewMore) {
+    onViewMore(item);
+    return;
+  }
+
+  onPress?.(item);
+};
 
   // ========================================
   // RENDER
@@ -454,42 +457,52 @@ const VisitorHomeScreenAndHistoryScreenJobCard = ({
 
       {/* VIEW MORE */}
 
-      <TouchableOpacity
-        activeOpacity={0.75}
-        onPress={handlePress}
-        accessibilityRole="button"
-        accessibilityLabel={`View details for ${customerName}`}
-        style={{
-          minHeight: 53,
-          marginTop: 18,
-          borderRadius: 15,
-          borderWidth: 1,
-          borderColor: CARD_COLORS.buttonBorder,
-          backgroundColor: CARD_COLORS.buttonBackground,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Text
-          style={{
-            fontSize: 15,
-            lineHeight: 21,
-            color: CARD_COLORS.buttonText,
-            fontFamily: theme.fonts.medium,
-          }}
-        >
-          View More 
-        </Text>
+   <TouchableOpacity
+  activeOpacity={isSubmitted ? 1 : 0.75}
+  disabled={isSubmitted}
+  onPress={handlePress}
+  accessibilityRole="button"
+  accessibilityLabel={
+    isSubmitted
+      ? "Application already submitted"
+      : `View details for ${customerName}`
+  }
+  style={{
+    minHeight: 53,
+    marginTop: 18,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: isSubmitted
+      ? "#E5E7EB"
+      : CARD_COLORS.buttonBorder,
+    backgroundColor: isSubmitted
+      ? "#F3F4F6"
+      : CARD_COLORS.buttonBackground,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    opacity: isSubmitted ? 0.65 : 1,
+  }}
+>
+  <Text
+    style={{
+      fontSize: 15,
+      lineHeight: 21,
+      color: isSubmitted
+        ? "#9CA3AF"
+        : CARD_COLORS.buttonText,
+      fontFamily: theme.fonts.medium,
+    }}
+  >
+    View More
+  </Text>
 
-        <ArrowRight
-          size={18}
-          color={CARD_COLORS.buttonText}
-          style={{
-            marginLeft: 9,
-          }}
-        />
-      </TouchableOpacity>
+  <ArrowRight
+    size={18}
+    color={isSubmitted ? "#9CA3AF" : CARD_COLORS.buttonText}
+    style={{ marginLeft: 9 }}
+  />
+</TouchableOpacity>
 
     </View>
   );
